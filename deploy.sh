@@ -1,5 +1,6 @@
 #!/bin/bash
 
+
 # HireHub Docker Deployment Script
 # Complete deployment from scratch - demo ready!
 
