@@ -1,3 +1,4 @@
+
 # Frontend Dockerfile for HireHub (Vite React)
 FROM node:22-alpine AS build
 WORKDIR /app
