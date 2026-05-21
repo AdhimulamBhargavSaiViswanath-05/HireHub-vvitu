@@ -21,22 +21,20 @@ import {
   Menu,
   MenuItem
 } from '@mui/material';
-import {
-  Close as CloseIcon,
-  Send as SendIcon,
-  AttachFile as AttachIcon,
-  SentimentSatisfiedAlt as EmojiIcon,
-  CheckCircle as CheckCircleIcon,
-  History as HistoryIcon,
-  Person as PersonIcon,
-  Chat as ChatIcon,
-  Image as ImageIcon,
-  Description as FileIcon,
-  CalendarToday as CalendarIcon,
-  Info as InfoIcon,
-  Update as UpdateIcon,
-  Business as BusinessIcon
-} from '@mui/icons-material';
+import CloseIcon from '@mui/icons-material/Close';
+import SendIcon from '@mui/icons-material/Send';
+import AttachIcon from '@mui/icons-material/AttachFile';
+import EmojiIcon from '@mui/icons-material/SentimentSatisfiedAlt';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import HistoryIcon from '@mui/icons-material/History';
+import PersonIcon from '@mui/icons-material/Person';
+import ChatIcon from '@mui/icons-material/Chat';
+import ImageIcon from '@mui/icons-material/Image';
+import FileIcon from '@mui/icons-material/Description';
+import CalendarIcon from '@mui/icons-material/CalendarToday';
+import InfoIcon from '@mui/icons-material/Info';
+import UpdateIcon from '@mui/icons-material/Update';
+import BusinessIcon from '@mui/icons-material/Business';
 import queryService from '../../services/queryService';
 import { formatDate } from '../../utils/dateFormatter';
 import toast from 'react-hot-toast';

@@ -13,7 +13,11 @@ import {
   Button,
   Tooltip
 } from '@mui/material';
-import { ViewList, CheckCircle, ExpandMore, ExpandLess, FilterList } from '@mui/icons-material';
+import ViewList from '@mui/icons-material/ViewList';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import FilterList from '@mui/icons-material/FilterList';
 import DriveCard from './DriveCard';
 import DriveDetailsPanel from './DriveDetailsPanel';
 import AdvancedSortPopover from './AdvancedSortPopover';

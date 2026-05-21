@@ -9,7 +9,10 @@ import {
   Stack,
   useTheme
 } from '@mui/material';
-import { ChevronLeft, ChevronRight, Circle, CalendarMonth } from '@mui/icons-material';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
+import ChevronRight from '@mui/icons-material/ChevronRight';
+import Circle from '@mui/icons-material/Circle';
+import CalendarMonth from '@mui/icons-material/CalendarMonth';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, isToday } from 'date-fns';
 
 const CalendarGrid = ({ currentDate, selectedDate, events, onDateClick, onMonthChange }) => {

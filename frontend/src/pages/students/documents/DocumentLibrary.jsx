@@ -35,20 +35,18 @@ import {
   useTheme,
   alpha
 } from '@mui/material';
-import { 
-  Add, 
-  CheckCircle, 
-  Cancel, 
-  Search, 
-  FilterList,
-  Delete,
-  CloudDownload,
-  Warning,
-  GetApp,
-  Upload as UploadIcon,
-  MoreVert,
-  Description
-} from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Cancel from '@mui/icons-material/Cancel';
+import Search from '@mui/icons-material/Search';
+import FilterList from '@mui/icons-material/FilterList';
+import Delete from '@mui/icons-material/Delete';
+import CloudDownload from '@mui/icons-material/CloudDownload';
+import Warning from '@mui/icons-material/Warning';
+import GetApp from '@mui/icons-material/GetApp';
+import UploadIcon from '@mui/icons-material/Upload';
+import MoreVert from '@mui/icons-material/MoreVert';
+import Description from '@mui/icons-material/Description';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { documentService } from '../../../services/documentService';
 import DocumentCard from '../../../components/documents/DocumentCard';

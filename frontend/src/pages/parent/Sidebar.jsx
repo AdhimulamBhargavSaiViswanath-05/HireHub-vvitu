@@ -14,15 +14,13 @@ import {
   alpha,
   Collapse
 } from '@mui/material';
-import {
-  Dashboard as DashboardIcon,
-  Person as PersonIcon,
-  Assignment as AssignmentIcon,
-  Assessment as AssessmentIcon,
-  CalendarMonth as CalendarIcon,
-  ExpandLess,
-  ExpandMore
-} from '@mui/icons-material';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import PersonIcon from '@mui/icons-material/Person';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import CalendarIcon from '@mui/icons-material/CalendarMonth';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import ExpandMore from '@mui/icons-material/ExpandMore';
 
 export default function ParentSidebar() {
   const navigate = useNavigate();

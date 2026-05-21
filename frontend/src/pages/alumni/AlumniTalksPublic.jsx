@@ -24,23 +24,21 @@ import {
   Pagination,
   useMediaQuery
 } from '@mui/material';
-import {
-  Work as WorkIcon,
-  Lightbulb as LightbulbIcon,
-  Business as BusinessIcon,
-  Event as EventIcon,
-  Search as SearchIcon,
-  ThumbUp as ThumbUpIcon,
-  ThumbUpAltOutlined as ThumbUpAltOutlinedIcon,
-  Verified as VerifiedIcon,
-  Forum as ForumIcon,
-  ChatBubbleOutline as ChatBubbleOutlineIcon,
-  ShareOutlined as ShareOutlinedIcon,
-  BookmarkBorder as BookmarkBorderIcon,
-  Send as SendIcon,
-  AutoAwesome as AutoAwesomeIcon,
-  TrendingUp as TrendingUpIcon
-} from '@mui/icons-material';
+import WorkIcon from '@mui/icons-material/Work';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import BusinessIcon from '@mui/icons-material/Business';
+import EventIcon from '@mui/icons-material/Event';
+import SearchIcon from '@mui/icons-material/Search';
+import ThumbUpIcon from '@mui/icons-material/ThumbUp';
+import ThumbUpAltOutlinedIcon from '@mui/icons-material/ThumbUpAltOutlined';
+import VerifiedIcon from '@mui/icons-material/Verified';
+import ForumIcon from '@mui/icons-material/Forum';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import SendIcon from '@mui/icons-material/Send';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { format, parseISO } from 'date-fns';
 import { fetchClient } from '../../services/apiClient';
 import { reactToPost, commentOnPost, sharePostAction, trackPostView } from '../../services/alumniService';

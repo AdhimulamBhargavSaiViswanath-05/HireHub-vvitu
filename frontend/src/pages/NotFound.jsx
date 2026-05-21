@@ -1,5 +1,6 @@
 import { Box, Typography, Paper, Button, Container } from '@mui/material';
-import { Home, Error as ErrorIcon } from '@mui/icons-material';
+import Home from '@mui/icons-material/Home';
+import ErrorIcon from '@mui/icons-material/Error';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 

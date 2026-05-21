@@ -8,19 +8,17 @@ import {
   MenuItem,
   Chip
 } from '@mui/material';
-import {
-  Description,
-  Image,
-  PictureAsPdf,
-  MoreVert,
-  Download,
-  Delete,
-  Visibility,
-  CheckCircle,
-  Schedule,
-  Cancel
-} from '@mui/icons-material';
-import { History } from '@mui/icons-material';
+import Description from '@mui/icons-material/Description';
+import Image from '@mui/icons-material/Image';
+import PictureAsPdf from '@mui/icons-material/PictureAsPdf';
+import MoreVert from '@mui/icons-material/MoreVert';
+import Download from '@mui/icons-material/Download';
+import Delete from '@mui/icons-material/Delete';
+import Visibility from '@mui/icons-material/Visibility';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Schedule from '@mui/icons-material/Schedule';
+import Cancel from '@mui/icons-material/Cancel';
+import History from '@mui/icons-material/History';
 import { useState } from 'react';
 import { formatDate } from '../../utils/dateFormatter';
 

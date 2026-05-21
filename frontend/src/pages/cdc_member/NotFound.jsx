@@ -1,5 +1,5 @@
 import { Container, Typography, Box, Button } from '@mui/material';
-import { Home as HomeIcon } from '@mui/icons-material';
+import HomeIcon from '@mui/icons-material/Home';
 import { useNavigate } from 'react-router-dom';
 
 const NotFound = () => {

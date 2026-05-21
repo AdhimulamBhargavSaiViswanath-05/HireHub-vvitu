@@ -1,5 +1,5 @@
 import { Box, LinearProgress, Typography, Tooltip } from '@mui/material';
-import { AccessTime as ClockIcon } from '@mui/icons-material';
+import ClockIcon from '@mui/icons-material/AccessTime';
 
 const DeadlineProgressBar = ({ deadline, compact = false }) => {
   const now = new Date();

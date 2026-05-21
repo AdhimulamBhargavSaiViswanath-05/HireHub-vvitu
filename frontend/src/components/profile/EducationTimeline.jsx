@@ -27,7 +27,8 @@ import {
   TableRow,
   useTheme
 } from '@mui/material';
-import { Edit, School } from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
+import School from '@mui/icons-material/School';
 import { useState, useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useDebounce } from '../../utils/hooks/useDebounce';

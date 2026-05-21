@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Box, Typography, Button, Chip, Stack, Divider, Grid } from '@mui/material';
-import { Business, LocationOn, CalendarToday, AttachMoney } from '@mui/icons-material';
+import Business from '@mui/icons-material/Business';
+import LocationOn from '@mui/icons-material/LocationOn';
+import CalendarToday from '@mui/icons-material/CalendarToday';
+import AttachMoney from '@mui/icons-material/AttachMoney';
 import { formatDate } from '../../../utils/dateFormatter';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { driveService } from '../../../services/driveService';

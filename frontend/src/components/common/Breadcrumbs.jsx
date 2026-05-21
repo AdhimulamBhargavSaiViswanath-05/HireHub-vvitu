@@ -1,5 +1,5 @@
 import { Breadcrumbs as MuiBreadcrumbs, Link, Typography } from '@mui/material';
-import { NavigateNext } from '@mui/icons-material';
+import NavigateNext from '@mui/icons-material/NavigateNext';
 import { Link as RouterLink } from 'react-router-dom';
 
 /**

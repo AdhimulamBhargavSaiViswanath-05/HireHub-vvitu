@@ -11,18 +11,16 @@ import {
   Stack,
   Link
 } from '@mui/material';
-import {
-  Edit,
-  Email,
-  Phone,
-  School,
-  LocationOn,
-  LinkedIn,
-  GitHub,
-  Language,
-  CloudUpload,
-  Download
-} from '@mui/icons-material';
+import Edit from '@mui/icons-material/Edit';
+import Email from '@mui/icons-material/Email';
+import Phone from '@mui/icons-material/Phone';
+import School from '@mui/icons-material/School';
+import LocationOn from '@mui/icons-material/LocationOn';
+import LinkedIn from '@mui/icons-material/LinkedIn';
+import GitHub from '@mui/icons-material/GitHub';
+import Language from '@mui/icons-material/Language';
+import CloudUpload from '@mui/icons-material/CloudUpload';
+import Download from '@mui/icons-material/Download';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { studentService } from '../../../services/studentService';
 import { useAuth } from '../../../context/AuthContext';

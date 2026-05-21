@@ -1,7 +1,20 @@
 // Overview Tab - Drive details and application
 import { useState, useMemo } from 'react';
 import { Box, Typography, Chip, Stack, Grid, Alert, Paper, Button } from '@mui/material';
-import { CheckCircle, Cancel, School, Upload, Email, Description, Phone, BusinessCenter, AccessTime, TrendingUp, Group, Person, Work, QuestionAnswer as QuestionAnswerIcon } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Cancel from '@mui/icons-material/Cancel';
+import School from '@mui/icons-material/School';
+import Upload from '@mui/icons-material/Upload';
+import Email from '@mui/icons-material/Email';
+import Description from '@mui/icons-material/Description';
+import Phone from '@mui/icons-material/Phone';
+import BusinessCenter from '@mui/icons-material/BusinessCenter';
+import AccessTime from '@mui/icons-material/AccessTime';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Group from '@mui/icons-material/Group';
+import Person from '@mui/icons-material/Person';
+import Work from '@mui/icons-material/Work';
+import QuestionAnswerIcon from '@mui/icons-material/QuestionAnswer';
 import { formatDate } from '../../../utils/dateFormatter';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';

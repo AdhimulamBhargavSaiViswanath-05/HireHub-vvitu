@@ -17,6 +17,7 @@ html {
   width: 100%;
 }
 
+
 :root {
   --scrollbar-thumb: rgba(15, 30, 58, 0.22);
   --scrollbar-thumb-hover: rgba(15, 30, 58, 0.34);

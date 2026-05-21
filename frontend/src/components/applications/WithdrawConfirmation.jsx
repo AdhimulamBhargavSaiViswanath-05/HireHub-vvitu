@@ -9,7 +9,7 @@ import {
   TextField,
   Alert
 } from '@mui/material';
-import { Warning } from '@mui/icons-material';
+import Warning from '@mui/icons-material/Warning';
 
 const WithdrawConfirmation = ({ open, onClose, application, onConfirm, isLoading }) => {
   const [reason, setReason] = useState('');

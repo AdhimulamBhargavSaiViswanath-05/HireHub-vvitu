@@ -1,5 +1,13 @@
 import { Box, Grid, Collapse, Paper, Typography, Stack, Button } from '@mui/material';
-import { Description, Email, Phone, AccessTime, CheckCircle, Upload, QuestionAnswer as QuestionAnswerIcon, Person as PersonIcon, CalendarToday as CalendarIcon } from '@mui/icons-material';
+import Description from '@mui/icons-material/Description';
+import Email from '@mui/icons-material/Email';
+import Phone from '@mui/icons-material/Phone';
+import AccessTime from '@mui/icons-material/AccessTime';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Upload from '@mui/icons-material/Upload';
+import QuestionAnswerIcon from '@mui/icons-material/QuestionAnswer';
+import PersonIcon from '@mui/icons-material/Person';
+import CalendarIcon from '@mui/icons-material/CalendarToday';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import QueryChatDialog from './QueryChatDialog';

@@ -24,23 +24,21 @@ import {
   Tab,
   useTheme
 } from '@mui/material';
-import {
-  Business,
-  LocationOn,
-  CalendarToday,
-  CheckCircle,
-  ArrowForward,
-  Share,
-  Description,
-  School,
-  Timeline as TimelineIcon,
-  Announcement,
-  Phone,
-  Email,
-  Person,
-  Schedule,
-  PeopleAlt
-} from '@mui/icons-material';
+import Business from '@mui/icons-material/Business';
+import LocationOn from '@mui/icons-material/LocationOn';
+import CalendarToday from '@mui/icons-material/CalendarToday';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import ArrowForward from '@mui/icons-material/ArrowForward';
+import Share from '@mui/icons-material/Share';
+import Description from '@mui/icons-material/Description';
+import School from '@mui/icons-material/School';
+import TimelineIcon from '@mui/icons-material/Timeline';
+import Announcement from '@mui/icons-material/Announcement';
+import Phone from '@mui/icons-material/Phone';
+import Email from '@mui/icons-material/Email';
+import Person from '@mui/icons-material/Person';
+import Schedule from '@mui/icons-material/Schedule';
+import PeopleAlt from '@mui/icons-material/PeopleAlt';
 import { driveService } from '../services/driveService';
 import { applicationService } from '../services/applicationService';
 import { studentService } from '../services/studentService';

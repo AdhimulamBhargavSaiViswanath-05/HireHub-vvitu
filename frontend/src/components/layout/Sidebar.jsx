@@ -12,30 +12,28 @@ import {
   IconButton,
   Tooltip
 } from '@mui/material';
-import {
-  Dashboard as DashboardIcon,
-  Business as BusinessIcon,
-  Assignment as AssignmentIcon,
-  Person as PersonIcon,
-  CalendarToday as CalendarIcon,
-  Campaign as CampaignIcon,
-  Assessment as AssessmentIcon,
-  ChevronLeft as ChevronLeftIcon,
-  ChevronRight as ChevronRightIcon,
-  Menu as MenuIcon,
-  AddCircle as AddCircleIcon,
-  ViewList as ViewListIcon,
-  AdminPanelSettings as AdminIcon,
-  People as PeopleIcon,
-  BarChart as BarChartIcon,
-  PendingActions as PendingActionsIcon,
-  Psychology as PsychologyIcon,
-  Event as EventIcon,
-  Chat as ChatIcon,
-  SwapHoriz as SwapHorizIcon,
-  Forum as ForumIcon,
-  Article as ArticleIcon
-} from '@mui/icons-material';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import BusinessIcon from '@mui/icons-material/Business';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import PersonIcon from '@mui/icons-material/Person';
+import CalendarIcon from '@mui/icons-material/CalendarToday';
+import CampaignIcon from '@mui/icons-material/Campaign';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import MenuIcon from '@mui/icons-material/Menu';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import ViewListIcon from '@mui/icons-material/ViewList';
+import AdminIcon from '@mui/icons-material/AdminPanelSettings';
+import PeopleIcon from '@mui/icons-material/People';
+import BarChartIcon from '@mui/icons-material/BarChart';
+import PendingActionsIcon from '@mui/icons-material/PendingActions';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import EventIcon from '@mui/icons-material/Event';
+import ChatIcon from '@mui/icons-material/Chat';
+import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
+import ForumIcon from '@mui/icons-material/Forum';
+import ArticleIcon from '@mui/icons-material/Article';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
@@ -124,6 +122,13 @@ const CDC_DIRECTOR_NAVIGATION_ITEMS = [
     icon: <PendingActionsIcon />,
     section: 'main',
     badge: true // Will show count from backend
+  },
+  {
+    title: 'Meeting Approvals',
+    path: '/director/meeting-approvals',
+    icon: <EventIcon />,
+    section: 'main',
+    badge: true // Will show pending meeting count
   },
   {
     title: 'Statistics',

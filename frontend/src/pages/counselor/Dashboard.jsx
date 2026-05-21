@@ -19,17 +19,15 @@ import {
   Button,
   useTheme
 } from '@mui/material';
-import {
-  Person as PersonIcon,
-  CheckCircle as CheckCircleIcon,
-  TrendingUp as TrendingUpIcon,
-  Assignment as AssignmentIcon,
-  Event as EventIcon,
-  EventAvailable as EventAvailableIcon,
-  Psychology as PsychologyIcon,
-  Refresh as RefreshIcon,
-  Assessment as AssessmentIcon
-} from '@mui/icons-material';
+import PersonIcon from '@mui/icons-material/Person';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import EventIcon from '@mui/icons-material/Event';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import AssessmentIcon from '@mui/icons-material/Assessment';
 import { getCounselorDashboard } from '../../services/counselorService';
 import toast from 'react-hot-toast';
 import {

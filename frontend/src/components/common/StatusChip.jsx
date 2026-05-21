@@ -1,15 +1,13 @@
 import { Chip, Tooltip, Box } from '@mui/material';
-import {
-  CheckCircle as CheckIcon,
-  Schedule as ScheduleIcon,
-  Pending as PendingIcon,
-  Cancel as CancelIcon,
-  Visibility as ReviewIcon,
-  StarHalf as ShortlistIcon,
-  Event as InterviewIcon,
-  EmojiEvents as SelectedIcon,
-  RemoveCircle as WithdrawnIcon
-} from '@mui/icons-material';
+import CheckIcon from '@mui/icons-material/CheckCircle';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import PendingIcon from '@mui/icons-material/Pending';
+import CancelIcon from '@mui/icons-material/Cancel';
+import ReviewIcon from '@mui/icons-material/Visibility';
+import ShortlistIcon from '@mui/icons-material/StarHalf';
+import InterviewIcon from '@mui/icons-material/Event';
+import SelectedIcon from '@mui/icons-material/EmojiEvents';
+import WithdrawnIcon from '@mui/icons-material/RemoveCircle';
 
 const STATUS_CONFIG = {
   applied: {

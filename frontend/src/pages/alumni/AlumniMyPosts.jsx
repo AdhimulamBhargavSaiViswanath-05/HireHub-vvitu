@@ -21,19 +21,17 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import {
-  Search as SearchIcon,
-  Article as ArticleIcon,
-  Edit as EditIcon,
-  Delete as DeleteIcon,
-  ThumbUp as ThumbUpIcon,
-  ChatBubbleOutline as ChatBubbleOutlineIcon,
-  Send as SendIcon,
-  Work as WorkIcon,
-  Lightbulb as LightbulbIcon,
-  Business as BusinessIcon,
-  Event as EventIcon
-} from '@mui/icons-material';
+import SearchIcon from '@mui/icons-material/Search';
+import ArticleIcon from '@mui/icons-material/Article';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import ThumbUpIcon from '@mui/icons-material/ThumbUp';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import SendIcon from '@mui/icons-material/Send';
+import WorkIcon from '@mui/icons-material/Work';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import BusinessIcon from '@mui/icons-material/Business';
+import EventIcon from '@mui/icons-material/Event';
 import { format } from 'date-fns';
 import {
   commentOnPost,

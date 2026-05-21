@@ -13,7 +13,8 @@ import {
   useMediaQuery,
   useTheme
 } from '@mui/material';
-import { CloudUpload, CameraAlt } from '@mui/icons-material';
+import CloudUpload from '@mui/icons-material/CloudUpload';
+import CameraAlt from '@mui/icons-material/CameraAlt';
 
 const ProfilePhotoUpload = ({ open, onClose, onUpload, isLoading, currentPhoto, userName }) => {
   const theme = useTheme();

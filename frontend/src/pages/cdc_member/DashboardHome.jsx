@@ -24,19 +24,17 @@ import {
   Alert,
   useTheme
 } from '@mui/material';
-import {
-  Add as AddIcon,
-  Visibility as VisibilityIcon,
-  TrendingUp as TrendingUpIcon,
-  People as PeopleIcon,
-  Assignment as AssignmentIcon,
-  Schedule as ScheduleIcon,
-  ArrowForward as ArrowForwardIcon,
-  Dashboard as DashboardIcon,
-  TaskAlt as TaskAltIcon,
-  Cancel as CancelIcon,
-  Forum as ForumIcon
-} from '@mui/icons-material';
+import AddIcon from '@mui/icons-material/Add';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import PeopleIcon from '@mui/icons-material/People';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import TaskAltIcon from '@mui/icons-material/TaskAlt';
+import CancelIcon from '@mui/icons-material/Cancel';
+import ForumIcon from '@mui/icons-material/Forum';
 import toast from 'react-hot-toast';
 import { downloadCdcMemberOfficialWorkbook } from '../../services/officialWorkbookExports';
 import {

@@ -9,7 +9,11 @@ import {
   Typography
 } from '@mui/material';
 import { useState } from 'react';
-import { MoreVert, Delete, Archive, CheckCircle, Download } from '@mui/icons-material';
+import MoreVert from '@mui/icons-material/MoreVert';
+import Delete from '@mui/icons-material/Delete';
+import Archive from '@mui/icons-material/Archive';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Download from '@mui/icons-material/Download';
 
 const BulkActionBar = ({ 
   selectedCount, 

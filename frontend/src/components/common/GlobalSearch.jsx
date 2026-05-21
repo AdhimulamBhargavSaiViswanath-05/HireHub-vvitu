@@ -17,16 +17,14 @@ import {
   Divider,
   Stack
 } from '@mui/material';
-import {
-  Search,
-  Close,
-  Business,
-  Assignment,
-  Person,
-  Event,
-  History as HistoryIcon,
-  TipsAndUpdates
-} from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
+import Close from '@mui/icons-material/Close';
+import Business from '@mui/icons-material/Business';
+import Assignment from '@mui/icons-material/Assignment';
+import Person from '@mui/icons-material/Person';
+import Event from '@mui/icons-material/Event';
+import HistoryIcon from '@mui/icons-material/History';
+import TipsAndUpdates from '@mui/icons-material/TipsAndUpdates';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { driveService } from '../../services/driveService';

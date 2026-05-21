@@ -13,14 +13,12 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import {
-  Assessment as AssessmentIcon,
-  CheckCircle as CheckCircleIcon,
-  Download as DownloadIcon,
-  PendingActions as PendingActionsIcon,
-  Workspaces as WorkspacesIcon,
-  TrendingUp as TrendingUpIcon
-} from '@mui/icons-material';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import DownloadIcon from '@mui/icons-material/Download';
+import PendingActionsIcon from '@mui/icons-material/PendingActions';
+import WorkspacesIcon from '@mui/icons-material/Workspaces';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import {
   Bar,
   BarChart,

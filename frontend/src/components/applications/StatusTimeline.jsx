@@ -7,7 +7,9 @@ import {
   Box,
   Paper
 } from '@mui/material';
-import { CheckCircle, RadioButtonUnchecked, Cancel } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
+import Cancel from '@mui/icons-material/Cancel';
 import { formatDateTime } from '../../utils/dateFormatter';
 
 const StatusTimeline = ({ timeline }) => {

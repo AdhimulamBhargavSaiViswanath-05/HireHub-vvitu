@@ -16,15 +16,13 @@ import {
   DialogActions,
   Button
 } from '@mui/material';
-import {
-  Notifications,
-  Business,
-  Assignment,
-  Announcement,
-  Event,
-  CheckCircle,
-  Close
-} from '@mui/icons-material';
+import Notifications from '@mui/icons-material/Notifications';
+import Business from '@mui/icons-material/Business';
+import Assignment from '@mui/icons-material/Assignment';
+import Announcement from '@mui/icons-material/Announcement';
+import Event from '@mui/icons-material/Event';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Close from '@mui/icons-material/Close';
 import { formatDate, formatTimeAgo } from '../../utils/dateFormatter';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';

@@ -26,7 +26,10 @@ import {
   Tooltip
 } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import { CheckCircle, Warning, Upload as UploadIcon, Description } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Warning from '@mui/icons-material/Warning';
+import UploadIcon from '@mui/icons-material/Upload';
+import Description from '@mui/icons-material/Description';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { documentService } from '../../services/documentService';
 import { studentService } from '../../services/studentService';

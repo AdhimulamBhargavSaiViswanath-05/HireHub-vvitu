@@ -1,5 +1,5 @@
 import { Alert, AlertTitle, Box, IconButton } from '@mui/material';
-import { Close as CloseIcon } from '@mui/icons-material';
+import CloseIcon from '@mui/icons-material/Close';
 import { useState } from 'react';
 
 const UrgentNotificationBanner = ({ applications = [], upcomingEvents = [] }) => {

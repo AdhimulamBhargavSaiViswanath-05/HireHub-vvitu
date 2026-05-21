@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Box, Typography, Alert, Chip, Stack, Divider, Button, Grid } from '@mui/material';
-import { CheckCircle, Cancel, School, TrendingUp, Person } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Cancel from '@mui/icons-material/Cancel';
+import School from '@mui/icons-material/School';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Person from '@mui/icons-material/Person';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { studentService } from '../../../services/studentService';
 import { driveService } from '../../../services/driveService';

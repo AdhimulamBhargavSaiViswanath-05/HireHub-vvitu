@@ -1,5 +1,9 @@
 import { Box, Typography, Paper, Stepper, Step, StepLabel, StepContent, Chip, Grid } from '@mui/material';
-import { Assessment, Code, Mic, Handshake, CheckCircle } from '@mui/icons-material';
+import Assessment from '@mui/icons-material/Assessment';
+import Code from '@mui/icons-material/Code';
+import Mic from '@mui/icons-material/Mic';
+import Handshake from '@mui/icons-material/Handshake';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 import { formatDate } from '../../../utils/dateFormatter';
 
 const ProcessTab = ({ drive }) => {

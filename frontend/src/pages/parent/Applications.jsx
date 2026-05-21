@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Box, Typography, Chip, useTheme, Button } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
-import { Work as WorkIcon, Download as DownloadIcon } from '@mui/icons-material';
+import WorkIcon from '@mui/icons-material/Work';
+import DownloadIcon from '@mui/icons-material/Download';
 import toast from 'react-hot-toast';
 import { getChildApplications, getChildApplicationRoundResults } from '../../services/parentService';
 import { downloadParentOfficialWorkbook } from '../../services/officialWorkbookExports';

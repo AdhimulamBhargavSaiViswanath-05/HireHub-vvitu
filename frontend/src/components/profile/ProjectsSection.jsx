@@ -22,7 +22,12 @@ import {
   Alert,
   useTheme
 } from '@mui/material';
-import { Add, Edit, Delete, GitHub, Language, Close } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Edit from '@mui/icons-material/Edit';
+import Delete from '@mui/icons-material/Delete';
+import GitHub from '@mui/icons-material/GitHub';
+import Language from '@mui/icons-material/Language';
+import Close from '@mui/icons-material/Close';
 import { useForm, Controller } from 'react-hook-form';
 import { elevatedSurfaceStyle, interactiveLiftStyle } from '../../theme/designSystem';
 

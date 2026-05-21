@@ -8,7 +8,9 @@ import {
   Paper,
   LinearProgress
 } from '@mui/material';
-import { Close as CloseIcon, ArrowForward, ArrowBack } from '@mui/icons-material';
+import CloseIcon from '@mui/icons-material/Close';
+import ArrowForward from '@mui/icons-material/ArrowForward';
+import ArrowBack from '@mui/icons-material/ArrowBack';
 import { useUIPreferences } from '../../context/UIPreferencesContext';
 
 const OnboardingTooltip = ({ steps, autoStart = true }) => {

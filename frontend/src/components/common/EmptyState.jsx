@@ -1,10 +1,8 @@
 import { Box, Typography, Paper } from '@mui/material';
-import {
-  InboxOutlined as InboxIcon,
-  SearchOff as SearchOffIcon,
-  AssignmentLate as AssignmentLateIcon,
-  EventBusy as EventBusyIcon
-} from '@mui/icons-material';
+import InboxIcon from '@mui/icons-material/InboxOutlined';
+import SearchOffIcon from '@mui/icons-material/SearchOff';
+import AssignmentLateIcon from '@mui/icons-material/AssignmentLate';
+import EventBusyIcon from '@mui/icons-material/EventBusy';
 
 const ICON_MAP = {
   inbox: InboxIcon,

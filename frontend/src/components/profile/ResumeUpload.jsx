@@ -11,7 +11,8 @@ import {
   Alert
 } from '@mui/material';
 import { useDropzone } from 'react-dropzone';
-import { CloudUpload, Description } from '@mui/icons-material';
+import CloudUpload from '@mui/icons-material/CloudUpload';
+import Description from '@mui/icons-material/Description';
 import toast from 'react-hot-toast';
 
 const ResumeUpload = ({ open, onClose, onUpload, isLoading }) => {

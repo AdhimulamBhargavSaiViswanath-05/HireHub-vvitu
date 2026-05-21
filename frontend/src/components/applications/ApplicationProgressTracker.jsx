@@ -8,16 +8,14 @@ import {
   Paper,
   Chip
 } from '@mui/material';
-import {
-  Assignment as AppliedIcon,
-  Visibility as ReviewIcon,
-  StarHalf as ShortlistIcon,
-  Event as InterviewIcon,
-  EmojiEvents as ResultIcon,
-  CheckCircle as CheckIcon,
-  Cancel as CancelIcon,
-  HourglassEmpty as PendingIcon
-} from '@mui/icons-material';
+import AppliedIcon from '@mui/icons-material/Assignment';
+import ReviewIcon from '@mui/icons-material/Visibility';
+import ShortlistIcon from '@mui/icons-material/StarHalf';
+import InterviewIcon from '@mui/icons-material/Event';
+import ResultIcon from '@mui/icons-material/EmojiEvents';
+import CheckIcon from '@mui/icons-material/CheckCircle';
+import CancelIcon from '@mui/icons-material/Cancel';
+import PendingIcon from '@mui/icons-material/HourglassEmpty';
 import { styled } from '@mui/material/styles';
 
 const ColorlibConnector = styled(StepConnector)(({ theme }) => ({

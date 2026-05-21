@@ -30,20 +30,18 @@ import {
   Typography,
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import {
-  Add,
-  CalendarMonth,
-  Code,
-  DeleteOutline,
-  Edit,
-  FactCheck,
-  Link as LinkIcon,
-  Download,
-  OpenInNew,
-  PictureAsPdf,
-  School,
-  Schedule,
-} from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import CalendarMonth from '@mui/icons-material/CalendarMonth';
+import Code from '@mui/icons-material/Code';
+import DeleteOutline from '@mui/icons-material/DeleteOutline';
+import Edit from '@mui/icons-material/Edit';
+import FactCheck from '@mui/icons-material/FactCheck';
+import LinkIcon from '@mui/icons-material/Link';
+import Download from '@mui/icons-material/Download';
+import OpenInNew from '@mui/icons-material/OpenInNew';
+import PictureAsPdf from '@mui/icons-material/PictureAsPdf';
+import School from '@mui/icons-material/School';
+import Schedule from '@mui/icons-material/Schedule';
 
 import {
   elevatedSurfaceStyle,

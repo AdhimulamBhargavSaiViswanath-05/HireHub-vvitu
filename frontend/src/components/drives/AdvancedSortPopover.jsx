@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { Box, Button, Popover, Typography, Paper } from '@mui/material';
-import { Schedule, TrendingUp, TrendingDown, FiberNew, History, KeyboardArrowDown } from '@mui/icons-material';
+import Schedule from '@mui/icons-material/Schedule';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import TrendingDown from '@mui/icons-material/TrendingDown';
+import FiberNew from '@mui/icons-material/FiberNew';
+import History from '@mui/icons-material/History';
+import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 
 const AdvancedSortPopover = ({ currentSort, onSortChange }) => {
   const [anchorEl, setAnchorEl] = useState(null);

@@ -15,15 +15,13 @@ import {
   Chip,
   Alert
 } from '@mui/material';
-import {
-  Notifications as NotificationsIcon,
-  CheckCircle,
-  Info,
-  Warning,
-  Error as ErrorIcon,
-  Delete,
-  DoneAll
-} from '@mui/icons-material';
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Info from '@mui/icons-material/Info';
+import Warning from '@mui/icons-material/Warning';
+import ErrorIcon from '@mui/icons-material/Error';
+import Delete from '@mui/icons-material/Delete';
+import DoneAll from '@mui/icons-material/DoneAll';
 import { useNavigate } from 'react-router-dom';
 import { notificationService } from '../../services/notificationService';
 import { applicationService } from '../../services/applicationService';

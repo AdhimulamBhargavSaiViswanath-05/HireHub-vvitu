@@ -50,32 +50,30 @@ import {
   TimelineDot,
   TimelineOppositeContent
 } from '@mui/lab';
-import {
-  ArrowBack as ArrowBackIcon,
-  Edit as EditIcon,
-  Send as SendIcon,
-  CheckCircle as CheckCircleIcon,
-  Cancel as CancelIcon,
-  Email as EmailIcon,
-  Phone as PhoneIcon,
-  Person as PersonIcon,
-  Description as DescriptionIcon,
-  Announcement as AnnouncementIcon,
-  Schedule as ScheduleIcon,
-  Info as InfoIcon,
-  PostAdd as PostAddIcon,
-  ExpandMore as ExpandMoreIcon,
-  PlayArrow as PlayArrowIcon,
-  HourglassEmpty as PendingIcon,
-  Close as RejectIcon,
-  Group as GroupIcon,
-  People as PeopleIcon,
-  AccessTime as AccessTimeIcon,
-  Work as WorkIcon,
-  Code as CodeIcon,
-  Star as StarIcon,
-  Warning as WarningIcon
-} from '@mui/icons-material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import EditIcon from '@mui/icons-material/Edit';
+import SendIcon from '@mui/icons-material/Send';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CancelIcon from '@mui/icons-material/Cancel';
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import PersonIcon from '@mui/icons-material/Person';
+import DescriptionIcon from '@mui/icons-material/Description';
+import AnnouncementIcon from '@mui/icons-material/Announcement';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import InfoIcon from '@mui/icons-material/Info';
+import PostAddIcon from '@mui/icons-material/PostAdd';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import PendingIcon from '@mui/icons-material/HourglassEmpty';
+import RejectIcon from '@mui/icons-material/Close';
+import GroupIcon from '@mui/icons-material/Group';
+import PeopleIcon from '@mui/icons-material/People';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import WorkIcon from '@mui/icons-material/Work';
+import CodeIcon from '@mui/icons-material/Code';
+import StarIcon from '@mui/icons-material/Star';
+import WarningIcon from '@mui/icons-material/Warning';
 import toast from 'react-hot-toast';
 import {
   getNotificationById,

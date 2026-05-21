@@ -21,7 +21,11 @@ import {
   Stack,
   useTheme
 } from '@mui/material';
-import { Add, Delete, EmojiEvents, VerifiedUser, Edit } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Delete from '@mui/icons-material/Delete';
+import EmojiEvents from '@mui/icons-material/EmojiEvents';
+import VerifiedUser from '@mui/icons-material/VerifiedUser';
+import Edit from '@mui/icons-material/Edit';
 import { useForm, Controller } from 'react-hook-form';
 import { elevatedSurfaceStyle } from '../../theme/designSystem';
 

@@ -17,16 +17,14 @@ import {
   Tooltip,
   Divider
 } from '@mui/material';
-import {
-  Delete as DeleteIcon,
-  DoneAll as DoneAllIcon,
-  Check as CheckIcon,
-  NotificationsActive as NotificationsIcon,
-  CheckCircle as CheckCircleIcon,
-  HighlightOff as HighlightOffIcon,
-  Schedule as ScheduleIcon,
-  Info as InfoIcon
-} from '@mui/icons-material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import DoneAllIcon from '@mui/icons-material/DoneAll';
+import CheckIcon from '@mui/icons-material/Check';
+import NotificationsIcon from '@mui/icons-material/NotificationsActive';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import InfoIcon from '@mui/icons-material/Info';
 import toast from 'react-hot-toast';
 import {
   getParentNotifications,

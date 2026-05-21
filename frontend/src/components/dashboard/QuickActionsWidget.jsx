@@ -1,10 +1,8 @@
 import { Box, Card, CardContent, Typography, Button, Grid } from '@mui/material';
-import {
-  AddCircle as AddCircleIcon,
-  CloudUpload as CloudUploadIcon,
-  Schedule as CalendarIcon,
-  TrendingUp as TrendingUpIcon
-} from '@mui/icons-material';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import CalendarIcon from '@mui/icons-material/Schedule';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 
 const QuickActionsWidget = ({ onApplyClick, onTrackClick }) => {
   const quickActions = [

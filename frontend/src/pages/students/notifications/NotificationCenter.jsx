@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Box, Typography, Button, Tabs, Tab, Dialog, DialogTitle, DialogContent, IconButton, useTheme } from '@mui/material';
-import { CheckCircle, Settings as SettingsIcon, Close, Notifications } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import SettingsIcon from '@mui/icons-material/Settings';
+import Close from '@mui/icons-material/Close';
+import Notifications from '@mui/icons-material/Notifications';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationService } from '../../../services/notificationService';
 import NotificationList from '../../../components/notifications/NotificationList';

@@ -13,16 +13,14 @@ import {
   Button,
   useTheme,
 } from '@mui/material';
-import {
-  AccessTime as AccessTimeIcon,
-  Assessment as AssessmentIcon,
-  Dashboard as DashboardIcon,
-  Download as DownloadIcon,
-  People as PeopleIcon,
-  Forum as ForumIcon,
-  PendingActions as PendingActionsIcon,
-  AdminPanelSettings as AdminIcon,
-} from '@mui/icons-material';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import DownloadIcon from '@mui/icons-material/Download';
+import PeopleIcon from '@mui/icons-material/People';
+import ForumIcon from '@mui/icons-material/Forum';
+import PendingActionsIcon from '@mui/icons-material/PendingActions';
+import AdminIcon from '@mui/icons-material/AdminPanelSettings';
 import toast from 'react-hot-toast';
 import {
   getDirectorDashboardStats,

@@ -8,13 +8,11 @@ import {
   Paper,
   useTheme
 } from '@mui/material';
-import {
-  CheckCircle,
-  AccountCircle,
-  Description,
-  Work,
-  Send
-} from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import AccountCircle from '@mui/icons-material/AccountCircle';
+import Description from '@mui/icons-material/Description';
+import Work from '@mui/icons-material/Work';
+import Send from '@mui/icons-material/Send';
 
 const GettingStartedCard = ({ profile, applications, onNavigate }) => {
   const theme = useTheme();

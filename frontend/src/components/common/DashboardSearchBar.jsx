@@ -15,12 +15,10 @@ import {
   Popper,
   ClickAwayListener
 } from '@mui/material';
-import {
-  Search as SearchIcon,
-  Business as BusinessIcon,
-  Close as CloseIcon,
-  TrendingUp as TrendingIcon
-} from '@mui/icons-material';
+import SearchIcon from '@mui/icons-material/Search';
+import BusinessIcon from '@mui/icons-material/Business';
+import CloseIcon from '@mui/icons-material/Close';
+import TrendingIcon from '@mui/icons-material/TrendingUp';
 import { useState, useRef, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { driveService } from '../../services/driveService';

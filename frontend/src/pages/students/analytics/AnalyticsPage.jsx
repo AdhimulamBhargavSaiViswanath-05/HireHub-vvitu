@@ -1,5 +1,16 @@
 import { Box, Typography, Paper, Grid, Card, CardContent, Alert, LinearProgress, Chip, CircularProgress, useTheme } from '@mui/material';
-import { TrendingUp, Business, School, EmojiEvents, Assessment, Psychology, TrendingDown, ShowChart, Schedule, HourglassEmpty, BarChart as BarChartIcon, AttachMoney } from '@mui/icons-material';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Business from '@mui/icons-material/Business';
+import School from '@mui/icons-material/School';
+import EmojiEvents from '@mui/icons-material/EmojiEvents';
+import Assessment from '@mui/icons-material/Assessment';
+import Psychology from '@mui/icons-material/Psychology';
+import TrendingDown from '@mui/icons-material/TrendingDown';
+import ShowChart from '@mui/icons-material/ShowChart';
+import Schedule from '@mui/icons-material/Schedule';
+import HourglassEmpty from '@mui/icons-material/HourglassEmpty';
+import BarChartIcon from '@mui/icons-material/BarChart';
+import AttachMoney from '@mui/icons-material/AttachMoney';
 import { useQuery } from '@tanstack/react-query';
 import analyticsService from '../../../services/analyticsService';
 import { 

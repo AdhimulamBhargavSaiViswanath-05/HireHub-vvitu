@@ -9,13 +9,11 @@ import {
   Chip,
   useTheme
 } from '@mui/material';
-import {
-  Event as EventIcon,
-  Business,
-  AccessTime,
-  LocationOn,
-  EventAvailable
-} from '@mui/icons-material';
+import EventIcon from '@mui/icons-material/Event';
+import Business from '@mui/icons-material/Business';
+import AccessTime from '@mui/icons-material/AccessTime';
+import LocationOn from '@mui/icons-material/LocationOn';
+import EventAvailable from '@mui/icons-material/EventAvailable';
 import { format, isSameDay } from 'date-fns';
 
 const EventsList = ({ events, selectedDate }) => {

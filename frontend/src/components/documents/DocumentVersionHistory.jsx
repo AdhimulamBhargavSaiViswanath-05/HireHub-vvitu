@@ -13,7 +13,9 @@ import {
   Chip,
   Box
 } from '@mui/material';
-import { Download, Restore, CheckCircle } from '@mui/icons-material';
+import Download from '@mui/icons-material/Download';
+import Restore from '@mui/icons-material/Restore';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 import { formatDate } from '../../utils/dateFormatter';
 
 const DocumentVersionHistory = ({ open, onClose, document, onRestore }) => {

@@ -35,20 +35,18 @@ import {
   MenuItem,
   useTheme
 } from '@mui/material';
-import {
-  Search as SearchIcon,
-  Add as AddIcon,
-  Edit as EditIcon,
-  Delete as DeleteIcon,
-  Visibility as VisibilityIcon,
-  Email as EmailIcon,
-  Phone as PhoneIcon,
-  Person as PersonIcon,
-  Badge as BadgeIcon,
-  AdminPanelSettings as AdminIcon,
-  CheckCircle as CheckCircleIcon,
-  Block as BlockIcon
-} from '@mui/icons-material';
+import SearchIcon from '@mui/icons-material/Search';
+import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import PersonIcon from '@mui/icons-material/Person';
+import BadgeIcon from '@mui/icons-material/Badge';
+import AdminIcon from '@mui/icons-material/AdminPanelSettings';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import BlockIcon from '@mui/icons-material/Block';
 import toast from 'react-hot-toast';
 import { getDirectorStaff } from '../../services/directorDashboardService';
 import {

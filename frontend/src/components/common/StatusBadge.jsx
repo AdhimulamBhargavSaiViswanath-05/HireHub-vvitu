@@ -1,13 +1,11 @@
 import { Chip } from '@mui/material';
-import {
-  CheckCircle,
-  AccessTime,
-  Cancel,
-  Schedule,
-  EmojiEvents,
-  PendingActions,
-  Block
-} from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import AccessTime from '@mui/icons-material/AccessTime';
+import Cancel from '@mui/icons-material/Cancel';
+import Schedule from '@mui/icons-material/Schedule';
+import EmojiEvents from '@mui/icons-material/EmojiEvents';
+import PendingActions from '@mui/icons-material/PendingActions';
+import Block from '@mui/icons-material/Block';
 import { APPLICATION_STATUS_COLORS, APPLICATION_STATUS_LABELS } from '../../utils/constants';
 
 // Icon mapping for different statuses (for accessibility - not color-dependent)

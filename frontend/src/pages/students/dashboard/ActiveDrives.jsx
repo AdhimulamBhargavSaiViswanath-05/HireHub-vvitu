@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Container, Typography, Box, Chip, useTheme } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
-import { BusinessCenter as BusinessCenterIcon } from '@mui/icons-material';
+import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import { driveService } from '../../../services/driveService';
 import { applicationService } from '../../../services/applicationService';
 import { studentService } from '../../../services/studentService';

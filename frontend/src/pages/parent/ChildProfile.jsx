@@ -15,21 +15,19 @@ import {
   Alert,
   useTheme,
 } from '@mui/material';
-import {
-  Email,
-  Phone,
-  School,
-  LocationOn,
-  LinkedIn,
-  GitHub,
-  Language,
-  Twitter,
-  Code,
-  YouTube,
-  Description,
-  OpenInNew,
-  Download,
-} from '@mui/icons-material';
+import Email from '@mui/icons-material/Email';
+import Phone from '@mui/icons-material/Phone';
+import School from '@mui/icons-material/School';
+import LocationOn from '@mui/icons-material/LocationOn';
+import LinkedIn from '@mui/icons-material/LinkedIn';
+import GitHub from '@mui/icons-material/GitHub';
+import Language from '@mui/icons-material/Language';
+import Twitter from '@mui/icons-material/Twitter';
+import Code from '@mui/icons-material/Code';
+import YouTube from '@mui/icons-material/YouTube';
+import Description from '@mui/icons-material/Description';
+import OpenInNew from '@mui/icons-material/OpenInNew';
+import Download from '@mui/icons-material/Download';
 import { getChildProfile, downloadChildProfileDocument } from '../../services/parentService';
 import { downloadParentOfficialWorkbook } from '../../services/officialWorkbookExports';
 import EducationTimeline from '../../components/profile/EducationTimeline';

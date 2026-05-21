@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Box, Typography, Chip, Stack, Grid, Alert } from '@mui/material';
-import { CheckCircle, Cancel, School, RadioButtonUnchecked, Description } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Cancel from '@mui/icons-material/Cancel';
+import School from '@mui/icons-material/School';
+import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
+import Description from '@mui/icons-material/Description';
 import { formatDate } from '../../../utils/dateFormatter';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { driveService } from '../../../services/driveService';

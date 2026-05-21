@@ -9,7 +9,8 @@ import {
   Divider,
   Stack
 } from '@mui/material';
-import { Close as CloseIcon, Keyboard } from '@mui/icons-material';
+import CloseIcon from '@mui/icons-material/Close';
+import Keyboard from '@mui/icons-material/Keyboard';
 
 const KeyboardShortcutsDialog = ({ open, onClose }) => {
   const shortcuts = [

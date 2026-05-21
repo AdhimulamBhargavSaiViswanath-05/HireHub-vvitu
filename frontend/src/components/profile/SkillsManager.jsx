@@ -8,7 +8,8 @@ import {
   IconButton,
   Stack
 } from '@mui/material';
-import { Add, Close } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Close from '@mui/icons-material/Close';
 
 const SkillsManager = ({ skills = [], onSkillsChange, readOnly = false }) => {
   const [newSkill, setNewSkill] = useState('');

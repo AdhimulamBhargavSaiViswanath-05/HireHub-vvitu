@@ -36,7 +36,14 @@ import {
   Radio,
   Alert
 } from '@mui/material';
-import { ExpandMore, ExpandLess, CheckCircle, RadioButtonUnchecked, OpenInNew, Download, Close, WarningAmber } from '@mui/icons-material';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
+import OpenInNew from '@mui/icons-material/OpenInNew';
+import Download from '@mui/icons-material/Download';
+import Close from '@mui/icons-material/Close';
+import WarningAmber from '@mui/icons-material/WarningAmber';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alpha } from '@mui/material/styles';
 import AdvancedApplicationsSortPopover from './AdvancedApplicationsSortPopover';

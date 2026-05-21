@@ -13,14 +13,12 @@ import {
   ListItemText,
   useTheme
 } from '@mui/material';
-import {
-  Person as PersonIcon,
-  Assignment as AssignmentIcon,
-  History as HistoryIcon,
-  CheckCircle as CheckCircleIcon,
-  ArrowForward as ArrowForwardIcon,
-  Groups as GroupsIcon
-} from '@mui/icons-material';
+import PersonIcon from '@mui/icons-material/Person';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import HistoryIcon from '@mui/icons-material/History';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import GroupsIcon from '@mui/icons-material/Groups';
 import { useNavigate } from 'react-router-dom';
 import { getParentDashboard } from '../../services/parentService';
 import toast from 'react-hot-toast';

@@ -7,15 +7,13 @@ import {
   Typography,
   Box
 } from '@mui/material';
-import {
-  Help as HelpIcon,
-  Assignment as ApplicationIcon,
-  CheckCircle as EligibilityIcon,
-  Timeline as TrackIcon,
-  ContactSupport as ContactIcon,
-  QuestionAnswer as FaqIcon,
-  VideoLibrary as VideoIcon
-} from '@mui/icons-material';
+import HelpIcon from '@mui/icons-material/Help';
+import ApplicationIcon from '@mui/icons-material/Assignment';
+import EligibilityIcon from '@mui/icons-material/CheckCircle';
+import TrackIcon from '@mui/icons-material/Timeline';
+import ContactIcon from '@mui/icons-material/ContactSupport';
+import FaqIcon from '@mui/icons-material/QuestionAnswer';
+import VideoIcon from '@mui/icons-material/VideoLibrary';
 
 const QuickHelpMenu = ({ anchorEl, open, onClose, onNavigate }) => {
   const handleMenuClick = (action) => {

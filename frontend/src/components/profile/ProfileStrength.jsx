@@ -1,5 +1,10 @@
 import { Box, Paper, Typography, LinearProgress, Chip, Stack, Tooltip } from '@mui/material';
-import { TrendingUp, School, Work, EmojiEvents, VerifiedUser, Code } from '@mui/icons-material';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import School from '@mui/icons-material/School';
+import Work from '@mui/icons-material/Work';
+import EmojiEvents from '@mui/icons-material/EmojiEvents';
+import VerifiedUser from '@mui/icons-material/VerifiedUser';
+import Code from '@mui/icons-material/Code';
 
 const ProfileStrength = ({ strength }) => {
   if (!strength) return null;

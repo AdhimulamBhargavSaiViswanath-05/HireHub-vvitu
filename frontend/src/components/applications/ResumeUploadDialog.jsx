@@ -20,15 +20,13 @@ import {
   Divider,
   useTheme
 } from '@mui/material';
-import {
-  CloudUpload,
-  Description,
-  CheckCircle,
-  Warning,
-  Visibility,
-  Delete,
-  Info
-} from '@mui/icons-material';
+import CloudUpload from '@mui/icons-material/CloudUpload';
+import Description from '@mui/icons-material/Description';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Warning from '@mui/icons-material/Warning';
+import Visibility from '@mui/icons-material/Visibility';
+import Delete from '@mui/icons-material/Delete';
+import Info from '@mui/icons-material/Info';
 import { useQuery } from '@tanstack/react-query';
 import { documentService } from '../../services/documentService';
 import { formatDate } from '../../utils/dateFormatter';

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Box, Typography, Chip, useTheme, MenuItem, TextField, Alert, Menu, IconButton, Tooltip } from '@mui/material';
-import { Work as WorkIcon, Download } from '@mui/icons-material';
+import WorkIcon from '@mui/icons-material/Work';
+import Download from '@mui/icons-material/Download';
 import toast from 'react-hot-toast';
 import { downloadHodOfficialWorkbook } from '../../services/officialWorkbookExports';
 import ApplicationsList from '../../components/applications/ApplicationsList';

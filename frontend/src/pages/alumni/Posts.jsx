@@ -25,21 +25,19 @@ import {
   Typography,
   useMediaQuery
 } from '@mui/material';
-import {
-  Add as AddIcon,
-  AddCircle as AddCircleIcon,
-  Article as ArticleIcon,
-  Delete as DeleteIcon,
-  Edit as EditIcon,
-  Event as EventIcon,
-  FormatBold as FormatBoldIcon,
-  FormatItalic as FormatItalicIcon,
-  FormatListBulleted as FormatListBulletedIcon,
-  Lightbulb as LightbulbIcon,
-  Business as BusinessIcon,
-  Work as WorkIcon,
-  CloudUpload as CloudUploadIcon
-} from '@mui/icons-material';
+import AddIcon from '@mui/icons-material/Add';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import ArticleIcon from '@mui/icons-material/Article';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import EventIcon from '@mui/icons-material/Event';
+import FormatBoldIcon from '@mui/icons-material/FormatBold';
+import FormatItalicIcon from '@mui/icons-material/FormatItalic';
+import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import BusinessIcon from '@mui/icons-material/Business';
+import WorkIcon from '@mui/icons-material/Work';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { format } from 'date-fns';

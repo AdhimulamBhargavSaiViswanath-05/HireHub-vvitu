@@ -10,13 +10,11 @@ import {
   Alert,
   Divider 
 } from '@mui/material';
-import {
-  CheckCircle,
-  TrendingUp,
-  Lightbulb,
-  Star,
-  Warning
-} from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Lightbulb from '@mui/icons-material/Lightbulb';
+import Star from '@mui/icons-material/Star';
+import Warning from '@mui/icons-material/Warning';
 import { elevatedSurfaceStyle, softInsetStyle } from '../../theme/designSystem';
 
 const FeedbackView = ({ feedback }) => {

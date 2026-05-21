@@ -1,7 +1,9 @@
 import { Box, Typography, Button, Chip, useTheme } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { Business as BusinessIcon, Work as WorkIcon, Download as DownloadIcon } from '@mui/icons-material';
+import BusinessIcon from '@mui/icons-material/Business';
+import WorkIcon from '@mui/icons-material/Work';
+import DownloadIcon from '@mui/icons-material/Download';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { applicationService } from '../../../services/applicationService';

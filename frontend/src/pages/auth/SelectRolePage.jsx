@@ -13,17 +13,15 @@ import {
   Card,
   CardContent
 } from '@mui/material';
-import {
-  School as SchoolIcon,
-  BusinessCenter as BusinessCenterIcon,
-  AdminPanelSettings as AdminIcon,
-  SupervisorAccount as SupervisorAccountIcon,
-  Psychology as PsychologyIcon,
-  FamilyRestroom as FamilyRestroomIcon,
-  Campaign as CampaignIcon,
-  ArrowForward as ArrowForwardIcon,
-  PersonAdd as PersonAddIcon
-} from '@mui/icons-material';
+import SchoolIcon from '@mui/icons-material/School';
+import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
+import AdminIcon from '@mui/icons-material/AdminPanelSettings';
+import SupervisorAccountIcon from '@mui/icons-material/SupervisorAccount';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
+import CampaignIcon from '@mui/icons-material/Campaign';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import Navbar from '../../components/layout/Navbar';
 import Footer from '../../components/common/Footer';
 

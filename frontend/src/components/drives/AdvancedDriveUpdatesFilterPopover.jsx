@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Box, Button, Popover, Typography, Paper, Chip } from '@mui/material';
-import { FilterList, KeyboardArrowDown, CheckCircle } from '@mui/icons-material';
+import FilterList from '@mui/icons-material/FilterList';
+import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 
 const AdvancedDriveUpdatesFilterPopover = ({ currentFilter, onFilterChange, roles = [] }) => {
   const [anchorEl, setAnchorEl] = useState(null);

@@ -82,6 +82,24 @@ alumni_posts = db.alumni_posts  # Alumni posts (job opportunities, insights, rev
 
 
 # ========================================
+# MEETING INFO COLLECTIONS
+# ========================================
+meetings = db.meetings
+meeting_reads = db.meeting_reads  # Student read tracking
+
+# Create indexes for meetings (idempotent - safe to run on every startup)
+try:
+    meetings.create_index("status")
+    meetings.create_index("createdBy")
+    meetings.create_index("date")
+    meetings.create_index("eligibleBranches")
+    meetings.create_index([("status", 1), ("isDeleted", 1)])  # Compound for student queries
+    meeting_reads.create_index([("meetingId", 1), ("studentEmail", 1)], unique=True)
+except Exception as e:
+    print(f"[WARNING] Meeting index creation skipped: {e}")
+
+
+# ========================================
 # SHARED/COMMON COLLECTIONS
 # ========================================
 audit_logs = db.audit_logs

@@ -35,19 +35,17 @@ import {
   Grid,
   useTheme
 } from '@mui/material';
-import {
-  Search as SearchIcon,
-  FilterList as FilterIcon,
-  Download as DownloadIcon,
-  Visibility as VisibilityIcon,
-  Email as EmailIcon,
-  Phone as PhoneIcon,
-  School as SchoolIcon,
-  Person as PersonIcon,
-  CheckCircle as CheckCircleIcon,
-  Pending as PendingIcon,
-  Business as BusinessIcon
-} from '@mui/icons-material';
+import SearchIcon from '@mui/icons-material/Search';
+import FilterIcon from '@mui/icons-material/FilterList';
+import DownloadIcon from '@mui/icons-material/Download';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import EmailIcon from '@mui/icons-material/Email';
+import PhoneIcon from '@mui/icons-material/Phone';
+import SchoolIcon from '@mui/icons-material/School';
+import PersonIcon from '@mui/icons-material/Person';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import PendingIcon from '@mui/icons-material/Pending';
+import BusinessIcon from '@mui/icons-material/Business';
 import toast from 'react-hot-toast';
 import { getDirectorStudents } from '../../services/directorDashboardService';
 import { downloadDirectorOfficialWorkbook } from '../../services/officialWorkbookExports';

@@ -14,12 +14,10 @@ import {
   Chip,
   MenuItem
 } from '@mui/material';
-import {
-  Visibility as VisibilityIcon,
-  VisibilityOff as VisibilityOffIcon,
-  Psychology as PsychologyIcon,
-  ArrowBack as ArrowBackIcon
-} from '@mui/icons-material';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import PsychologyIcon from '@mui/icons-material/Psychology';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
 

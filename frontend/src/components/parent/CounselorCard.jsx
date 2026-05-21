@@ -13,12 +13,10 @@ import {
   CardContent,
   alpha
 } from '@mui/material';
-import {
-  Phone as PhoneIcon,
-  Email as EmailIcon,
-  School as SchoolIcon,
-  WorkOutline as DepartmentIcon
-} from '@mui/icons-material';
+import PhoneIcon from '@mui/icons-material/Phone';
+import EmailIcon from '@mui/icons-material/Email';
+import SchoolIcon from '@mui/icons-material/School';
+import DepartmentIcon from '@mui/icons-material/WorkOutline';
 import { getChildCounselor } from '../../services/parentService';
 
 const CounselorCard = ({ variant = 'default' }) => {

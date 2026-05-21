@@ -12,14 +12,12 @@ import {
   useTheme,
   Stack,
 } from '@mui/material';
-import {
-  Assessment as AssessmentIcon,
-  TrendingUp as TrendingUpIcon,
-  School as SchoolIcon,
-  Business as BusinessIcon,
-  Timeline as TimelineIcon,
-  Download as DownloadIcon,
-} from '@mui/icons-material';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import SchoolIcon from '@mui/icons-material/School';
+import BusinessIcon from '@mui/icons-material/Business';
+import TimelineIcon from '@mui/icons-material/Timeline';
+import DownloadIcon from '@mui/icons-material/Download';
 import {
   BarChart,
   Bar,

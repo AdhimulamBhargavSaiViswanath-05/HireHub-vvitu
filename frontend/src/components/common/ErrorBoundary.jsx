@@ -1,6 +1,8 @@
 import React from 'react';
 import { Box, Container, Typography, Button, Paper } from '@mui/material';
-import { ErrorOutline, Refresh, Home } from '@mui/icons-material';
+import ErrorOutline from '@mui/icons-material/ErrorOutline';
+import Refresh from '@mui/icons-material/Refresh';
+import Home from '@mui/icons-material/Home';
 
 /**
  * ERROR BOUNDARY COMPONENT

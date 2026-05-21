@@ -160,6 +160,13 @@ from modules.cdc_director.routes.auth import router as director_auth_router
 from modules.cdc_director.routes.dashboard import router as director_dashboard_router
 
 # ============================
+# MEETING INFO ROUTES
+# ============================
+from modules.cdc.routes.meetings import router as cdc_meetings_router
+from modules.cdc.routes.meeting_approvals import router as meeting_approvals_router
+from modules.student.routes.meeting_routes import router as student_meetings_router
+
+# ============================
 # CDC DIRECTOR MODULE ROUTES
 # ============================
 # from modules.cdc_director.routes.auth import router as director_auth_router
@@ -274,6 +281,7 @@ app.include_router(education_lookup_router, prefix="/api/student", tags=["Educat
 app.include_router(drive_router, prefix="/api/student", tags=["Placement Drives"])
 app.include_router(profile_router, prefix="/api/student", tags=["Student Profiles"])
 app.include_router(support_router, prefix="/api/student", tags=["Support"])
+app.include_router(student_meetings_router, prefix="/api/student", tags=["Student Meetings"])
 
 # ============================
 # CDC API ROUTES
@@ -283,12 +291,14 @@ app.include_router(cdc_dashboard_router, tags=["CDC Dashboard"])
 app.include_router(cdc_notifications_router, tags=["CDC Notifications"])
 app.include_router(cdc_queries_router, tags=["Queries"])
 app.include_router(cdc_profile_router, prefix="/api/cdc", tags=["CDC Profile"])
+app.include_router(cdc_meetings_router, tags=["CDC Meetings"])
 
 # ============================
 # CDC DIRECTOR API ROUTES
 # ============================
 app.include_router(director_auth_router, tags=["Director Auth"])
 app.include_router(director_dashboard_router, tags=["Director Dashboard"])
+app.include_router(meeting_approvals_router, tags=["Meeting Approvals"])
 
 # ============================
 # [ON-HOLD] HOD API ROUTES

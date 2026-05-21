@@ -1,5 +1,5 @@
 import { Box, Paper, Typography, Stack, Grid } from '@mui/material';
-import { Lightbulb } from '@mui/icons-material';
+import Lightbulb from '@mui/icons-material/Lightbulb';
 
 const ImprovementTips = ({ strength }) => {
   if (!strength || !strength.improvementTips || strength.improvementTips.length === 0) {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTheme } from '@mui/material/styles';
 import { Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Grid, Stack, Typography } from '@mui/material';
-import { BarChart as BarChartIcon } from '@mui/icons-material';
+import BarChartIcon from '@mui/icons-material/BarChart';
 import { getMyPostAnalytics } from '../../services/alumniService';
 import { elevatedSurfaceStyle, heroSectionStyle, pageBackgroundStyle } from '../../theme/designSystem';
 import {
@@ -17,7 +17,7 @@ import {
   XAxis,
   YAxis
 } from 'recharts';
-import { Download as DownloadIcon } from '@mui/icons-material';
+import DownloadIcon from '@mui/icons-material/Download';
 import toast from 'react-hot-toast';
 import { downloadAlumniOfficialWorkbook } from '../../services/officialWorkbookExports';
 

@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react';
 import { Box, Typography, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, FormControl, Select, MenuItem, InputAdornment, TextField, CircularProgress, Alert } from '@mui/material';
-import { Search, People, CheckCircle, ArrowUpward } from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
+import People from '@mui/icons-material/People';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import ArrowUpward from '@mui/icons-material/ArrowUpward';
 import { useQuery } from '@tanstack/react-query';
 import { driveService } from '../../../services/driveService';
 import { elevatedSurfaceStyle, softInsetStyle } from '../../../theme/designSystem';

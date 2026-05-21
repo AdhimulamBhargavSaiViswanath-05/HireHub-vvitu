@@ -18,7 +18,8 @@ import {
   TableRow,
   Paper
 } from '@mui/material';
-import { Assessment as AssessmentIcon, Download as DownloadIcon } from '@mui/icons-material';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import DownloadIcon from '@mui/icons-material/Download';
 import toast from 'react-hot-toast';
 import { getCollegeAnalytics } from '../../services/parentService';
 import { downloadParentOfficialWorkbook } from '../../services/officialWorkbookExports';

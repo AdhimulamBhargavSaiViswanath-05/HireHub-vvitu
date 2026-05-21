@@ -1,5 +1,8 @@
 import { Card, CardContent, Typography, Box, Button, Chip } from '@mui/material';
-import { Business, CalendarToday, ArrowForward, Feedback } from '@mui/icons-material';
+import Business from '@mui/icons-material/Business';
+import CalendarToday from '@mui/icons-material/CalendarToday';
+import ArrowForward from '@mui/icons-material/ArrowForward';
+import Feedback from '@mui/icons-material/Feedback';
 import { useNavigate } from 'react-router-dom';
 import { formatDate } from '../../utils/dateFormatter';
 import { StatusBadge } from '../common/StatusBadge';

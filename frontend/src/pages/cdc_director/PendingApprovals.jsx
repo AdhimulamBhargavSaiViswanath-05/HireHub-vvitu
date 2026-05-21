@@ -27,15 +27,13 @@ import {
   Divider,
   useTheme
 } from '@mui/material';
-import {
-  CheckCircle as ApproveIcon,
-  Cancel as RejectIcon,
-  Visibility as ViewIcon,
-  Business as BusinessIcon,
-  Schedule as ScheduleIcon,
-  Person as PersonIcon,
-  AccessTime as AccessTimeIcon
-} from '@mui/icons-material';
+import ApproveIcon from '@mui/icons-material/CheckCircle';
+import RejectIcon from '@mui/icons-material/Cancel';
+import ViewIcon from '@mui/icons-material/Visibility';
+import BusinessIcon from '@mui/icons-material/Business';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import PersonIcon from '@mui/icons-material/Person';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import toast from 'react-hot-toast';
 import { getPendingApprovals, getApprovedDrives, getRejectedDrives, approveDrive, rejectDrive } from '../../services/directorDashboardService';
 import {

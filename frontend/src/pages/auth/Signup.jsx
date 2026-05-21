@@ -13,10 +13,8 @@ import {
   InputAdornment,
   IconButton
 } from '@mui/material';
-import {
-  Visibility as VisibilityIcon,
-  VisibilityOff as VisibilityOffIcon
-} from '@mui/icons-material';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { useAuth } from '../../context/AuthContext';
 import { BRANCHES } from '../../utils/constants';
 import toast from 'react-hot-toast';

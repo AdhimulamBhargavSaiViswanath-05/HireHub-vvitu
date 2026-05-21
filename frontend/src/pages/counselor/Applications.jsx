@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from 'react';
 import { Box, Typography, Chip, useTheme, MenuItem, TextField, Alert, Menu, IconButton, Tooltip } from '@mui/material';
-import { Work as WorkIcon, Download } from '@mui/icons-material';
+import WorkIcon from '@mui/icons-material/Work';
+import Download from '@mui/icons-material/Download';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';

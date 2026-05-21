@@ -1,5 +1,9 @@
 import { Box, Typography, Paper, Grid } from '@mui/material';
-import { Person, Email, Phone, CalendarToday, Update } from '@mui/icons-material';
+import Person from '@mui/icons-material/Person';
+import Email from '@mui/icons-material/Email';
+import Phone from '@mui/icons-material/Phone';
+import CalendarToday from '@mui/icons-material/CalendarToday';
+import Update from '@mui/icons-material/Update';
 import { formatDate } from '../../../utils/dateFormatter';
 
 const TeamTab = ({ drive }) => {

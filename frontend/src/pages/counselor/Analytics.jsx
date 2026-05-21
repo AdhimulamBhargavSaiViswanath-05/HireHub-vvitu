@@ -10,7 +10,8 @@ import {
   Alert,
   useTheme,
 } from '@mui/material';
-import { Assessment as AssessmentIcon, Download as DownloadIcon } from '@mui/icons-material';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import DownloadIcon from '@mui/icons-material/Download';
 import {
   ResponsiveContainer,
   CartesianGrid,

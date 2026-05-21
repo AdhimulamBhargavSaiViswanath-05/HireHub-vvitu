@@ -8,7 +8,8 @@ import {
   IconButton,
   Typography
 } from '@mui/material';
-import { Close, Download } from '@mui/icons-material';
+import Close from '@mui/icons-material/Close';
+import Download from '@mui/icons-material/Download';
 import { useEffect, useState } from 'react';
 import { documentService } from '../../services/documentService';
 

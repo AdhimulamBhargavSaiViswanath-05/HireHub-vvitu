@@ -10,13 +10,11 @@ import {
   Divider,
   Stack
 } from '@mui/material';
-import {
-  Business,
-  Work,
-  AccountBalance,
-  Schedule,
-  CheckCircle
-} from '@mui/icons-material';
+import Business from '@mui/icons-material/Business';
+import Work from '@mui/icons-material/Work';
+import AccountBalance from '@mui/icons-material/AccountBalance';
+import Schedule from '@mui/icons-material/Schedule';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 
 const ApplyConfirmationModal = ({ open, onClose, drive, onViewDetails, onApply }) => {
   if (!drive) return null;

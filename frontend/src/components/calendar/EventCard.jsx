@@ -10,19 +10,17 @@ import {
   Stack,
   useTheme
 } from '@mui/material';
-import {
-  Event as EventIcon,
-  AccessTime,
-  LocationOn,
-  Business,
-  EventAvailable,
-  VideoCall,
-  CheckCircle,
-  OpenInNew,
-  Download,
-  Star,
-  StarBorder
-} from '@mui/icons-material';
+import EventIcon from '@mui/icons-material/Event';
+import AccessTime from '@mui/icons-material/AccessTime';
+import LocationOn from '@mui/icons-material/LocationOn';
+import Business from '@mui/icons-material/Business';
+import EventAvailable from '@mui/icons-material/EventAvailable';
+import VideoCall from '@mui/icons-material/VideoCall';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import OpenInNew from '@mui/icons-material/OpenInNew';
+import Download from '@mui/icons-material/Download';
+import Star from '@mui/icons-material/Star';
+import StarBorder from '@mui/icons-material/StarBorder';
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';

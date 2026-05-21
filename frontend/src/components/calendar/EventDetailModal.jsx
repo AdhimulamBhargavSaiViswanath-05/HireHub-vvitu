@@ -17,16 +17,14 @@ import {
   MenuItem,
   Alert
 } from '@mui/material';
-import {
-  Close,
-  VideoCall,
-  CalendarToday,
-  Person,
-  Repeat,
-  Notifications,
-  Download,
-  OpenInNew
-} from '@mui/icons-material';
+import Close from '@mui/icons-material/Close';
+import VideoCall from '@mui/icons-material/VideoCall';
+import CalendarToday from '@mui/icons-material/CalendarToday';
+import Person from '@mui/icons-material/Person';
+import Repeat from '@mui/icons-material/Repeat';
+import Notifications from '@mui/icons-material/Notifications';
+import Download from '@mui/icons-material/Download';
+import OpenInNew from '@mui/icons-material/OpenInNew';
 import { format } from 'date-fns';
 import { downloadICS, getGoogleCalendarUrl, getOutlookCalendarUrl } from '../../utils/icsExport';
 import toast from 'react-hot-toast';

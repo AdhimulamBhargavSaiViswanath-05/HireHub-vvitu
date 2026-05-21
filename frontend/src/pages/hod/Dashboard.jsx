@@ -10,13 +10,11 @@ import {
   Alert,
   useTheme
 } from '@mui/material';
-import {
-  School as SchoolIcon,
-  PendingActions as PendingIcon,
-  SupervisorAccount as SupervisorAccountIcon,
-  Forum as ForumIcon,
-  ArrowForward as ArrowForwardIcon
-} from '@mui/icons-material';
+import SchoolIcon from '@mui/icons-material/School';
+import PendingIcon from '@mui/icons-material/PendingActions';
+import SupervisorAccountIcon from '@mui/icons-material/SupervisorAccount';
+import ForumIcon from '@mui/icons-material/Forum';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { getHODDashboard } from '../../services/hodService';
 import toast from 'react-hot-toast';
 import {

@@ -16,20 +16,18 @@ import {
   useTheme,
   InputAdornment
 } from '@mui/material';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Today,
-  CalendarMonth,
-  ViewDay,
-  Person as PersonIcon,
-  LocationOn as LocationOnIcon,
-  Search,
-  FilterList,
-  Event as EventIcon,
-  ExpandMore as ExpandMoreIcon,
-  ExpandLess as ExpandLessIcon
-} from '@mui/icons-material';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
+import ChevronRight from '@mui/icons-material/ChevronRight';
+import Today from '@mui/icons-material/Today';
+import CalendarMonth from '@mui/icons-material/CalendarMonth';
+import ViewDay from '@mui/icons-material/ViewDay';
+import PersonIcon from '@mui/icons-material/Person';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import Search from '@mui/icons-material/Search';
+import FilterList from '@mui/icons-material/FilterList';
+import EventIcon from '@mui/icons-material/Event';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths, startOfWeek, endOfWeek, addDays, parseISO } from 'date-fns';
 import toast from 'react-hot-toast';
 import {

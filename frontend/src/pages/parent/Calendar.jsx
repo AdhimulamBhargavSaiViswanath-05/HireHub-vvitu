@@ -15,18 +15,16 @@ import {
   Alert,
   useTheme,
 } from '@mui/material';
-import {
-  CalendarMonth,
-  ViewDay,
-  Today,
-  Search,
-  FilterList,
-  ExpandMore,
-  ExpandLess,
-  Event as EventIcon,
-  Business as BusinessIcon,
-  LocationOn as LocationOnIcon,
-} from '@mui/icons-material';
+import CalendarMonth from '@mui/icons-material/CalendarMonth';
+import ViewDay from '@mui/icons-material/ViewDay';
+import Today from '@mui/icons-material/Today';
+import Search from '@mui/icons-material/Search';
+import FilterList from '@mui/icons-material/FilterList';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import EventIcon from '@mui/icons-material/Event';
+import BusinessIcon from '@mui/icons-material/Business';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 

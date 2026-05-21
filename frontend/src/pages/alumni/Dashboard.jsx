@@ -13,13 +13,11 @@ import {
   Divider,
   Button
 } from '@mui/material';
-import {
-  Forum as ForumIcon,
-  AddCircleOutline as AddCircleOutlineIcon,
-  Article as ArticleIcon,
-  Dashboard as DashboardIcon,
-  ArrowForward as ArrowForwardIcon
-} from '@mui/icons-material';
+import ForumIcon from '@mui/icons-material/Forum';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import ArticleIcon from '@mui/icons-material/Article';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { getAlumniDashboard } from '../../services/alumniService';
 import { format, parseISO } from 'date-fns';
 import toast from 'react-hot-toast';

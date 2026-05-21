@@ -11,13 +11,11 @@ import {
   Grid,
   Paper
 } from '@mui/material';
-import {
-  CalendarMonth,
-  VideoCall,
-  LocationOn,
-  Warning,
-  Schedule
-} from '@mui/icons-material';
+import CalendarMonth from '@mui/icons-material/CalendarMonth';
+import VideoCall from '@mui/icons-material/VideoCall';
+import LocationOn from '@mui/icons-material/LocationOn';
+import Warning from '@mui/icons-material/Warning';
+import Schedule from '@mui/icons-material/Schedule';
 import { calendarService } from '../services/calendarService';
 import { Loading } from '../components/common/Loading';
 import { format, parseISO, startOfMonth, endOfMonth } from 'date-fns';

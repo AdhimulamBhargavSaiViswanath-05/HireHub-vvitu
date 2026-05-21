@@ -32,7 +32,11 @@ import {
   TableRow,
   useTheme
 } from '@mui/material';
-import { Add, Edit, Delete, Work, CalendarToday } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import Edit from '@mui/icons-material/Edit';
+import Delete from '@mui/icons-material/Delete';
+import Work from '@mui/icons-material/Work';
+import CalendarToday from '@mui/icons-material/CalendarToday';
 import { useForm, Controller } from 'react-hook-form';
 import { elevatedSurfaceStyle, interactiveLiftStyle } from '../../theme/designSystem';
 

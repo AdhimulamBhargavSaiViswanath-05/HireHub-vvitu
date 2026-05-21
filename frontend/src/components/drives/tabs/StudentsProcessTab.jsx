@@ -1,6 +1,14 @@
 import { useState, useMemo } from 'react';
 import { Box, Typography, Chip, Stack, Grid, Paper, Button } from '@mui/material';
-import { CheckCircle, Cancel, Upload, Email, Description, Phone, AccessTime, TrendingUp, Work } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Cancel from '@mui/icons-material/Cancel';
+import Upload from '@mui/icons-material/Upload';
+import Email from '@mui/icons-material/Email';
+import Description from '@mui/icons-material/Description';
+import Phone from '@mui/icons-material/Phone';
+import AccessTime from '@mui/icons-material/AccessTime';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Work from '@mui/icons-material/Work';
 import { formatDate } from '../../../utils/dateFormatter';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';

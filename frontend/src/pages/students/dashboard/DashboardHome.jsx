@@ -1,22 +1,20 @@
 import { useState } from 'react';
 import { Card, CardContent, Typography, Box, Paper, useMediaQuery, Button, Chip, LinearProgress, Alert, Divider, Collapse, IconButton, Stack, Tooltip } from '@mui/material';
-import {
-  Assignment as AssignmentIcon,
-  Event as EventIcon,
-  CheckCircle as CheckCircleIcon,
-  Business as BusinessIcon,
-  TrendingUp as TrendingUpIcon,
-  Forum as ForumIcon,
-  Notifications as NotificationsIcon,
-  Warning as WarningIcon,
-  Person as PersonIcon,
-  School as SchoolIcon,
-  Assessment as AssessmentIcon,
-  ExpandMore as ExpandMoreIcon,
-  ExpandLess as ExpandLessIcon,
-  ArrowForward as ArrowForwardIcon,
-  Dashboard as DashboardIcon
-} from '@mui/icons-material';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import EventIcon from '@mui/icons-material/Event';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import BusinessIcon from '@mui/icons-material/Business';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import ForumIcon from '@mui/icons-material/Forum';
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import WarningIcon from '@mui/icons-material/Warning';
+import PersonIcon from '@mui/icons-material/Person';
+import SchoolIcon from '@mui/icons-material/School';
+import AssessmentIcon from '@mui/icons-material/Assessment';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import DashboardIcon from '@mui/icons-material/Dashboard';
 import { useQuery } from '@tanstack/react-query';
 import { useTheme } from '@mui/material/styles';
 import { useAuth } from '../../../context/AuthContext';

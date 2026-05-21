@@ -1,5 +1,13 @@
 import { Box, Paper, Typography, Grid, Stack, Chip, Tooltip, useTheme } from '@mui/material';
-import { CheckCircle, VerifiedUser, Code, Laptop, Work, School, EmojiEvents, Public, Warning } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import VerifiedUser from '@mui/icons-material/VerifiedUser';
+import Code from '@mui/icons-material/Code';
+import Laptop from '@mui/icons-material/Laptop';
+import Work from '@mui/icons-material/Work';
+import School from '@mui/icons-material/School';
+import EmojiEvents from '@mui/icons-material/EmojiEvents';
+import Public from '@mui/icons-material/Public';
+import Warning from '@mui/icons-material/Warning';
 
 const ProfileKPIMetrics = ({ strength }) => {
   const theme = useTheme();

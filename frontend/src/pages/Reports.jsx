@@ -27,21 +27,19 @@ import {
   Tooltip as MuiTooltip,
   LinearProgress
 } from '@mui/material';
-import { 
-  Analytics as AnalyticsIcon,
-  Description as DescriptionIcon,
-  GetApp as DownloadIcon,
-  FileDownload as FileDownloadIcon,
-  FilterList as FilterListIcon,
-  Refresh as RefreshIcon,
-  TableChart as TableIcon,
-  GetApp as ExportIcon,
-  FileDownloadDone as SuccessIcon,
-  PieChart as PieChartIcon,
-  ViewQuilt as DashboardIcon,
-  PictureAsPdf as PdfIcon,
-  TableRows as ExcelIcon
-} from '@mui/icons-material';
+import AnalyticsIcon from '@mui/icons-material/Analytics';
+import DescriptionIcon from '@mui/icons-material/Description';
+import DownloadIcon from '@mui/icons-material/GetApp';
+import FileDownloadIcon from '@mui/icons-material/FileDownload';
+import FilterListIcon from '@mui/icons-material/FilterList';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import TableIcon from '@mui/icons-material/TableChart';
+import ExportIcon from '@mui/icons-material/GetApp';
+import SuccessIcon from '@mui/icons-material/FileDownloadDone';
+import PieChartIcon from '@mui/icons-material/PieChart';
+import DashboardIcon from '@mui/icons-material/ViewQuilt';
+import PdfIcon from '@mui/icons-material/PictureAsPdf';
+import ExcelIcon from '@mui/icons-material/TableRows';
 import {
   BarChart,
   Bar,

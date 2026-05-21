@@ -1,7 +1,7 @@
 // Eligible Students & Process Tab
 import { useState, useMemo } from 'react';
 import { Box, Typography, Chip, FormControl, Select, MenuItem, InputAdornment, TextField, CircularProgress, Alert, Grid, Stack, useTheme } from '@mui/material';
-import { Search } from '@mui/icons-material';
+import Search from '@mui/icons-material/Search';
 import { alpha } from '@mui/material/styles';
 import { useQuery } from '@tanstack/react-query';
 import { driveService } from '../../../services/driveService';

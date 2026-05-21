@@ -15,16 +15,14 @@ import {
   DialogActions,
   useTheme
 } from '@mui/material';
-import {
-  Description,
-  Edit,
-  Visibility,
-  CheckCircle,
-  Warning,
-  Lock,
-  Info,
-  History
-} from '@mui/icons-material';
+import Description from '@mui/icons-material/Description';
+import Edit from '@mui/icons-material/Edit';
+import Visibility from '@mui/icons-material/Visibility';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Warning from '@mui/icons-material/Warning';
+import Lock from '@mui/icons-material/Lock';
+import Info from '@mui/icons-material/Info';
+import History from '@mui/icons-material/History';
 import { formatDate } from '../../utils/dateFormatter';
 import ResumeUploadDialog from './ResumeUploadDialog';
 import toast from 'react-hot-toast';

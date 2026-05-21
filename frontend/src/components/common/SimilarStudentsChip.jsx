@@ -1,5 +1,5 @@
 import { Chip, Tooltip } from '@mui/material';
-import { People as PeopleIcon } from '@mui/icons-material';
+import PeopleIcon from '@mui/icons-material/People';
 
 const SimilarStudentsChip = ({ count, compact = false }) => {
   if (!count || count === 0) return null;

@@ -11,14 +11,12 @@ import {
   Box,
   Button
 } from '@mui/material';
-import {
-  Notifications,
-  Business,
-  Assignment,
-  Announcement,
-  Event,
-  CheckCircle
-} from '@mui/icons-material';
+import Notifications from '@mui/icons-material/Notifications';
+import Business from '@mui/icons-material/Business';
+import Assignment from '@mui/icons-material/Assignment';
+import Announcement from '@mui/icons-material/Announcement';
+import Event from '@mui/icons-material/Event';
+import CheckCircle from '@mui/icons-material/CheckCircle';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationService } from '../../services/notificationService';

@@ -1,5 +1,9 @@
 import { Box, Typography, Grid, Card, CardContent, Chip, LinearProgress, Alert, useTheme } from '@mui/material';
-import { Group, Send, CheckCircle, TrendingUp, Assessment } from '@mui/icons-material';
+import Group from '@mui/icons-material/Group';
+import Send from '@mui/icons-material/Send';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import TrendingUp from '@mui/icons-material/TrendingUp';
+import Assessment from '@mui/icons-material/Assessment';
 import { useQuery } from '@tanstack/react-query';
 import { driveService } from '../../../services/driveService';
 import { elevatedSurfaceStyle, interactiveLiftStyle } from '../../../theme/designSystem';

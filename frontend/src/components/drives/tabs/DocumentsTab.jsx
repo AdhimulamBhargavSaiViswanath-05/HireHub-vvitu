@@ -1,5 +1,7 @@
 import { Box, Typography, List, ListItem, ListItemIcon, ListItemText, Alert, Button, Grid } from '@mui/material';
-import { Description, CheckCircle, RadioButtonUnchecked } from '@mui/icons-material';
+import Description from '@mui/icons-material/Description';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import RadioButtonUnchecked from '@mui/icons-material/RadioButtonUnchecked';
 
 const DocumentsTab = ({ drive }) => {
   // Default documents if not specified

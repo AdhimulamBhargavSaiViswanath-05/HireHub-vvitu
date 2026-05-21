@@ -1,5 +1,7 @@
 import { Box, Paper, Typography, LinearProgress, Chip, Stack, Alert, Button, Collapse } from '@mui/material';
-import { CheckCircle, Warning, Info } from '@mui/icons-material';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import Warning from '@mui/icons-material/Warning';
+import Info from '@mui/icons-material/Info';
 import { useState } from 'react';
 
 const ProfileCompletion = ({ completion }) => {

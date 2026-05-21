@@ -9,13 +9,11 @@ import {
   Switch,
   FormControlLabel
 } from '@mui/material';
-import { 
-  ViewCompact, 
-  ViewCozy,
-  Animation,
-  Keyboard,
-  Help
-} from '@mui/icons-material';
+import ViewCompact from '@mui/icons-material/ViewCompact';
+import ViewCozy from '@mui/icons-material/ViewCozy';
+import Animation from '@mui/icons-material/Animation';
+import Keyboard from '@mui/icons-material/Keyboard';
+import Help from '@mui/icons-material/Help';
 import { useUIPreferences } from '../../context/UIPreferencesContext';
 
 const DensityMenu = ({ anchorEl, open, onClose, onShowShortcuts, onShowHelp }) => {

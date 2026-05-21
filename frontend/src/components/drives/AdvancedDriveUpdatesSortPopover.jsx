@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { Box, Button, Popover, Typography, Paper } from '@mui/material';
-import { ArrowDownward, ArrowUpward, Person, FiberNew, History, KeyboardArrowDown } from '@mui/icons-material';
+import ArrowDownward from '@mui/icons-material/ArrowDownward';
+import ArrowUpward from '@mui/icons-material/ArrowUpward';
+import Person from '@mui/icons-material/Person';
+import FiberNew from '@mui/icons-material/FiberNew';
+import History from '@mui/icons-material/History';
+import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 
 const AdvancedDriveUpdatesSortPopover = ({ currentSort, onSortChange }) => {
   const [anchorEl, setAnchorEl] = useState(null);

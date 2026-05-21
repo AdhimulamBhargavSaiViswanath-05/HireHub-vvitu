@@ -20,7 +20,11 @@ import {
   useTheme
 } from '@mui/material';
 import { useDropzone } from 'react-dropzone';
-import { CloudUpload, Description, Delete, Add, AttachFile } from '@mui/icons-material';
+import CloudUpload from '@mui/icons-material/CloudUpload';
+import Description from '@mui/icons-material/Description';
+import Delete from '@mui/icons-material/Delete';
+import Add from '@mui/icons-material/Add';
+import AttachFile from '@mui/icons-material/AttachFile';
 import toast from 'react-hot-toast';
 
 const DocumentUpload = ({ open, onClose, onUpload, isLoading, existingDocuments = [] }) => {
