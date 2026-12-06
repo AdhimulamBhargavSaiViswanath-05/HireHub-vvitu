@@ -3,7 +3,7 @@ name: Deploy HireHub to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - deployment/github-pages-render
   workflow_dispatch:
 
 permissions:
