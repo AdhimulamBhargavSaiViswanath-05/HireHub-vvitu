@@ -87,7 +87,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:9020",
         "https://hirehub.aihub-vvitu.social",
         "http://hirehub.aihub-vvitu.social",
-        "https://adhimulambhargsaiviswanath-05.github.io",
+        "https://adhimulambhargavsaiviswanath-05.github.io",
     ]
     
     # ========================================
