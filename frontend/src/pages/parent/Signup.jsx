@@ -124,7 +124,7 @@ const ParentSignup = () => {
         <Box sx={{ textAlign: 'center', mb: 4 }}>
           <Box 
             component="img" 
-            src="/logo.png" 
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt="Hire Hub" 
             loading="lazy" 
             sx={{ height: 60, mb: 2 }} 

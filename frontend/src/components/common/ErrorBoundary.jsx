@@ -66,7 +66,7 @@ class ErrorBoundary extends React.Component {
 const ErrorFallback = ({ error, errorInfo, onReset }) => {
   const handleGoHome = () => {
     // Use window.location instead of navigate since ErrorBoundary might be outside Router
-    window.location.href = '/';
+    window.location.href = `${import.meta.env.BASE_URL}`;
   };
 
   return (

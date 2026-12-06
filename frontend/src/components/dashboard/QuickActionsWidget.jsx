@@ -1,4 +1,5 @@
 import { Box, Card, CardContent, Typography, Button, Grid } from '@mui/material';
+import { getAppUrl } from '../../config/apiBase';
 import {
   AddCircle as AddCircleIcon,
   CloudUpload as CloudUploadIcon,
@@ -22,7 +23,7 @@ const QuickActionsWidget = ({ onApplyClick, onTrackClick }) => {
       description: 'Track your application status',
       icon: TrendingUpIcon,
       color: 'success',
-      action: onTrackClick || (() => window.location.href = '/student/applications')
+      action: onTrackClick || (() => window.location.href = getAppUrl('/student/applications'))
     }
   ];
 

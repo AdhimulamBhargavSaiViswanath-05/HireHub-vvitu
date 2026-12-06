@@ -11,7 +11,7 @@ import { IconButton, Tooltip } from '@mui/material';
 import { useThemeContext } from '../../context/ThemeContext';
 import styles from './DocsPortal.module.css';
 
-const DOC_FILES_BASE = '/doc-files';
+const DOC_FILES_BASE = `${import.meta.env.BASE_URL}doc-files`;
 
 function slugify(text) {
   return String(text || '')
@@ -308,7 +308,7 @@ const DocsPortal = () => {
       <aside className={styles.sidebar}>
         <div className={styles.sidebarTop}>
           <div className={styles.brandRow}>
-            <img src="/hirehub-logo.png" alt="HireHub" className={styles.brandLogo} />
+            <img src={`${import.meta.env.BASE_URL}hirehub-logo.png`} alt="HireHub" className={styles.brandLogo} />
             <div className={styles.brandTitle}>HireHub Docs</div>
           </div>
           <Tooltip title={dark ? 'Light mode' : 'Dark mode'}>
@@ -318,7 +318,7 @@ const DocsPortal = () => {
           </Tooltip>
         </div>
 
-        <a className={styles.backLink} href="/" target="_blank" rel="noreferrer">
+        <a className={styles.backLink} href={import.meta.env.BASE_URL} target="_blank" rel="noreferrer">
           ← Back to app
         </a>
 

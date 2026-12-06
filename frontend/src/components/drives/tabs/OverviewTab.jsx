@@ -12,6 +12,7 @@ import ApplyModal from '../ApplyModal';
 import QueryChatDialog from '../QueryChatDialog';
 import toast from 'react-hot-toast';
 import { elevatedSurfaceStyle } from '../../../theme/designSystem';
+import { getAppUrl } from '../../../config/apiBase';
 
 const OverviewTab = ({ drive, condensedView = false }) => {
   const navigate = useNavigate();
@@ -101,7 +102,7 @@ const OverviewTab = ({ drive, condensedView = false }) => {
       // Redirect to application detail page if ID is returned
       if (data?.applicationId) {
         setTimeout(() => {
-          window.location.href = `/student/applications?openApplication=${data.applicationId}&openDrive=${drive.id}`;
+          window.location.href = getAppUrl(`/student/applications?openApplication=${data.applicationId}&openDrive=${drive.id}`);
         }, 1000);
       }
     }

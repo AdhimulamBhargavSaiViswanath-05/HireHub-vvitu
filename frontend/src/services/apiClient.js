@@ -1,4 +1,4 @@
-import { getApiBaseUrl } from '../config/apiBase';
+import { getApiBaseUrl, getAppUrl } from '../config/apiBase';
 
 const BASE_URL = getApiBaseUrl();
 
@@ -50,7 +50,7 @@ const clearSessionAndRedirect = () => {
     sessionStorage.removeItem('access_token');
     sessionStorage.removeItem('user_info');
     if (typeof window !== 'undefined') {
-      window.location.replace('/select-role');
+      window.location.replace(getAppUrl('/select-role'));
     }
   } catch (e) {
     /* ignore */

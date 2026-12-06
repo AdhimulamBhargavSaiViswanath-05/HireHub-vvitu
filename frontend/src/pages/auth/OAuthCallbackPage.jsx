@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { decodeJWT } from '../../utils/jwtUtils';
 import { resolvePostAuthPath } from '../../utils/authRedirects';
+import { getAppUrl } from '../../config/apiBase';
 
 const safeParseUser = (value) => {
   if (!value) return null;
@@ -70,7 +71,7 @@ const OAuthCallbackPage = () => {
     sessionStorage.setItem('user_info', JSON.stringify(userInfo));
 
     const targetPath = resolvePostAuthPath(userInfo, { returnTo });
-    window.location.replace(targetPath);
+    window.location.replace(getAppUrl(targetPath));
   }, [navigate, searchParams]);
 
   return (

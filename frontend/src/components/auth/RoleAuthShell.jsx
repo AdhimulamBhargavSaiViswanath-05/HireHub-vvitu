@@ -60,7 +60,7 @@ const RoleAuthShell = ({
 
         <div className={styles.panel}>
           <div className={styles.brandRow}>
-            <img src="/hirehub-logo.png" alt="VVIT HireHub" className={styles.logo} />
+            <img src={`${import.meta.env.BASE_URL}hirehub-logo.png`} alt="VVIT HireHub" className={styles.logo} />
             {(badge || BadgeIcon) && (
               <span className={styles.roleBadge}>
                 {BadgeIcon ? <BadgeIcon sx={{ fontSize: 15 }} /> : null}

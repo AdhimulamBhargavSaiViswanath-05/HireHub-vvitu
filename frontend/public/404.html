@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var base = '/HireHub-vvitu/';
+        var basePath = base.slice(0, -1);
+        var pathname = window.location.pathname;
+        var route = pathname === basePath
+          ? '/'
+          : pathname.startsWith(basePath + '/')
+          ? pathname.slice(basePath.length)
+          : pathname;
+        if (!route.startsWith('/')) route = '/' + route;
+
+        var target = new URL(base, window.location.origin);
+        target.searchParams.set('__ghpages_redirect', '1');
+        target.searchParams.set('__ghpages_path', route);
+        target.searchParams.set('__ghpages_search', window.location.search);
+        target.searchParams.set('__ghpages_hash', window.location.hash);
+        window.location.replace(target.pathname + target.search);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

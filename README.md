@@ -113,6 +113,12 @@ docker compose up -d --build
 
 Keep `VITE_API_URL` empty for Docker so nginx proxies `/api`, `/auth`, and `/queries`.
 
+## Independent cloud deployment
+
+For GitHub Pages + Render setup, environment variables, OAuth provider registrations,
+MongoDB configuration, and manual deployment steps, see
+[GitHub Pages + Render Deployment](./docs/deployment/GITHUB_PAGES_RENDER_DEPLOYMENT.md).
+
 ---
 
 ## Repo map

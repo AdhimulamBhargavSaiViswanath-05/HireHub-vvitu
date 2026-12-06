@@ -134,7 +134,7 @@ const HodSignup = () => {
         </Box>
 
         <Box sx={{ textAlign: 'center', mb: 4 }}>
-          <Box component="img" src="/logo.png" alt="Hire Hub" loading="lazy" sx={{ height: 60, mb: 2 }} />
+          <Box component="img" src={`${import.meta.env.BASE_URL}logo.png`} alt="Hire Hub" loading="lazy" sx={{ height: 60, mb: 2 }} />
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
             HOD Registration
           </Typography>

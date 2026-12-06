@@ -16,6 +16,7 @@ import QueryChatDialog from './QueryChatDialog';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { elevatedSurfaceStyle, interactiveLiftStyle } from '../../theme/designSystem';
+import { getAppUrl } from '../../config/apiBase';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import ExcelJS from 'exceljs';
@@ -661,7 +662,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
     try {
       const getLogoDataUrl = async () => {
         try {
-          const response = await fetch('/logo.png');
+          const response = await fetch(`${import.meta.env.BASE_URL}logo.png`);
           if (!response.ok) return null;
           const blob = await response.blob();
           return await new Promise((resolve, reject) => {
@@ -1755,9 +1756,9 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                           size="small"
                           onClick={() => {
                             const application = applications?.find(app => app.driveId === drive.id);
-                            window.location.href = application
+                            window.location.href = getAppUrl(application
                               ? `/student/applications?openApplication=${application.id}&openDrive=${drive.id}`
-                              : `/student/applications?openDrive=${drive.id}`;
+                              : `/student/applications?openDrive=${drive.id}`);
                           }}
                         >
                           View Application
@@ -2006,9 +2007,9 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
               variant="outlined"
               onClick={() => {
                 const application = applications?.find(app => app.driveId === drive.id);
-                window.location.href = application
+                window.location.href = getAppUrl(application
                   ? `/student/applications?openApplication=${application.id}&openDrive=${drive.id}`
-                  : `/student/applications?openDrive=${drive.id}`;
+                  : `/student/applications?openDrive=${drive.id}`);
               }}
               sx={{ flex: 1 }}
             >

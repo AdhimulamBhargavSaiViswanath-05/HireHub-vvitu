@@ -91,7 +91,7 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ThemeContextProvider>
             <UIPreferencesProvider>
               <AuthProvider>

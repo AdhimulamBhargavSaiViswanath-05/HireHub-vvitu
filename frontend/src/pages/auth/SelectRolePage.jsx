@@ -72,7 +72,7 @@ const SelectRolePage = () => {
         </div>
 
         <div className={styles.actionBody} style={{ maxWidth: 720 }}>
-          <img src="/hirehub-logo.png" alt="VVIT HireHub" className={styles.actionLogo} />
+          <img src={`${import.meta.env.BASE_URL}hirehub-logo.png`} alt="VVIT HireHub" className={styles.actionLogo} />
           <p className={styles.welcomeEyebrow}>VVIT Placement Portal</p>
           <h1 className={styles.welcomeTitle}>Select your role</h1>
           <p className={styles.welcomeText}>

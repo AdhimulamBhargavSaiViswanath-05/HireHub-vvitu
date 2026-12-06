@@ -122,8 +122,10 @@ Organized structure with Student and CDC modules
 """
 
 import os
+import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
@@ -273,27 +275,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# Ensure CORS headers exist on EVERY response (including error responses)
-# This is a small safety-net for development so client-side CORS errors are clearer.
 @app.middleware("http")
-async def _ensure_cors_headers(request, call_next):
+async def _ensure_cors_headers_on_errors(request, call_next):
     try:
-        response = await call_next(request)
-    except Exception as exc:
-        # If an unhandled exception occurs, construct a minimal JSON response
-        # so the client sees a JSON error and still receives CORS headers.
-        from fastapi.responses import JSONResponse
+        return await call_next(request)
+    except Exception:
+        logging.getLogger(__name__).exception("Unhandled backend request error")
         response = JSONResponse({"detail": "Internal server error"}, status_code=500)
+        origin = request.headers.get("origin")
+        if origin in settings.ALLOWED_ORIGINS:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Credentials"] = "true"
+            response.headers["Vary"] = "Origin"
+        return response
 
-    # Only set when not already present to avoid interfering with CORSMiddleware
-    if not response.headers.get("access-control-allow-origin"):
-        response.headers["Access-Control-Allow-Origin"] = settings.FRONTEND_APP_URL
-        response.headers["Access-Control-Allow-Credentials"] = "true"
-        response.headers["Access-Control-Allow-Methods"] = "GET,POST,PUT,DELETE,OPTIONS"
-        response.headers["Access-Control-Allow-Headers"] = "Authorization,Content-Type"
-
-    return response
 
 # ============================
 # STUDENT API ROUTES

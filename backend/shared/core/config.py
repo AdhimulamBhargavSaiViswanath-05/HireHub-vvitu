@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     API_PORT: int = 8000
     API_PUBLIC_URL: str = "http://localhost:8000"
     FRONTEND_APP_URL: str = "http://localhost:5173"
+    GITHUB_PAGES_ORIGIN: Optional[str] = "https://adhimulambhargsaiviswanath-05.github.io"
 
     # ========================================
     # OAUTH CONFIGURATION
@@ -86,6 +87,7 @@ class Settings(BaseSettings):
         "http://127.0.0.1:9020",
         "https://hirehub.aihub-vvitu.social",
         "http://hirehub.aihub-vvitu.social",
+        "https://adhimulambhargsaiviswanath-05.github.io",
     ]
     
     # ========================================
@@ -114,6 +116,11 @@ class Settings(BaseSettings):
 
 # Create settings instance
 settings = Settings()
+
+if settings.GITHUB_PAGES_ORIGIN:
+    github_origin = settings.GITHUB_PAGES_ORIGIN.rstrip("/")
+    if github_origin not in settings.ALLOWED_ORIGINS:
+        settings.ALLOWED_ORIGINS.append(github_origin)
 
 _WEAK_SECRETS = {
     "SUPER_SECRET_KEY_CHANGE_ME",

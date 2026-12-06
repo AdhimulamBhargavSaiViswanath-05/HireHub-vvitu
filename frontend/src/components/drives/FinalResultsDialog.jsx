@@ -203,7 +203,7 @@ const FinalResultsDialog = ({
       }}
     >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, py: 1.25, px: 1.75, pr: 1 }}>
-        <Box component="img" src="/logo.png" alt="VVIT" sx={{ width: 22, height: 22, objectFit: 'contain', flexShrink: 0 }} />
+        <Box component="img" src={`${import.meta.env.BASE_URL}logo.png`} alt="VVIT" sx={{ width: 22, height: 22, objectFit: 'contain', flexShrink: 0 }} />
         <Box sx={{ minWidth: 0, flex: 1 }}>
           <Typography sx={{ fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.25 }}>{company}</Typography>
           <Typography color="text.secondary" sx={{ fontSize: '0.68rem', lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

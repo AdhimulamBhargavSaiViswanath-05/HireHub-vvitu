@@ -62,7 +62,7 @@ const GlobalWheelBackground = () => {
     >
       <Box
         component="img"
-        src="/wheel/VVIT.png"
+        src={`${import.meta.env.BASE_URL}wheel/VVIT.png`}
         alt=""
         sx={{
           position: 'absolute',
@@ -84,7 +84,7 @@ const GlobalWheelBackground = () => {
 
       <Box
         component="img"
-        src="/wheel/wheel_center.png"
+        src={`${import.meta.env.BASE_URL}wheel/wheel_center.png`}
         alt=""
         sx={{
           position: 'absolute',

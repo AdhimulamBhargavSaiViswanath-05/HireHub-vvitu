@@ -140,7 +140,7 @@ const Navbar = ({ onDrawerToggle }) => {
         <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
           <Box
             component="img"
-            src="/logo.png"
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt="Hire Hub"
             loading="lazy"
             onClick={() => navigate(getHomePath())}

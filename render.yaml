@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: hirehub-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: REQUIRE_STRONG_SECRETS
+        value: "true"
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: hirehub_unified_db
+      - key: SECRET_KEY
+        sync: false
+      - key: CDC_ONBOARDING_PASSKEY
+        sync: false
+      - key: COUNSELOR_BRANCH_PASSKEYS_JSON
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: FRONTEND_APP_URL
+        value: https://adhimulambhargsaiviswanath-05.github.io/HireHub-vvitu
+      - key: GITHUB_PAGES_ORIGIN
+        value: https://adhimulambhargsaiviswanath-05.github.io
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: MICROSOFT_TENANT_ID
+        sync: false
+      - key: MICROSOFT_CLIENT_ID
+        sync: false
+      - key: MICROSOFT_CLIENT_SECRET
+        sync: false

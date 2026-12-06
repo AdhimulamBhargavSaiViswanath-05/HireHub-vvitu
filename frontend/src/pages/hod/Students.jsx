@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { getAppUrl } from '../../config/apiBase';
 import {
   Box,
   Typography,
@@ -343,7 +344,7 @@ export default function HODStudents() {
                 label="Open Applications"
                 size="small"
                 clickable
-                onClick={() => selectedStudentId && (window.location.href = `/hod/applications?studentId=${selectedStudentId}`)}
+                onClick={() => selectedStudentId && (window.location.href = getAppUrl(`/hod/applications?studentId=${selectedStudentId}`))}
                 sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }}
               />
             </Stack>

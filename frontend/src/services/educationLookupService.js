@@ -1,9 +1,12 @@
+import { getApiBaseUrl } from '../config/apiBase.js';
+
 const normalizeInstitution = (item) => {
   if (typeof item === 'string') return item;
   return item?.name || item?.college || item?.university || item?.institution || '';
 };
 
-const EDUCATION_LOOKUP_ENDPOINT = import.meta.env.VITE_EDUCATION_LOOKUP_API || '/api/student/education-lookup';
+const API_BASE_URL = getApiBaseUrl();
+const EDUCATION_LOOKUP_ENDPOINT = import.meta.env.VITE_EDUCATION_LOOKUP_API?.trim() || '/api/student/education-lookup';
 const LOOKUP_PROVIDER = String(import.meta.env.VITE_EDUCATION_LOOKUP_PROVIDER || 'official_or_public_live').toLowerCase();
 const DATAGOV_API_KEY = import.meta.env.VITE_DATA_GOV_API_KEY || '';
 const DATAGOV_SCHOOL_RESOURCE = import.meta.env.VITE_DATA_GOV_SCHOOL_RESOURCE_ID || '';
@@ -44,6 +47,14 @@ const fetchJson = async (url) => {
   return response.json();
 };
 
+const createConfiguredLookupUrl = (term, extraParams = {}) => {
+  const baseUrl = API_BASE_URL || window.location.origin;
+  const url = new URL(EDUCATION_LOOKUP_ENDPOINT, `${baseUrl}/`);
+  url.searchParams.set('q', term);
+  Object.entries(extraParams).forEach(([key, value]) => url.searchParams.set(key, value));
+  return url;
+};
+
 const setLookupInfo = (kind, source, official = false) => {
   lastLookupInfo[kind] = {
     source,
@@ -52,9 +63,7 @@ const setLookupInfo = (kind, source, official = false) => {
   };
 };
 
-const fetchFromConfiguredEndpoint = async (term) => {
-  const url = new URL(EDUCATION_LOOKUP_ENDPOINT);
-  url.searchParams.set('q', term);
+const fetchFromConfiguredEndpoint = async (url) => {
   const data = await fetchJson(url.toString());
   const list = Array.isArray(data) ? data : (Array.isArray(data?.results) ? data.results : []);
   return list.map(normalizeInstitution).filter(Boolean);
@@ -110,12 +119,13 @@ export const educationLookupService = {
       return [];
     }
 
+    const lookupUrl = EDUCATION_LOOKUP_ENDPOINT
+      ? createConfiguredLookupUrl(term, { type: 'boards' })
+      : null;
+
     try {
-      if (EDUCATION_LOOKUP_ENDPOINT) {
-        const url = new URL(EDUCATION_LOOKUP_ENDPOINT);
-        url.searchParams.set('q', term);
-        url.searchParams.set('type', 'boards');
-        const data = await fetchJson(url.toString());
+      if (lookupUrl) {
+        const data = await fetchJson(lookupUrl.toString());
         const list = Array.isArray(data) ? data : (Array.isArray(data?.results) ? data.results : []);
         const boards = list.map((item) => String(normalizeInstitution(item)).trim()).filter(Boolean);
         setLookupInfo('boards', 'official_custom', true);
@@ -154,9 +164,13 @@ export const educationLookupService = {
       return [];
     }
 
+    const lookupUrl = EDUCATION_LOOKUP_ENDPOINT
+      ? createConfiguredLookupUrl(term)
+      : null;
+
     try {
-      if (EDUCATION_LOOKUP_ENDPOINT) {
-        const apiResults = await fetchFromConfiguredEndpoint(term);
+      if (lookupUrl) {
+        const apiResults = await fetchFromConfiguredEndpoint(lookupUrl);
         setLookupInfo('institutions', 'official_custom', true);
         return unique(apiResults).slice(0, 12);
       }

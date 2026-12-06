@@ -20,6 +20,7 @@ import QueryChatDialog from './QueryChatDialog';
 import { formatDate } from '../../../utils/dateFormatter';
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { getAppUrl } from '../../config/apiBase';
 import { driveService } from '../../../services/driveService';
 import { studentService } from '../../../services/studentService';
 import { checkEligibility } from '../../../utils/eligibilityChecker';
@@ -115,7 +116,7 @@ const OverviewTab = ({ drive }) => {
       // Redirect to application detail page if ID is returned
       if (data?.applicationId) {
         setTimeout(() => {
-            window.location.href = `/student/applications?openApplication=${data.applicationId}&openDrive=${drive.id}`;
+            window.location.href = getAppUrl(`/student/applications?openApplication=${data.applicationId}&openDrive=${drive.id}`);
         }, 1000);
       }
     }

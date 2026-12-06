@@ -138,7 +138,7 @@ const Signup = () => {
     <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: 'background.default', p: 2 }}>
       <Card sx={{ p: 4, maxWidth: 600, width: '100%', boxShadow: 3 }}>
         <Box sx={{ textAlign: 'center', mb: 4 }}>
-          <Box component="img" src="/logo.png" alt="Hire Hub" loading="lazy" sx={{ height: 60, mb: 2 }} />
+          <Box component="img" src={`${import.meta.env.BASE_URL}logo.png`} alt="Hire Hub" loading="lazy" sx={{ height: 60, mb: 2 }} />
           <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5 }}>
             Create Your Account
           </Typography>

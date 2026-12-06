@@ -28,6 +28,7 @@ import { notificationService } from '../../../services/notificationService';
 import { getAllPosts } from '../../../services/alumniService';
 import { checkEligibility } from '../../../utils/eligibilityChecker';
 import { QUERY_KEYS } from '../../../utils/constants';
+import { getAppUrl } from '../../../config/apiBase';
 import { Loading } from '../../../components/common/Loading';
 import EmptyState from '../../../components/common/EmptyState';
 import { formatDate } from '../../../utils/dateFormatter';
@@ -401,13 +402,13 @@ const DashboardHome = () => {
 
   const handleViewDetails = () => {
     if (selectedDrive) {
-      window.location.href = `/student/drives/${selectedDrive.id}`;
+      window.location.href = getAppUrl(`/student/drives/${selectedDrive.id}`);
     }
   };
 
   const handleApplyNow = () => {
     if (selectedDrive) {
-      window.location.href = `/student/drives/${selectedDrive.id}`;
+      window.location.href = getAppUrl(`/student/drives/${selectedDrive.id}`);
     }
   };
 
@@ -418,19 +419,19 @@ const DashboardHome = () => {
   };
 
   const handleViewAllDrives = () => {
-    window.location.href = '/student/drives';
+    window.location.href = getAppUrl('/student/drives');
   };
 
   const handleViewApplications = () => {
-    window.location.href = '/student/applications';
+    window.location.href = getAppUrl('/student/applications');
   };
 
   const handleUploadClick = () => {
-    window.location.href = '/documents';
+    window.location.href = getAppUrl('/documents');
   };
 
   const handleScheduleClick = () => {
-    window.location.href = '/calendar';
+    window.location.href = getAppUrl('/calendar');
   };
 
   return (
@@ -481,7 +482,7 @@ const DashboardHome = () => {
             <Chip
               icon={<PersonIcon />}
               label={`Profile ${profileCompletion}% Complete`}
-              onClick={() => window.location.href = '/profile'}
+              onClick={() => window.location.href = getAppUrl('/profile')}
               sx={{
                 fontWeight: 600,
                 bgcolor: 'rgba(255, 255, 255, 0.2)',
@@ -630,7 +631,7 @@ const DashboardHome = () => {
                   {latestUpdates.map((update) => (
                     <Box
                       key={update.id}
-                      onClick={() => update.route && (window.location.href = update.route)}
+                      onClick={() => update.route && (window.location.href = getAppUrl(update.route))}
                       sx={{
                         p: 1.2,
                         borderRadius: 1,
@@ -675,7 +676,7 @@ const DashboardHome = () => {
                 Top Matches for You
                 <Chip label={recommendedDrives.length} size="small" color="primary" />
               </Typography>
-              <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => window.location.href = '/student/drives'} aria-label="View all recommended drives">
+              <Button size="small" endIcon={<ArrowForwardIcon />} onClick={() => window.location.href = getAppUrl('/student/drives')} aria-label="View all recommended drives">
                 View All
               </Button>
             </Box>
@@ -788,7 +789,7 @@ const DashboardHome = () => {
             </Box>
             <Button
               variant="contained"
-              onClick={() => window.location.href = '/student/alumni-talks'}
+              onClick={() => window.location.href = getAppUrl('/student/alumni-talks')}
               startIcon={<ForumIcon />}
               aria-label="Open alumni talks page"
               sx={{ mt: 2 }}
@@ -812,7 +813,7 @@ const DashboardHome = () => {
                 {urgentDrives.slice(0, 2).map(d => d.company).join(', ')}
               </Typography>
             </Box>
-              <Button size="small" variant="contained" color="error" onClick={() => window.location.href = '/student/drives'} aria-label="View urgent placement drives">
+              <Button size="small" variant="contained" color="error" onClick={() => window.location.href = getAppUrl('/student/drives')} aria-label="View urgent placement drives">
               View Urgent Drives
             </Button>
           </Box>

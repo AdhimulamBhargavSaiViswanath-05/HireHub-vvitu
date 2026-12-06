@@ -183,7 +183,7 @@ const HomePage = () => {
 
         <div className={styles.visualContent}>
           <img
-            src="/hirehub-logo.png"
+            src={`${import.meta.env.BASE_URL}hirehub-logo.png`}
             alt="VVIT HireHub"
             className={styles.heroLogo}
           />
@@ -238,7 +238,7 @@ const HomePage = () => {
         </div>
 
         <div className={styles.actionBody}>
-          <img src="/hirehub-logo.png" alt="VVIT HireHub" className={styles.actionLogo} />
+          <img src={`${import.meta.env.BASE_URL}hirehub-logo.png`} alt="VVIT HireHub" className={styles.actionLogo} />
           <div className={styles.welcomeCluster}>
             <p className={styles.welcomeEyebrow}>VVIT Placement Portal</p>
             <h2 className={styles.welcomeTitle}>Welcome to HireHub</h2>

@@ -3,7 +3,7 @@
  * Handles API requests with automatic token injection
  */
 
-import { getApiBaseUrl } from '../config/apiBase';
+import { getApiBaseUrl, getAppUrl } from '../config/apiBase';
 
 const BASE_URL = getApiBaseUrl();
 
@@ -50,7 +50,7 @@ const api = {
       // Handle 401 Unauthorized
       if (response.status === 401) {
         localStorage.clear();
-        window.location.href = '/select-role';
+        window.location.href = getAppUrl('/select-role');
         throw new Error('Unauthorized');
       }
 

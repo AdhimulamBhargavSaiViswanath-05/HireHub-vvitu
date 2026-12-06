@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="icon" type="image/png" href="%BASE_URL%logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.5, user-scalable=yes" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +11,19 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('__ghpages_redirect') === '1' && params.has('__ghpages_path')) {
+          var base = '%BASE_URL%';
+          var route = params.get('__ghpages_path') || '/';
+          var path = base + route.replace(/^\/+/, '');
+          var search = params.get('__ghpages_search') || '';
+          var hash = params.get('__ghpages_hash') || '';
+          window.history.replaceState(null, null, path + search + hash);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
