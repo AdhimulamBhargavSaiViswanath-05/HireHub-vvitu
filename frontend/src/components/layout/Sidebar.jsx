@@ -421,10 +421,14 @@ const Sidebar = ({ drawerWidth, mobileOpen, onDrawerToggle, collapsed, onToggleC
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
+  const cdcStatus = String(user?.onboardingStatus || '').toLowerCase();
+  const cdcOnboardingIncomplete =
+    ['cdc_member', 'cdc_director'].includes(user?.role) &&
+    (cdcStatus !== 'active' || !user?.isOnboardingComplete || !user?.isActive);
 
   const { data: badgeCounts = {} } = useQuery({
     queryKey: ['sidebar-badges', user?.role],
-    enabled: !!user?.role,
+    enabled: !!user?.role && !cdcOnboardingIncomplete,
     refetchInterval: 30000,
     queryFn: async () => {
       if (!user?.role) return {};
@@ -493,10 +497,6 @@ const Sidebar = ({ drawerWidth, mobileOpen, onDrawerToggle, collapsed, onToggleC
   const studentOnboardingStatus = String(user?.onboardingStatus || '').toLowerCase();
   const studentIsFullyVerified = user?.role === 'student' && ['verified', 'active'].includes(studentOnboardingStatus) && user?.isOnboardingComplete;
   const studentRestrictedNav = user?.role === 'student' && !studentIsFullyVerified;
-  const cdcStatus = String(user?.onboardingStatus || '').toLowerCase();
-  const cdcOnboardingIncomplete =
-    ['cdc_member', 'cdc_director'].includes(user?.role) &&
-    (cdcStatus === 'pending_passkey_confirmation' || !user?.isOnboardingComplete || !user?.isActive);
 
   // Determine which navigation items to use based on user role
   const NAVIGATION_ITEMS = 

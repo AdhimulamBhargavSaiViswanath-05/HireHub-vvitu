@@ -61,7 +61,9 @@ def seeded_external(mongo_ready, settings):
         {
             "email": CDC_EMAIL,
             "role": "cdc_member",
+            "isActive": True,
             "isOnboardingComplete": True,
+            "onboardingStatus": "active",
             "status": "active",
             "createdAt": datetime.utcnow(),
         }

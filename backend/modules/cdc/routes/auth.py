@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from ..models.cdc_member import CDCMemberLogin, CDCMemberCreate, CDCMemberResponse, Token
-from shared.middleware.auth import require_cdc_member
+from shared.middleware.auth import require_cdc_member, require_cdc_member_onboarding
 from shared.core.database import users, cdc_members
 from shared.core.config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 from shared.core.onboarding_contract import (
@@ -220,7 +220,7 @@ def refresh_token(current_user: dict = Depends(require_cdc_member)):
 
 
 @router.get("/onboarding/status")
-def get_onboarding_status(current_user: dict = Depends(require_cdc_member)):
+def get_onboarding_status(current_user: dict = Depends(require_cdc_member_onboarding)):
     user = users.find_one({"email": current_user.get("email"), "role": "cdc_member"})
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -241,7 +241,7 @@ def get_onboarding_status(current_user: dict = Depends(require_cdc_member)):
 
 
 @router.post("/onboarding/resolve-passkey")
-def resolve_passkey(data: dict, current_user: dict = Depends(require_cdc_member)):
+def resolve_passkey(data: dict, current_user: dict = Depends(require_cdc_member_onboarding)):
     passkey = str(data.get("passkey") or "").strip()
     if passkey != get_cdc_onboarding_passkey():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid onboarding passkey")
@@ -253,7 +253,7 @@ def resolve_passkey(data: dict, current_user: dict = Depends(require_cdc_member)
 
 
 @router.post("/onboarding/complete")
-def complete_onboarding(data: dict, current_user: dict = Depends(require_cdc_member)):
+def complete_onboarding(data: dict, current_user: dict = Depends(require_cdc_member_onboarding)):
     passkey = str(data.get("passkey") or "").strip()
     if passkey != get_cdc_onboarding_passkey():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid onboarding passkey")

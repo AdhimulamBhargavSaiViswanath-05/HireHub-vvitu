@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from ..models.director import DirectorLogin, DirectorCreate, DirectorResponse, Token
-from shared.middleware.auth import require_cdc_director
+from shared.middleware.auth import require_cdc_director, require_cdc_director_onboarding
 from shared.core.database import users
 from shared.core.config import SECRET_KEY, ALGORITHM, ACCESS_TOKEN_EXPIRE_MINUTES
 from shared.core.onboarding_contract import (
@@ -240,7 +240,7 @@ def logout(current_user: dict = Depends(require_cdc_director)):
 
 
 @router.get("/onboarding/status")
-def get_onboarding_status(current_user: dict = Depends(require_cdc_director)):
+def get_onboarding_status(current_user: dict = Depends(require_cdc_director_onboarding)):
     director = users.find_one({"email": current_user.get("email"), "role": "cdc_director"})
     if not director:
         raise HTTPException(status_code=404, detail="Director not found")
@@ -267,7 +267,7 @@ def get_onboarding_status(current_user: dict = Depends(require_cdc_director)):
 
 
 @router.post("/onboarding/resolve-passkey")
-def resolve_passkey(data: dict, current_user: dict = Depends(require_cdc_director)):
+def resolve_passkey(data: dict, current_user: dict = Depends(require_cdc_director_onboarding)):
     passkey = str(data.get("passkey") or "").strip()
     if passkey != get_cdc_onboarding_passkey():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid onboarding passkey")
@@ -279,7 +279,7 @@ def resolve_passkey(data: dict, current_user: dict = Depends(require_cdc_directo
 
 
 @router.post("/onboarding/complete")
-def complete_onboarding(data: dict, current_user: dict = Depends(require_cdc_director)):
+def complete_onboarding(data: dict, current_user: dict = Depends(require_cdc_director_onboarding)):
     passkey = str(data.get("passkey") or "").strip()
     if passkey != get_cdc_onboarding_passkey():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid onboarding passkey")

@@ -75,14 +75,18 @@ export const fetchClient = async (endpoint, options = {}) => {
 
   if (!res.ok) {
     // Attempt one silent refresh on auth failure, then retry the request
-    if ((res.status === 401 || res.status === 403) && !_retried && !skipAuthRedirect) {
+    if (res.status === 401 && !_retried && !skipAuthRedirect) {
+      let refreshed = false;
       try {
         await refreshAccessToken();
-        return fetchClient(endpoint, { ...options, _retried: true });
+        refreshed = true;
       } catch {
         clearSessionAndRedirect();
       }
-    } else if ((res.status === 401 || res.status === 403) && !skipAuthRedirect) {
+      if (refreshed) {
+        return fetchClient(endpoint, { ...options, _retried: true });
+      }
+    } else if (res.status === 401 && !skipAuthRedirect) {
       clearSessionAndRedirect();
     }
 

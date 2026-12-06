@@ -86,16 +86,24 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
 
 
 def _require_staff_onboarded(user: dict, roles: set[str]):
-    """CDC / director operational routes require completed onboarding when flagged."""
+    """CDC / director operational routes require active, completed onboarding."""
     role = user.get("role")
     if role not in roles:
         raise HTTPException(403, "Insufficient role")
-    # Directors/members created before flags may lack them — only block explicit incomplete
     status = str(user.get("onboardingStatus") or "").lower()
-    if status in {"draft", "pending", "pending_passkey", "pending_oauth"}:
-        raise HTTPException(403, "Complete staff onboarding before using this API")
-    if user.get("isOnboardingComplete") is False and status not in {"", "active", "verified", "approved"}:
-        raise HTTPException(403, "Complete staff onboarding before using this API")
+    if (
+        not user.get("isActive")
+        or not user.get("isOnboardingComplete")
+        or status not in {"active", "verified", "approved"}
+    ):
+        raise HTTPException(403, "Active, completed CDC onboarding required")
+    return user
+
+
+def _require_cdc_role(user: dict, role: str):
+    """Require an authenticated CDC identity without requiring onboarding completion."""
+    if user.get("role") != role:
+        raise HTTPException(403, "Insufficient role")
     return user
 
 
@@ -119,6 +127,18 @@ def require_cdc_director(token: str = Depends(oauth2_scheme)):
     """CDC Director authentication"""
     user = get_current_user(token)
     return _require_staff_onboarded(user, {"cdc_director"})
+
+
+def require_cdc_member_onboarding(token: str = Depends(oauth2_scheme)):
+    """Authenticate CDC members for onboarding-only endpoints."""
+    user = get_current_user(token)
+    return _require_cdc_role(user, "cdc_member")
+
+
+def require_cdc_director_onboarding(token: str = Depends(oauth2_scheme)):
+    """Authenticate CDC directors for onboarding-only endpoints."""
+    user = get_current_user(token)
+    return _require_cdc_role(user, "cdc_director")
 
 
 def require_hod(token: str = Depends(oauth2_scheme)):
