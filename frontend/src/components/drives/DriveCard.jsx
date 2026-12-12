@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Card, CardContent, Typography, Chip, Button, Box, Stack, Divider, Grid, Paper, FormControl, Select, MenuItem, TextField, InputAdornment, Pagination, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, IconButton, Tooltip, Dialog, DialogTitle, DialogContent, DialogActions, RadioGroup, FormControlLabel, Radio, Badge, Link } from '@mui/material';
-import { Business, LocationOn, CalendarToday, CheckCircle, Cancel, People, Visibility, Send, School, ExpandMore, ExpandLess, Sort, Search, Download, Description, QuestionAnswer as QuestionAnswerIcon, NotificationsActive as UnreadIcon } from '@mui/icons-material';
+import { Card, CardContent, Typography, Chip, Button, Box, Stack, Divider, Grid, Paper, FormControl, InputLabel, Select, MenuItem, TextField, InputAdornment, Pagination, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, IconButton, Tooltip, Dialog, DialogTitle, DialogContent, DialogActions, RadioGroup, FormControlLabel, Radio, Badge, Link, Collapse } from '@mui/material';
+import { Business, LocationOn, CalendarToday, CheckCircle, Cancel, People, Visibility, Send, School, ExpandMore, ExpandLess, Search, Download, Description, QuestionAnswer as QuestionAnswerIcon, NotificationsActive as UnreadIcon } from '@mui/icons-material';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { formatDate, formatDateShort } from '../../utils/dateFormatter';
@@ -138,6 +138,9 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
   const [studentSearch, setStudentSearch] = useState('');
   const [studentFilter, setStudentFilter] = useState('all');
   const [studentSort, setStudentSort] = useState('name');
+  const [listBranchFilter, setListBranchFilter] = useState('All');
+  const [listSectionFilter, setListSectionFilter] = useState('All');
+  const [listStudentSort, setListStudentSort] = useState('nameAsc');
   const [studentPage, setStudentPage] = useState(1);
   const [updateSearch, setUpdateSearch] = useState('');
   const [updateSort, setUpdateSort] = useState('newest');
@@ -427,8 +430,40 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
     return sorted;
   }, [eligibleStudents, studentSearch, studentFilter, studentSort]);
 
+  const listBranchOptions = useMemo(
+    () => ['All', ...Array.from(new Set(eligibleStudents.map((studentRow) => studentRow.branch).filter(Boolean))).sort()],
+    [eligibleStudents]
+  );
+  const listSectionOptions = useMemo(
+    () => ['All', ...Array.from(new Set(eligibleStudents.map((studentRow) => studentRow.section).filter(Boolean))).sort()],
+    [eligibleStudents]
+  );
+  const listStudents = useMemo(() => {
+    const filtered = filteredAndSortedStudents.filter((studentRow) => (
+      (listBranchFilter === 'All' || studentRow.branch === listBranchFilter)
+      && (listSectionFilter === 'All' || studentRow.section === listSectionFilter)
+    ));
+
+    return [...filtered].sort((a, b) => {
+      if (!!a.isCurrentUser !== !!b.isCurrentUser) return a.isCurrentUser ? -1 : 1;
+      if (!!a.hasApplied !== !!b.hasApplied) return a.hasApplied ? -1 : 1;
+
+      switch (listStudentSort) {
+        case 'nameDesc':
+          return String(b.name || '').localeCompare(String(a.name || ''));
+        case 'regAsc':
+          return String(a.rollno || '').localeCompare(String(b.rollno || ''));
+        case 'regDesc':
+          return String(b.rollno || '').localeCompare(String(a.rollno || ''));
+        case 'nameAsc':
+        default:
+          return String(a.name || '').localeCompare(String(b.name || ''));
+      }
+    });
+  }, [filteredAndSortedStudents, listBranchFilter, listSectionFilter, listStudentSort]);
+
   const rowsPerPage = 5;
-  const paginatedStudents = filteredAndSortedStudents.slice((studentPage - 1) * rowsPerPage, studentPage * rowsPerPage);
+  const paginatedStudents = listStudents.slice((studentPage - 1) * rowsPerPage, studentPage * rowsPerPage);
   const emptyStudentRows = Math.max(0, rowsPerPage - paginatedStudents.length);
 
   const createdTimelineDate = drive.postedDate || drive.driveDate || drive.deadline;
@@ -1282,55 +1317,50 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
         )}
 
         {/* ========== EXPANDED STATE ========== */}
-        {isExpanded && (
+        <Collapse in={isExpanded} timeout="auto" unmountOnExit>
           <Box>
             {renderListHeader(true)}
 
             <Box
               sx={{
-                px: 1.5,
-                pb: 1.5,
-                pt: 1.2,
+                p: 1.5,
                 borderTop: 1,
                 borderColor: 'divider',
                 bgcolor: 'background.default',
-                // Match CDC/director expanded drive panel sizing at app zoom
-                maxHeight: { xs: 'none', lg: 560 },
-                overflow: 'hidden'
               }}
             >
               <Box
                 sx={{
                   display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', lg: '1.46fr 0.72fr 0.82fr' },
-                  gap: 1.2,
+                  gridTemplateColumns: { xs: '1fr', md: '1fr 1fr', lg: '1.35fr 0.8fr 0.85fr' },
+                  gap: 1.5,
                   alignItems: 'stretch',
-                  height: { xs: 'auto', lg: 540 },
-                  minHeight: { xs: 'auto', lg: 540 }
+                  minHeight: { lg: 440 }
                 }}
               >
                 <Paper
                   variant="outlined"
                   sx={(theme) => ({
+                    p: 1.5,
                     display: 'flex',
                     flexDirection: 'column',
-                    minHeight: 0,
+                    minHeight: { xs: 360, lg: 440 },
                     minWidth: 0,
-                    height: { xs: 400, lg: '100%' },
                     bgcolor: theme.palette.mode === 'dark' ? 'rgba(19,27,38,0.72)' : 'rgba(247,251,255,0.9)',
-                    borderRadius: 1.5,
+                    borderRadius: 2,
                     overflow: 'hidden'
                   })}
                 >
-                  <Box sx={{ px: 1.25, py: 0.85, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
+                  <Box sx={{ pb: 1.2, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Eligible Students</Typography>
                   </Box>
 
-                  <Box sx={{ px: 1, py: 0.8, borderBottom: 1, borderColor: 'divider', display: 'flex', gap: 0.8, alignItems: 'center', flexWrap: 'wrap', flexShrink: 0 }}>
+                  <Box sx={{ py: 1.2, borderBottom: 1, borderColor: 'divider', display: 'grid', gap: 1, flexShrink: 0 }}>
                     <TextField
                       size="small"
+                      label="Search"
                       placeholder="Search name or roll number"
-                      sx={{ minWidth: 160, flex: '1 1 160px' }}
+                      fullWidth
                       value={studentSearch}
                       onChange={(event) => {
                         setStudentSearch(event.target.value);
@@ -1344,14 +1374,57 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                         )
                       }}
                     />
+                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0, 1fr))' }, gap: 1 }}>
+                      <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
+                        <InputLabel>Branch</InputLabel>
+                        <Select
+                          label="Branch"
+                          value={listBranchFilter}
+                          onChange={(event) => {
+                            setListBranchFilter(event.target.value);
+                            setStudentPage(1);
+                          }}
+                        >
+                          {listBranchOptions.map((branch) => <MenuItem key={branch} value={branch}>{branch}</MenuItem>)}
+                        </Select>
+                      </FormControl>
+                      <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
+                        <InputLabel>Section</InputLabel>
+                        <Select
+                          label="Section"
+                          value={listSectionFilter}
+                          onChange={(event) => {
+                            setListSectionFilter(event.target.value);
+                            setStudentPage(1);
+                          }}
+                        >
+                          {listSectionOptions.map((section) => <MenuItem key={section} value={section}>{section}</MenuItem>)}
+                        </Select>
+                      </FormControl>
+                      <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
+                        <InputLabel>Sort By</InputLabel>
+                        <Select
+                          label="Sort By"
+                          value={listStudentSort}
+                          onChange={(event) => {
+                            setListStudentSort(event.target.value);
+                            setStudentPage(1);
+                          }}
+                        >
+                          <MenuItem value="nameAsc">Name (A–Z)</MenuItem>
+                          <MenuItem value="nameDesc">Name (Z–A)</MenuItem>
+                          <MenuItem value="regAsc">Reg No (Asc)</MenuItem>
+                          <MenuItem value="regDesc">Reg No (Desc)</MenuItem>
+                        </Select>
+                      </FormControl>
+                    </Box>
                   </Box>
 
                   <TableContainer
                     sx={(theme) => ({
                       flex: 1,
                       overflow: 'auto',
-                      px: 1,
-                      py: 0.9,
+                      py: 1.2,
                       '& .MuiTable-root': {
                         borderCollapse: 'separate',
                         borderSpacing: 0
@@ -1448,10 +1521,10 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                     </Table>
                   </TableContainer>
 
-                  {filteredAndSortedStudents.length > rowsPerPage && (
-                    <Box sx={{ p: 1, borderTop: 1, borderColor: 'divider', display: 'flex', justifyContent: 'center' }}>
+                  {listStudents.length > rowsPerPage && (
+                    <Box sx={{ pt: 1, borderTop: 1, borderColor: 'divider', display: 'flex', justifyContent: 'center' }}>
                       <Pagination
-                        count={Math.ceil(filteredAndSortedStudents.length / rowsPerPage)}
+                        count={Math.ceil(listStudents.length / rowsPerPage)}
                         page={studentPage}
                         size="small"
                         onChange={(_, page) => setStudentPage(page)}
@@ -1461,22 +1534,23 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                 </Paper>
 
                 <Paper variant="outlined" sx={(theme) => ({
+                  p: 1.5,
                   display: 'flex',
                   flexDirection: 'column',
-                  minHeight: 0,
+                  minHeight: { xs: 360, lg: 440 },
                   minWidth: 0,
-                  height: { xs: 360, lg: 420 },
                   bgcolor: theme.palette.mode === 'dark' ? 'rgba(22,31,44,0.72)' : 'rgba(250,252,255,0.95)',
-                  borderRadius: 1.5,
+                  borderRadius: 2,
                   overflow: 'hidden'
                 })}>
-                  <Box sx={{ px: 1.25, py: 0.85, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Date Selection</Typography>
+                  <Box sx={{ pb: 1.2, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Updates Timeline</Typography>
                   </Box>
 
-                  <Box sx={{ p: 1, borderBottom: 1, borderColor: 'divider', display: 'grid', gap: 0.8, flexShrink: 0 }}>
+                  <Box sx={{ py: 1.2, borderBottom: 1, borderColor: 'divider', display: 'grid', gap: 1, flexShrink: 0 }}>
                     <TextField
                       size="small"
+                      label="Search updates"
                       placeholder="Search updates"
                       fullWidth
                       value={updateSearch}
@@ -1490,18 +1564,19 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                       }}
                     />
                     <FormControl size="small" fullWidth>
+                      <InputLabel>Sort By</InputLabel>
                       <Select
+                        label="Sort By"
                         value={updateSort}
                         onChange={(event) => setUpdateSort(event.target.value)}
-                        startAdornment={<Sort sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />}
                       >
-                        <MenuItem value="newest">Newest to Oldest</MenuItem>
-                        <MenuItem value="oldest">Oldest to Newest</MenuItem>
+                        <MenuItem value="newest">Newest First</MenuItem>
+                        <MenuItem value="oldest">Oldest First</MenuItem>
                       </Select>
                     </FormControl>
                   </Box>
 
-                  <Box sx={{ p: 1, overflowY: 'auto', height: 260, flexShrink: 0 }}>
+                  <Box sx={{ pt: 1.2, overflowY: 'auto', flex: 1, minHeight: 0 }}>
                     {isDriveUpdatesLoading ? (
                       <Typography variant="caption" color="text.secondary">Loading update dates...</Typography>
                     ) : (
@@ -1514,15 +1589,22 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                               variant={isActive ? 'contained' : 'outlined'}
                               color={isActive ? 'primary' : 'inherit'}
                               sx={(theme) => ({
+                                width: '100%',
+                                minWidth: 0,
                                 justifyContent: 'space-between',
+                                gap: 1,
                                 textTransform: 'none',
                                 fontSize: '0.76rem',
                                 fontWeight: isActive ? 700 : 500,
-                                borderColor: theme.palette.mode === 'dark' ? 'rgba(118,145,176,0.45)' : 'rgba(34,69,107,0.2)'
+                                borderColor: theme.palette.mode === 'dark' ? 'rgba(118,145,176,0.45)' : 'rgba(34,69,107,0.2)',
+                                transition: 'border-color 160ms ease, background-color 160ms ease, transform 160ms ease',
+                                '&:hover': { borderColor: 'primary.main', transform: 'translateY(-1px)' }
                               })}
                               onClick={() => setSelectedTimelineId(item.id)}
                             >
-                              <span>{item.label}</span>
+                              <Box component="span" sx={{ minWidth: 0, flex: 1, textAlign: 'left', overflowWrap: 'anywhere' }}>
+                                {item.label}
+                              </Box>
                               <Chip
                                 size="small"
                                 label={item.kind === 'created' ? 'Created' : 'Update'}
@@ -1533,6 +1615,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                                   height: 18,
                                   fontSize: '0.62rem',
                                   fontWeight: 700,
+                                  flexShrink: 0,
                                   bgcolor: isActive
                                     ? undefined
                                     : (theme.palette.mode === 'dark' ? 'rgba(90,109,130,0.22)' : 'rgba(18,66,128,0.08)'),
@@ -1548,23 +1631,26 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                 </Paper>
 
                 <Paper variant="outlined" sx={(theme) => ({
+                  p: 1.5,
                   display: 'flex',
                   flexDirection: 'column',
-                  minHeight: 0,
+                  minHeight: { xs: 360, lg: 440 },
                   minWidth: 0,
-                  height: { xs: 400, lg: '100%' },
                   bgcolor: theme.palette.mode === 'dark' ? 'rgba(21,29,41,0.82)' : 'rgba(255,255,255,0.98)',
-                  borderRadius: 1.5,
+                  borderRadius: 2,
                   overflow: 'hidden'
                 })}>
-                  <Box sx={{ px: 1.25, py: 0.85, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Drive Details / Updates</Typography>
+                  <Box sx={{ pb: 1.2, borderBottom: 1, borderColor: 'divider', flexShrink: 0 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Drive Details & Actions</Typography>
                   </Box>
 
-                  <Box sx={{ p: 1.25, overflowY: 'auto', flex: 1, minHeight: 0 }}>
+                  <Box sx={{ pt: 1.2, overflowY: 'auto', flex: 1, minHeight: 0 }}>
                     <Box
                       key={selectedTimelineItem?.id || 'default-details'}
                       sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 0.75,
                         '@keyframes detailsMorphIn': {
                           '0%': { opacity: 0, transform: 'translateY(10px) scale(0.99)', filter: 'blur(1px)' },
                           '60%': { opacity: 0.9, transform: 'translateY(0px) scale(1.003)', filter: 'blur(0.2px)' },
@@ -1573,6 +1659,12 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                         animation: 'detailsMorphIn 280ms cubic-bezier(0.22, 1, 0.36, 1)'
                       }}
                     >
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
+                        {selectedTimelineItem?.title || (selectedTimelineItem?.kind === 'created' ? 'Drive created' : 'Drive update')}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary">
+                        {formatDate(selectedTimelineItem?.createdAt || createdTimelineDate)}
+                      </Typography>
                       <Typography
                         variant="body2"
                         sx={{
@@ -1593,6 +1685,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                       borderTop: 1,
                       borderColor: 'divider',
                       flexShrink: 0,
+                      mt: 'auto',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: 1.25
@@ -1622,6 +1715,13 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                         <Chip
                           label={`Gender: ${genderLabel}`}
                           size="small"
+                          variant="outlined"
+                          sx={{ fontWeight: 700, fontSize: '0.72rem' }}
+                        />
+                        <Chip
+                          label={`Eligibility: ${eligibility.isEligible ? 'Eligible' : 'Not Eligible'}`}
+                          size="small"
+                          color={eligibility.isEligible ? 'success' : 'error'}
                           variant="outlined"
                           sx={{ fontWeight: 700, fontSize: '0.72rem' }}
                         />
@@ -1655,7 +1755,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
-                        justifyContent: 'space-between',
+                        justifyContent: 'flex-end',
                         gap: 1
                       }}
                     >
@@ -1758,7 +1858,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
               </Box>
             </Box>
           </Box>
-        )}
+        </Collapse>
 
         {/* Apply Modal */}
         <ApplyModal

@@ -1504,7 +1504,7 @@ const ViewJobNotifications = () => {
           </Box>
 
           <Collapse in={isExpanded} timeout="auto" unmountOnExit>
-            <Box sx={{ px: 1.5, pb: 1.5, pt: 1.2, bgcolor: 'background.default' }}>
+            <Box sx={{ p: 1.5, bgcolor: 'background.default' }}>
               {isLoadingExpanded ? (
                 <Box sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
                   <CircularProgress size={28} />
@@ -1513,27 +1513,27 @@ const ViewJobNotifications = () => {
                 <Box
                   sx={{
                     display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', lg: '1.46fr 0.72fr 0.82fr' },
-                    gap: 1.2,
+                    gridTemplateColumns: { xs: '1fr', md: '1fr 1fr', lg: '1.35fr 0.8fr 0.85fr' },
+                    gap: 1.5,
                     alignItems: 'stretch',
-                    maxHeight: { xs: 'none', lg: 640 },
-                    overflow: 'auto',
-                    minHeight: { lg: 420 }
+                    minHeight: { lg: 440 }
                   }}
                 >
-                  <Paper variant="outlined" sx={{ p: 1.2, display: 'flex', flexDirection: 'column', minHeight: { lg: 420 }, minWidth: 0 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 0.35 }}>
-                      Main Task: Round Qualification
-                      <Box component="span" sx={{ ml: 1, fontWeight: 600, color: 'text.secondary', fontSize: '0.78rem' }}>
-                        ({details.applicants.length} student{details.applicants.length === 1 ? '' : 's'})
-                      </Box>
-                    </Typography>
+                  <Paper variant="outlined" sx={{ p: 1.5, display: 'flex', flexDirection: 'column', minHeight: { xs: 440, lg: 440 }, minWidth: 0, borderRadius: 2 }}>
+                    <Box sx={{ pb: 1.2, mb: 1.2, borderBottom: 1, borderColor: 'divider' }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                        Main Task: Round Qualification
+                        <Box component="span" sx={{ ml: 1, fontWeight: 600, color: 'text.secondary', fontSize: '0.78rem' }}>
+                          ({details.applicants.length} student{details.applicants.length === 1 ? '' : 's'})
+                        </Box>
+                      </Typography>
+                    </Box>
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
                       Select students → choose Type of Progress → click Update progress.
                     </Typography>
 
-                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1.2fr 0.85fr 0.85fr 0.85fr auto auto' }, gap: 0.8, mb: 1, alignItems: 'center' }}>
-                      <FormControl size="small" fullWidth>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 1, alignItems: 'center' }}>
+                      <FormControl size="small" sx={{ minWidth: 180, flex: '1 1 180px' }}>
                         <InputLabel>Type of Progress</InputLabel>
                         <Select
                           value={progressRound}
@@ -1548,7 +1548,7 @@ const ViewJobNotifications = () => {
 
                       <TextField
                         size="small"
-                        fullWidth
+                        sx={{ minWidth: 180, flex: '1 1 220px' }}
                         label="Search"
                         value={applicantSearch}
                         onChange={(event) => setApplicantSearch(event.target.value)}
@@ -1561,68 +1561,53 @@ const ViewJobNotifications = () => {
                         }}
                       />
 
-                      <FormControl size="small" fullWidth>
+                      <Box sx={{ display: 'flex', gap: 0.5, ml: 'auto' }}>
+                        <Tooltip title={isExternalDrive(notification) ? 'Import company / round CSV' : 'Import round progress CSV'}>
+                          <IconButton
+                            size="small"
+                            color="primary"
+                            onClick={() => handleOpenImportDialog(notification.id)}
+                            aria-label="Import CSV"
+                            sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}
+                          >
+                            <FileUploadIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="Export applicants CSV for round updates">
+                          <IconButton
+                            size="small"
+                            color="primary"
+                            onClick={() => handleExportApplicantsCsv(notification)}
+                            aria-label="Export CSV"
+                            sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}
+                          >
+                            <FileDownloadIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </Box>
+                    </Box>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1, mb: 1 }}>
+                      <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
                         <InputLabel>Branch</InputLabel>
-                        <Select
-                          value={applicantBranchFilter}
-                          label="Branch"
-                          onChange={(event) => setApplicantBranchFilter(event.target.value)}
-                        >
-                          {allBranchOptions.map((branch) => (
-                            <MenuItem key={branch} value={branch}>{branch}</MenuItem>
-                          ))}
+                        <Select value={applicantBranchFilter} label="Branch" onChange={(event) => setApplicantBranchFilter(event.target.value)}>
+                          {allBranchOptions.map((branch) => <MenuItem key={branch} value={branch}>{branch}</MenuItem>)}
                         </Select>
                       </FormControl>
-
-                      <FormControl size="small" fullWidth>
+                      <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
                         <InputLabel>Section</InputLabel>
-                        <Select
-                          value={applicantSectionFilter}
-                          label="Section"
-                          onChange={(event) => setApplicantSectionFilter(event.target.value)}
-                        >
-                          {allSectionOptions.map((section) => (
-                            <MenuItem key={section} value={section}>{section}</MenuItem>
-                          ))}
+                        <Select value={applicantSectionFilter} label="Section" onChange={(event) => setApplicantSectionFilter(event.target.value)}>
+                          {allSectionOptions.map((section) => <MenuItem key={section} value={section}>{section}</MenuItem>)}
                         </Select>
                       </FormControl>
-
-                      <FormControl size="small" fullWidth>
-                        <InputLabel>SortBy</InputLabel>
-                        <Select
-                          value={applicantSortBy}
-                          label="SortBy"
-                          onChange={(event) => setApplicantSortBy(event.target.value)}
-                        >
-                          <MenuItem value="nameAsc">Name A-Z</MenuItem>
-                          <MenuItem value="nameDesc">Name Z-A</MenuItem>
-                          <MenuItem value="regAsc">Reg No Asc</MenuItem>
-                          <MenuItem value="regDesc">Reg No Desc</MenuItem>
+                      <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
+                        <InputLabel>Sort By</InputLabel>
+                        <Select value={applicantSortBy} label="Sort By" onChange={(event) => setApplicantSortBy(event.target.value)}>
+                          <MenuItem value="nameAsc">Name (A–Z)</MenuItem>
+                          <MenuItem value="nameDesc">Name (Z–A)</MenuItem>
+                          <MenuItem value="regAsc">Reg No (Asc)</MenuItem>
+                          <MenuItem value="regDesc">Reg No (Desc)</MenuItem>
                         </Select>
                       </FormControl>
-
-                      <Tooltip title={isExternalDrive(notification) ? 'Import company / round CSV' : 'Import round progress CSV'}>
-                        <IconButton
-                          size="small"
-                          color="primary"
-                          onClick={() => handleOpenImportDialog(notification.id)}
-                          aria-label="Import CSV"
-                          sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}
-                        >
-                          <FileUploadIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                      <Tooltip title="Export applicants CSV for round updates">
-                        <IconButton
-                          size="small"
-                          color="primary"
-                          onClick={() => handleExportApplicantsCsv(notification)}
-                          aria-label="Export CSV"
-                          sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}
-                        >
-                          <FileDownloadIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
                     </Box>
 
                     <TableContainer sx={{ flex: 1, minHeight: 300, maxHeight: 360, overflowY: 'auto' }}>
@@ -1806,17 +1791,18 @@ const ViewJobNotifications = () => {
 
                   </Paper>
 
-                  <Paper variant="outlined" sx={{ p: 1.2, display: 'flex', flexDirection: 'column', minHeight: 0, minWidth: 0 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Date Selection</Typography>
+                  <Paper variant="outlined" sx={{ p: 1.5, display: 'flex', flexDirection: 'column', minHeight: { xs: 440, lg: 440 }, minWidth: 0, borderRadius: 2 }}>
+                    <Box sx={{ pb: 1.2, mb: 1.2, borderBottom: 1, borderColor: 'divider', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Updates Timeline</Typography>
                       <Button size="small" startIcon={<PostAddIcon />} onClick={() => handleOpenUpdateDialog(notification.id)}>
                         Post Update
                       </Button>
                     </Box>
-                    <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1, mb: 1 }}>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: '1fr', gap: 1, mb: 1 }}>
                       <TextField
                         size="small"
-                        label="Search"
+                        label="Search updates"
+                        fullWidth
                         value={updateSearch}
                         onChange={(event) => setUpdateSearch(event.target.value)}
                         InputProps={{
@@ -1834,60 +1820,71 @@ const ViewJobNotifications = () => {
                           value={updateSort}
                           onChange={(event) => setUpdateSort(event.target.value)}
                         >
-                          <MenuItem value="newest">Latest to First</MenuItem>
-                          <MenuItem value="oldest">Oldest to Latest</MenuItem>
+                          <MenuItem value="newest">Newest First</MenuItem>
+                          <MenuItem value="oldest">Oldest First</MenuItem>
                         </Select>
                       </FormControl>
                     </Box>
-                    <Stack spacing={0.8} sx={{ flex: 1, overflowY: 'auto' }}>
+                    <Stack spacing={0.8} sx={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
                       {timelineUpdates.slice(0, 8).map((update, index) => (
                         <Paper
                           key={`${update.id || update.timestamp || index}`}
                           variant="outlined"
                           onClick={() => setSelectedUpdateId(String(update.id || update._id || update.timestamp || update.createdAt))}
-                          sx={{
+                          sx={(currentTheme) => {
+                            const updateId = String(update.id || update._id || update.timestamp || update.createdAt);
+                            const isActive = selectedUpdateId ? selectedUpdateId === updateId : index === 0;
+                            return {
                             px: 1.1,
                             py: 0.95,
                             cursor: 'pointer',
-                            borderColor: selectedUpdateId === String(update.id || update._id || update.timestamp || update.createdAt) || index === 0
-                              ? 'primary.main'
-                              : undefined,
-                            bgcolor: selectedUpdateId === String(update.id || update._id || update.timestamp || update.createdAt) || index === 0
-                              ? alpha(theme.palette.primary.main, 0.06)
-                              : undefined,
+                            borderColor: isActive ? 'primary.main' : 'divider',
+                            bgcolor: isActive ? alpha(currentTheme.palette.primary.main, 0.06) : undefined,
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
                             gap: 1,
-                            minHeight: 54
+                            minWidth: 0,
+                            minHeight: 54,
+                            transition: 'border-color 160ms ease, background-color 160ms ease, transform 160ms ease',
+                            '&:hover': { borderColor: 'primary.main', transform: 'translateY(-1px)' }
+                          };
                           }}
                         >
-                          <Typography variant="body1" sx={{ fontWeight: 700, letterSpacing: 0.1 }}>
+                          <Typography variant="body2" sx={{ minWidth: 0, fontWeight: 700, letterSpacing: 0.1, overflowWrap: 'anywhere' }}>
                             {formatShortDate(update.timestamp || update.createdAt || new Date().toISOString())}
                           </Typography>
                           <Chip
                             size="small"
                             label={update.type === 'created' ? 'Created' : 'Update'}
                             color={update.type === 'created' ? 'default' : 'primary'}
-                            sx={{ height: 22, '& .MuiChip-label': { px: 0.8, fontSize: 11 } }}
+                            sx={{ height: 22, flexShrink: 0, '& .MuiChip-label': { px: 0.8, fontSize: 11 } }}
                           />
                         </Paper>
                       ))}
                     </Stack>
                   </Paper>
 
-                  <Paper variant="outlined" sx={{ p: 1.2, display: 'flex', flexDirection: 'column', minHeight: 0, minWidth: 0 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>Drive Details / Updates</Typography>
+                  <Paper variant="outlined" sx={{ p: 1.5, display: 'flex', flexDirection: 'column', minHeight: { xs: 440, lg: 440 }, minWidth: 0, borderRadius: 2 }}>
+                    <Box sx={{ pb: 1.2, mb: 1.2, borderBottom: 1, borderColor: 'divider' }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Drive Details & Actions</Typography>
+                    </Box>
                     {!selectedUpdate ? (
                       <Typography variant="caption" color="text.secondary">Select an update from the middle column to view full content.</Typography>
                     ) : (
-                      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, flex: 1, overflowY: 'auto' }}>
+                      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, flex: 1, minHeight: 0, overflowY: 'auto' }}>
+                        <Typography variant="subtitle1" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
+                          {selectedUpdate.title || (selectedUpdate.type === 'created' ? 'Drive created' : 'Drive update')}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {formatDate(selectedUpdate.timestamp || selectedUpdate.createdAt)}
+                        </Typography>
                         <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', wordBreak: 'break-word', fontWeight: 500 }}>
                           {selectedUpdate.description || selectedUpdate.content || '-'}
                         </Typography>
                         
-                        <Box sx={{ mt: 'auto', textAlign: 'right', pt: 2 }}>
-                          <Box sx={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 0.75, mb: 1 }}>
+                        <Box sx={{ mt: 'auto', pt: 2 }}>
+                          <Box sx={{ display: 'flex', justifyContent: 'flex-start', flexWrap: 'wrap', gap: 0.75, mb: 1 }}>
                             <Chip
                               label={`Drive Type: ${formatDriveCategory(notification.driveCategory || notification.driveType || 'On-Campus')}`}
                               size="small"
@@ -1896,6 +1893,12 @@ const ViewJobNotifications = () => {
                             />
                             <Chip
                               label={`Gender: ${formatGenderEligibility(notification.eligibilityCriteria?.genderEligibility)}`}
+                              size="small"
+                              variant="outlined"
+                              sx={{ fontWeight: 700, fontSize: '0.72rem' }}
+                            />
+                            <Chip
+                              label={`Eligibility: CGPA ${notification.eligibilityCriteria?.minCGPA ?? notification.eligibilityCriteria?.minCgpa ?? 'N/A'}`}
                               size="small"
                               variant="outlined"
                               sx={{ fontWeight: 700, fontSize: '0.72rem' }}
@@ -1928,6 +1931,7 @@ const ViewJobNotifications = () => {
                                 setChatOpen(true);
                               }}
                               sx={{ 
+                                width: { xs: '100%', sm: 'auto' },
                                 borderRadius: 2,
                                 fontWeight: 700,
                                 ...(hasUnreadMessages(notification.id) && {

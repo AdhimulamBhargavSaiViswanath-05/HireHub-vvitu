@@ -40,6 +40,7 @@ const mapApp = (app) => ({
   status: app?.status || 'pending',
   appliedDate: app?.appliedDate || app?.createdAt,
   appliedAt: app?.appliedDate || app?.createdAt,
+  driveInfo: app?.driveInfo || {},
   eligibilityCriteria: app?.driveInfo?.eligibilityCriteria || {},
   applyMode: app?.applyMode || (app?.driveInfo?.applyType === 'EXTERNAL' ? 'external' : 'internal'),
   externalTrackStatus: app?.externalTrackStatus || null,
