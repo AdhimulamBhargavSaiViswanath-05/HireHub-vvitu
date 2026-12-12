@@ -783,11 +783,11 @@ def get_eligible_students(drive_id: str, user=Depends(get_current_user)):
                 print(f"[ERROR] Failed to process profile {profile.get('email', 'Unknown')}: {str(e)}")
                 continue
         
-        # Sort: current user (if eligible and applied) at top, then others
+        # Keep the logged-in student first whenever they are eligible.
         eligible_students.sort(key=lambda x: (
-            not (x["isCurrentUser"] and x["hasApplied"]),  # Current user with application first
-            not x["hasApplied"],  # Then others who applied
-            x["rollno"] or ""  # Then by roll number
+            not x["isCurrentUser"],
+            not x["hasApplied"],
+            x["rollno"] or ""
         ))
         
         return {

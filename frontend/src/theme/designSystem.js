@@ -66,8 +66,9 @@ export const pageContainerStyle = {
 
 /**
  * Hero Section Style
- * Uniform height contract across role pages:
+ * Shared sizing and typography contract across role pages:
  * - shared vertical padding + minHeight for list/dashboard heroes
+ * - consistent h3/h4 titles and body1/h6 subtitles
  * - width 100% of page shell; content may grow (e.g. profile actions)
  * - pages should not override py / mb / p on heroes
  */
@@ -87,6 +88,18 @@ export const heroSectionStyle = (theme) => ({
   mb: 2.5,
   position: 'relative',
   overflow: 'hidden',
+  '& .MuiTypography-h3, & .MuiTypography-h4': {
+    fontFamily: theme.typography.fontFamily,
+    fontSize: '1.5rem',
+    fontWeight: 700,
+    lineHeight: 1.4,
+  },
+  '& .MuiTypography-body1, & .MuiTypography-h6': {
+    fontFamily: theme.typography.fontFamily,
+    fontSize: '1rem',
+    fontWeight: 400,
+    lineHeight: 1.5,
+  },
   boxShadow: theme.palette.mode === 'dark'
     ? '0 8px 32px rgba(0, 0, 0, 0.4)'
     : '0 8px 32px rgba(27, 54, 93, 0.4)',

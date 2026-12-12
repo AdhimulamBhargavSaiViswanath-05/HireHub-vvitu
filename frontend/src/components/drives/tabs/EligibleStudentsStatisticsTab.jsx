@@ -46,7 +46,7 @@ const EligibleStudentsStatisticsTab = ({ drive }) => {
           if (!matchesSearch) return false;
         }
         if (filterBranch !== 'all' && student.branch !== filterBranch) return false;
-        if (filterStatus === 'applied' && !student.hasApplied) return false;
+        if (filterStatus === 'applied' && !student.hasApplied && !student.isCurrentUser) return false;
         if (filterStatus === 'not-applied' && student.hasApplied) return false;
         return true;
       })

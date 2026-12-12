@@ -23,7 +23,7 @@ import {
   ExpandLess as ExpandLessIcon,
 } from '@mui/icons-material';
 import { driveService } from '../../services/driveService';
-import { pageBackgroundStyle, pageShellSx, heroSectionStyle, elevatedSurfaceStyle, interactiveLiftStyle } from '../../theme/designSystem';
+import { pageBackgroundStyle, pageShellSx, heroSectionStyle, elevatedSurfaceStyle, interactiveLiftStyle, PAGE_CONTENT_MAX_WIDTH } from '../../theme/designSystem';
 
 const AllDrives = () => {
   const theme = useTheme();
@@ -149,6 +149,8 @@ const AllDrives = () => {
                       ...elevatedSurfaceStyle(theme),
                       ...interactiveLiftStyle(theme),
                       width: '100%',
+                      maxWidth: PAGE_CONTENT_MAX_WIDTH,
+                      mx: 'auto',
                       height: isExpanded ? 'auto' : '100%',
                       display: 'flex',
                       flexDirection: 'column',
@@ -166,7 +168,7 @@ const AllDrives = () => {
                       <Stack direction="row" spacing={1} alignItems="flex-start" justifyContent="space-between" sx={{ mb: 1.5 }}>
                         <Box sx={{ flex: 1, minWidth: 0 }}>
                           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-                            <Typography variant="h6" sx={{ fontWeight: 800, fontSize: '1.1rem' }} noWrap title={drive.company}>
+                            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: '1.1rem', color: 'primary.main' }} noWrap title={drive.company}>
                               {drive.company || 'Unknown Company'}
                             </Typography>
                             {String(drive.applyType || '').toUpperCase() === 'EXTERNAL' && (
@@ -224,6 +226,7 @@ const AllDrives = () => {
                           size="small" 
                           label={`${drive.ctc || 0} LPA`}
                           variant="outlined"
+                          sx={{ color: 'primary.main', borderColor: 'primary.main', fontWeight: 700 }}
                         />
                       </Stack>
 

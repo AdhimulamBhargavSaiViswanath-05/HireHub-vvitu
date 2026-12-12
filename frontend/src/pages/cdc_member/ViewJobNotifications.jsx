@@ -90,7 +90,8 @@ import {
   interactiveLiftStyle,
   SPACING,
   BORDERS,
-  TYPOGRAPHY_SCALE
+  TYPOGRAPHY_SCALE,
+  PAGE_CONTENT_MAX_WIDTH
 } from '../../theme/designSystem';
 import { ACADEMIC_YEARS, BRANCHES } from '../../utils/constants';
 import { formatDate, formatDeadline } from '../../utils/dateFormatter';
@@ -1291,6 +1292,8 @@ const ViewJobNotifications = () => {
         variant="outlined"
         sx={{
           width: '100%',
+          maxWidth: PAGE_CONTENT_MAX_WIDTH,
+          mx: 'auto',
           mb: 2,
           overflow: 'hidden',
           ...elevatedSurfaceStyle(theme),
@@ -1325,10 +1328,10 @@ const ViewJobNotifications = () => {
 
             <Box sx={{ px: 1.5, py: 1.2, borderRight: { lg: 1 }, borderColor: 'divider' }}>
               <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
-                JobProvider: <Box component="span" sx={{ fontWeight: 500 }}>{String(notification.company || 'N/A').replace(/\s*\(External\)\s*$/i, '').trim() || 'N/A'}</Box>
+                JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{String(notification.company || 'N/A').replace(/\s*\(External\)\s*$/i, '').trim() || 'N/A'}</Box>
               </Typography>
               <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
-                Role: <Box component="span" sx={{ fontWeight: 500 }}>{notification.jobRole || 'N/A'}</Box>
+                Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{notification.jobRole || 'N/A'}</Box>
                 {String(notification.applyType || '').toUpperCase() === 'EXTERNAL' && (
                   <Chip
                     size="small"

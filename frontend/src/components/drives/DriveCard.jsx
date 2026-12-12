@@ -15,7 +15,7 @@ import ExternalConfirmModal from './ExternalConfirmModal';
 import QueryChatDialog from './QueryChatDialog';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
-import { elevatedSurfaceStyle, interactiveLiftStyle } from '../../theme/designSystem';
+import { elevatedSurfaceStyle, interactiveLiftStyle, PAGE_CONTENT_MAX_WIDTH } from '../../theme/designSystem';
 import { getAppUrl } from '../../config/apiBase';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -1154,7 +1154,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             >
               Job Role:
             </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>
+            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem', color: 'text.secondary' }}>
               {drive.role || 'N/A'}
             </Typography>
           </Box>
@@ -1346,7 +1346,9 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
         id={`drive-${drive.id}`}
         variant="outlined"
         sx={(theme) => ({
-          mb: 2,
+          width: '100%',
+          maxWidth: PAGE_CONTENT_MAX_WIDTH,
+          mx: 'auto',
           ...elevatedSurfaceStyle(theme),
           ...interactiveLiftStyle(theme),
           '&:hover': {

@@ -1906,18 +1906,6 @@ def post_update(
                 if is_eligible(profile, criteria):
                     student_email = profile.get("email")
                     if student_email:
-                        # Smart redirect: Check if student has applied
-                        student_app = applications.find_one({
-                            "email": student_email,
-                            "driveId": str(obj_id)
-                        })
-                        
-                        # If applied, redirect to application; otherwise to drive
-                        if student_app:
-                            smart_action_url = f"/student/applications/{str(student_app['_id'])}"
-                        else:
-                            smart_action_url = action_url  # /student/drives/{id}
-                        
                         create_student_notification(
                             email=student_email,
                             title=notification_title,
@@ -1925,7 +1913,7 @@ def post_update(
                             notification_type=notif_type,
                             category="drive",
                             related_id=str(obj_id),
-                            action_url=smart_action_url
+                            action_url=action_url
                         )
                         eligible_count += 1
             
@@ -2011,17 +1999,15 @@ def send_notification_to_students(
             # Get all students who applied to this drive
             applicant_list = list(applications.find({"driveId": str(obj_id)}))
             
-            # Get unique student emails with their application IDs
-            applied_data = {}  # email -> applicationId mapping
+            # Keep one notification per applicant, but link to the drive.
+            applied_emails = set()
             for app in applicant_list:
                 student_email = app.get("studentEmail") or app.get("email")
                 if student_email:
-                    applied_data[student_email] = str(app["_id"])
+                    applied_emails.add(student_email)
             
             # Create individual notifications for each applicant
-            # Smart redirect: Send to application page since they've applied
-            for email, app_id in applied_data.items():
-                smart_action_url = f"/student/applications/{app_id}"
+            for email in applied_emails:
                 notification_id_created = create_student_notification(
                     email=email,
                     title=notification_title,
@@ -2029,11 +2015,11 @@ def send_notification_to_students(
                     notification_type="info",
                     category="drive",
                     related_id=str(obj_id),
-                    action_url=smart_action_url
+                    action_url=action_url
                 )
                 created_notifications.append(notification_id_created)
             
-            recipient_count = len(applied_data)
+            recipient_count = len(applied_emails)
             
         elif email_data.recipientType == "eligible":
             # Get eligibility criteria from drive
@@ -2056,23 +2042,7 @@ def send_notification_to_students(
                         eligible_emails.add(student_email)
             
             # Create individual notifications for each eligible student
-            # Smart redirect: Check if they've already applied
             for email in eligible_emails:
-                # Check if this student has applied
-                student_app = applications.find_one({
-                    "$or": [
-                        {"email": email},
-                        {"studentEmail": email}
-                    ],
-                    "driveId": str(obj_id)
-                })
-                
-                # If applied, redirect to application; otherwise to drive
-                if student_app:
-                    smart_action_url = f"/student/applications/{str(student_app['_id'])}"
-                else:
-                    smart_action_url = action_url  # /student/drives/{id}
-                
                 notification_id_created = create_student_notification(
                     email=email,
                     title=notification_title,
@@ -2080,7 +2050,7 @@ def send_notification_to_students(
                     notification_type="info",
                     category="drive",
                     related_id=str(obj_id),
-                    action_url=smart_action_url
+                    action_url=action_url
                 )
                 created_notifications.append(notification_id_created)
             
