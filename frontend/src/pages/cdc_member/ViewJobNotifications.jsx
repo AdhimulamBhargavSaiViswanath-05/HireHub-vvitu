@@ -1316,28 +1316,54 @@ const ViewJobNotifications = () => {
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', lg: '1fr 1.1fr 1.35fr auto' },
+              minHeight: { xs: 'auto', lg: 92 },
+              alignItems: 'stretch',
               borderBottom: isExpanded ? 1 : 0,
               borderColor: 'divider'
             }}
           >
-            <Box sx={{ px: 1.25, py: 1.2, borderRight: { lg: 1 }, borderColor: 'divider' }}>
-              <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>Created: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.createdAt)}</Box></Typography>
-              <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>Updated: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.updatedAt || notification.createdAt)}</Box></Typography>
-              <Typography variant="body2" sx={{ fontWeight: 700, color: 'error.main' }}>Deadline: <Box component="span" sx={{ fontWeight: 600, color: 'error.main' }}>{formatDate(notification.applicationDeadline)}</Box></Typography>
+            <Box
+              sx={{
+                px: 1.25,
+                py: 1.2,
+                borderRight: { lg: 1 },
+                borderColor: 'divider',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
+              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, mb: 0.5 }}>Created: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.createdAt)}</Box></Typography>
+              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, mb: 0.5 }}>Updated: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.updatedAt || notification.createdAt)}</Box></Typography>
+              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'error.main' }}>Deadline: <Box component="span" sx={{ fontWeight: 600, color: 'error.main' }}>{formatDate(notification.applicationDeadline)}</Box></Typography>
             </Box>
 
-            <Box sx={{ px: 1.5, py: 1.2, borderRight: { lg: 1 }, borderColor: 'divider' }}>
-              <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
+            <Box
+              sx={{
+                px: 1.5,
+                py: 1.2,
+                borderRight: { lg: 1 },
+                borderColor: 'divider',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                alignItems: 'center',
+                gap: 0.5
+              }}
+            >
+              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700 }}>
                 JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{String(notification.company || 'N/A').replace(/\s*\(External\)\s*$/i, '').trim() || 'N/A'}</Box>
               </Typography>
-              <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
-                Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{notification.jobRole || 'N/A'}</Box>
+              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 0.6, width: '100%' }}>
+                <Typography variant="body2" sx={{ textAlign: 'center', fontWeight: 700 }}>
+                  Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{notification.jobRole || 'N/A'}</Box>
+                </Typography>
                 {String(notification.applyType || '').toUpperCase() === 'EXTERNAL' && (
                   <Chip
                     size="small"
                     label="External"
                     sx={{
-                      ml: 1,
                       height: 20,
                       bgcolor: '#F5C542',
                       color: '#111111',
@@ -1347,17 +1373,28 @@ const ViewJobNotifications = () => {
                     }}
                   />
                 )}
-              </Typography>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.75 }}>
-                <Typography variant="body2" sx={{ fontWeight: 700 }}>
+              </Box>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 0.75, width: '100%' }}>
+                <Typography variant="body2" sx={{ fontWeight: 700, textAlign: 'center' }}>
                   Criteria: <Box component="span" sx={{ fontWeight: 500 }}>CGPA {minCgpa} | {displayBranches}</Box>
                 </Typography>
               </Box>
             </Box>
 
-            <Box sx={{ px: 1.1, py: 1, borderRight: { lg: 1 }, borderColor: 'divider' }}>
-              <TableContainer sx={{ maxHeight: 118, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
-                <Table size="small" stickyHeader sx={{ borderCollapse: 'separate', borderSpacing: 0 }}>
+            <Box
+              sx={{
+                px: 1.1,
+                py: 1,
+                borderRight: { lg: 1 },
+                borderColor: 'divider',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minWidth: 0
+              }}
+            >
+              <TableContainer sx={{ width: '100%', maxWidth: '100%', mx: 'auto', maxHeight: 118, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
+                <Table size="small" stickyHeader sx={{ width: 'max-content', minWidth: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
                   <TableHead>
                     <TableRow>
                       <TableCell
@@ -1391,7 +1428,7 @@ const ViewJobNotifications = () => {
                             zIndex: 3,
                             whiteSpace: 'nowrap',
                           }}
-                          align="right"
+                          align="center"
                         >
                           {branch}
                         </TableCell>
@@ -1409,7 +1446,7 @@ const ViewJobNotifications = () => {
                           zIndex: 3,
                           whiteSpace: 'nowrap',
                         }}
-                        align="right"
+                        align="center"
                       >
                         TOTAL
                       </TableCell>
@@ -1420,11 +1457,11 @@ const ViewJobNotifications = () => {
                       <TableRow key={row.roundName} hover>
                         <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10, fontWeight: 600 }}>{row.roundName}</TableCell>
                         {metricBranchColumns.map((branch) => (
-                          <TableCell key={`${row.roundName}-${branch}`} sx={{ py: 0.45, px: 0.8, fontSize: 10 }} align="right">
+                          <TableCell key={`${row.roundName}-${branch}`} sx={{ py: 0.45, px: 0.8, fontSize: 10 }} align="center">
                             {row.branchCounts[branch] || 0}
                           </TableCell>
                         ))}
-                        <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10, fontWeight: 700 }} align="right">{row.total}</TableCell>
+                        <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10, fontWeight: 700 }} align="center">{row.total}</TableCell>
                       </TableRow>
                     ))}
                     {roundMetricsRows.length === 0 && (
@@ -1439,7 +1476,7 @@ const ViewJobNotifications = () => {
               </TableContainer>
             </Box>
 
-            <Box sx={{ px: 1, py: 1.2, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 0.7, flexWrap: 'wrap' }}>
+            <Box sx={{ px: 1, py: 1.2, width: '100%', minWidth: 0, display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 0.7, flexWrap: 'wrap' }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3 }}>
                 <Tooltip title="Edit">
                   <IconButton size="small" onClick={() => handleEditDrive(notification)}>

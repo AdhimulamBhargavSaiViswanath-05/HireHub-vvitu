@@ -1048,54 +1048,51 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             gap: 0.55
           })}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
             <Typography
               variant="caption"
               sx={{
                 fontWeight: 700,
                 fontSize: '0.7rem',
-                color: 'text.secondary',
+                color: 'text.primary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                minWidth: 70
+                letterSpacing: '0.5px'
               }}
             >
               Created:
             </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>
+            <Typography variant="body2" sx={{ minWidth: 0, fontWeight: 600, fontSize: '0.9rem' }}>
               {createdDateDisplay}
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
             <Typography
               variant="caption"
               sx={{
                 fontWeight: 700,
                 fontSize: '0.7rem',
-                color: 'text.secondary',
+                color: 'text.primary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                minWidth: 70
+                letterSpacing: '0.5px'
               }}
             >
               Updated:
             </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>
+            <Typography variant="body2" sx={{ minWidth: 0, fontWeight: 600, fontSize: '0.9rem' }}>
               {updatedDateDisplay}
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 0.5 }}>
             <Typography
               variant="caption"
               sx={{
                 fontWeight: 700,
                 fontSize: '0.7rem',
-                color: 'error.main',
+                color: 'text.primary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                minWidth: 70
+                letterSpacing: '0.5px'
               }}
             >
               Deadline:
@@ -1120,21 +1117,20 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             gap: 0.55
           })}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, flexWrap: 'wrap' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap', minWidth: 0 }}>
             <Typography
               variant="caption"
               sx={{
                 fontWeight: 700,
                 fontSize: '0.7rem',
-                color: 'primary.main',
+                color: 'text.primary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                minWidth: 85
+                letterSpacing: '0.5px'
               }}
             >
               Job Provider:
             </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.9rem', color: 'primary.main' }}>
+            <Typography variant="body2" sx={{ minWidth: 0, overflowWrap: 'anywhere', fontWeight: 700, fontSize: '0.9rem', color: 'primary.main' }}>
               {displayCompanyName || drive.company}
             </Typography>
             {isExternalDrive && (
@@ -1142,41 +1138,39 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             )}
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mt: 0.6 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap' }}>
             <Typography
               variant="caption"
               sx={{
                 fontWeight: 700,
                 fontSize: '0.7rem',
-                color: 'text.secondary',
+                color: 'text.primary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                minWidth: 85
+                letterSpacing: '0.5px'
               }}
             >
               Job Role:
             </Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem', color: 'text.secondary' }}>
+            <Typography variant="body2" sx={{ minWidth: 0, overflowWrap: 'anywhere', fontWeight: 600, fontSize: '0.9rem', color: 'text.secondary' }}>
               {drive.role || 'N/A'}
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.8 }}>
+          <Box sx={{ display: 'flex', alignItems: 'flex-start', flexWrap: 'wrap', gap: 0.5, minWidth: 0 }}>
             <Typography
               variant="caption"
               sx={{
                 fontWeight: 700,
                 fontSize: '0.7rem',
-                color: 'text.secondary',
+                color: 'text.primary',
                 textTransform: 'uppercase',
-                letterSpacing: '0.5px',
-                minWidth: 85
+                letterSpacing: '0.5px'
               }}
             >
               Criteria:
             </Typography>
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.75 }}>
-              <Typography variant="body2" sx={{ fontWeight: 500, fontSize: '0.85rem' }}>
+            <Box sx={{ display: 'flex', flex: '1 1 auto', minWidth: 0, flexWrap: 'wrap', alignItems: 'center', gap: 0.75 }}>
+              <Typography variant="body2" sx={{ minWidth: 0, overflowWrap: 'anywhere', fontWeight: 500, fontSize: '0.85rem' }}>
                 CGPA ≥ {hasMinCgpa ? minCgpa : 'N/A'} | {eligibleBranches}
               </Typography>
             </Box>
