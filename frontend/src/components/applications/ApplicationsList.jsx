@@ -527,9 +527,12 @@ const ApplicationsList = ({
     px: 0.8,
     fontSize: 10,
     fontWeight: 700,
-    bgcolor: alpha(theme.palette.primary.main, 0.12),
+    bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
     color: 'primary.dark',
-    borderColor: 'divider'
+    borderColor: 'divider',
+    position: 'sticky',
+    top: 0,
+    zIndex: 2
   };
 
   const handleExportForApp = async (app) => {
@@ -779,62 +782,61 @@ const ApplicationsList = ({
               <Box
                 sx={{
                   display: 'grid',
-                  gridTemplateColumns: { xs: '1fr', lg: '0.9fr 1.2fr 2.55fr auto' },
+                  gridTemplateColumns: { xs: '1fr', lg: '1fr 1.1fr 1.35fr auto' },
                   gap: 0,
-                  alignItems: 'stretch'
+                  alignItems: 'stretch',
+                  minHeight: { xs: 'auto', lg: 92 }
                 }}
               >
                 <Box
-                  sx={(themeRef) => ({
-                    px: 1.1,
+                  sx={{
+                    px: 1.25,
                     py: 1.2,
                     borderRight: { lg: 1 },
                     borderColor: 'divider',
-                    bgcolor: themeRef.palette.mode === 'dark' ? 'rgba(36, 43, 56, 0.45)' : 'rgba(248, 251, 255, 0.85)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
+                    alignItems: 'center',
+                    textAlign: 'center',
                     gap: 0.55
-                  })}
+                  }}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 84 }}>
-                      Applied On:
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
+                    <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                      Applied On: <Box component="span" sx={{ fontWeight: 500 }}>{appliedDateDisplay}</Box>
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>{appliedDateDisplay}</Typography>
                   </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 84 }}>
-                      Announced:
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
+                    <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                      Announced: <Box component="span" sx={{ fontWeight: 500 }}>{announcedDateDisplay}</Box>
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>{announcedDateDisplay}</Typography>
                   </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 84 }}>
-                      Updated:
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
+                    <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                      Updated: <Box component="span" sx={{ fontWeight: 500 }}>{updatedDateDisplay}</Box>
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>{updatedDateDisplay}</Typography>
                   </Box>
                 </Box>
 
                 <Box
-                  sx={(themeRef) => ({
+                  sx={{
                     px: 1.5,
                     py: 1.2,
                     borderRight: { lg: 1 },
                     borderColor: 'divider',
-                    bgcolor: themeRef.palette.mode === 'dark' ? 'rgba(25, 32, 44, 0.5)' : 'rgba(245, 250, 255, 0.6)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
+                    alignItems: 'center',
+                    textAlign: 'center',
                     gap: 0.55
-                  })}
+                  }}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'primary.main', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 95 }}>
-                      Job Provider:
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 0.6, width: '100%' }}>
+                    <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                      JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{companyName}</Box>
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.9rem', color: 'primary.main' }}>{companyName}</Typography>
                     {String(app.applyMode || '').toLowerCase() === 'external' && (
                       <Chip
                         size="small"
@@ -883,39 +885,33 @@ const ApplicationsList = ({
                       </Button>
                     )}
                   </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 95 }}>
-                      Job Role:
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
+                    <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                      Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{roleName}</Box>
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem', color: 'text.secondary' }}>{roleName}</Typography>
                   </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.8 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 95 }}>
-                      Criteria:
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
+                    <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                      Criteria: <Box component="span" sx={{ fontWeight: 500 }}>{criteriaSummary.line}</Box>
                     </Typography>
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.75 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 500, fontSize: '0.85rem' }}>
-                        {criteriaSummary.line}
-                      </Typography>
-                    </Box>
                   </Box>
                 </Box>
 
                 <Box
-                  sx={(themeRef) => ({
-                    px: 1,
-                    py: 0.8,
+                  sx={{
+                    px: 1.1,
+                    py: 1,
                     borderRight: { lg: 1 },
                     borderColor: 'divider',
-                    bgcolor: themeRef.palette.mode === 'dark' ? 'rgba(26, 35, 47, 0.5)' : 'rgba(240, 248, 255, 0.6)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
+                    alignItems: 'center',
                     minWidth: 0
-                  })}
+                  }}
                 >
-                  <Box sx={{ border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1, overflowX: 'auto' }}>
-                    <Box sx={{ minWidth: 560 }}>
+                  <Box sx={{ width: '100%', maxWidth: '100%', mx: 'auto', maxHeight: 118, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
+                    <Box sx={{ minWidth: 420, width: '100%' }}>
                       <Box
                         sx={{
                           display: 'flex',
@@ -953,7 +949,7 @@ const ApplicationsList = ({
                       </Box>
 
                       {metrics.rows.length === 0 ? (
-                        <Box sx={{ py: 1.1, px: 0.8, fontSize: '0.72rem', color: 'text.secondary' }}>
+                        <Box sx={{ py: 1.1, px: 0.8, width: '100%', fontSize: '0.72rem', color: 'text.secondary', textAlign: 'center' }}>
                           {loadingRoundsByDrive[app.driveId] ? 'Loading round metrics...' : 'Round metrics are not available for this drive yet.'}
                         </Box>
                       ) : (
@@ -1013,15 +1009,17 @@ const ApplicationsList = ({
                 </Box>
 
                 <Box
-                  sx={(themeRef) => ({
+                  sx={{
                     px: 1,
                     py: 1.2,
+                    width: '100%',
+                    minWidth: 0,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: 0.7,
-                    bgcolor: themeRef.palette.mode === 'dark' ? 'rgba(29, 34, 43, 0.5)' : 'rgba(255, 255, 255, 0.5)'
-                  })}
+                    flexWrap: 'wrap'
+                  }}
                 >
                   {!isParentMode && (
                     <>
@@ -1065,7 +1063,7 @@ const ApplicationsList = ({
                       setExpandedId((prev) => (prev === app.id ? '' : app.id));
                     }}
                     endIcon={isExpanded ? <ExpandLess sx={{ fontSize: '0.85rem' }} /> : <ExpandMore sx={{ fontSize: '0.85rem' }} />}
-                    sx={{ minWidth: 0, px: 1.2, fontSize: '0.8rem', fontWeight: 600, textTransform: 'none', borderRadius: 1 }}
+                    sx={{ minWidth: 106, px: 1.5, fontWeight: 600, textTransform: 'none', borderRadius: 1 }}
                   >
                     {isExpanded ? 'Collapse' : 'Details'}
                   </Button>
