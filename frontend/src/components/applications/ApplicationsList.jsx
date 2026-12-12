@@ -50,6 +50,7 @@ import { useDebounce } from '../../utils/hooks/useDebounce';
 import { useUIPreferences } from '../../context/UIPreferencesContext';
 import { applicationService } from '../../services/applicationService';
 import { documentService } from '../../services/documentService';
+import { PAGE_CONTENT_MAX_WIDTH } from '../../theme/designSystem';
 import { APP_CONFIG, BRANCHES } from '../../utils/constants';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -762,6 +763,9 @@ const ApplicationsList = ({
                 }
               }}
               sx={{
+                width: '100%',
+                maxWidth: PAGE_CONTENT_MAX_WIDTH,
+                mx: 'auto',
                 borderRadius: 2,
                 border: `1px solid ${theme.palette.divider}`,
                 overflow: 'hidden',
@@ -830,7 +834,7 @@ const ApplicationsList = ({
                     <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'primary.main', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 95 }}>
                       Job Provider:
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.95rem', color: 'primary.main' }}>{companyName}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 700, fontSize: '0.9rem', color: 'primary.main' }}>{companyName}</Typography>
                     {String(app.applyMode || '').toLowerCase() === 'external' && (
                       <Chip
                         size="small"
@@ -883,7 +887,7 @@ const ApplicationsList = ({
                     <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 95 }}>
                       Job Role:
                     </Typography>
-                    <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>{roleName}</Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.9rem', color: 'text.secondary' }}>{roleName}</Typography>
                   </Box>
                   <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.8 }}>
                     <Typography variant="caption" sx={{ fontWeight: 700, fontSize: '0.7rem', color: 'text.secondary', textTransform: 'uppercase', letterSpacing: '0.5px', minWidth: 95 }}>

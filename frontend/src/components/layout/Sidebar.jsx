@@ -39,12 +39,6 @@ import {
 } from '@mui/icons-material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { useQuery } from '@tanstack/react-query';
-import { notificationService } from '../../services/notificationService';
-import { meetingService, getPendingMeetings } from '../../services/meetingService';
-import { getPendingApprovals } from '../../services/directorDashboardService';
-import { getCounselorDashboard } from '../../services/counselorService';
-import { fetchClient } from '../../services/apiClient';
 
 // Student Navigation Items
 const STUDENT_NAVIGATION_ITEMS = [
@@ -53,8 +47,7 @@ const STUDENT_NAVIGATION_ITEMS = [
     title: 'All Drives',
     path: '/student/drives',
     icon: <BusinessIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'My Applications',
@@ -72,8 +65,7 @@ const STUDENT_NAVIGATION_ITEMS = [
     title: 'Meeting Info',
     path: '/student/meeting-info',
     icon: <EventIcon />,
-    section: 'additional',
-    badge: true
+    section: 'additional'
   },
   {
     title: 'Training & Learning',
@@ -90,8 +82,7 @@ const CDC_NAVIGATION_ITEMS = [
     title: 'All Drives',
     path: '/cdc/jobs',
     icon: <ViewListIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'Meeting Info',
@@ -127,15 +118,13 @@ const CDC_DIRECTOR_NAVIGATION_ITEMS = [
     title: 'Drive Approvals',
     path: '/director/pending-approvals',
     icon: <PendingActionsIcon />,
-    section: 'main',
-    badge: true // Will show count from backend
+    section: 'main'
   },
   {
     title: 'Meeting Approvals',
     path: '/director/meeting-approvals',
     icon: <EventIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'Profile',
@@ -171,15 +160,13 @@ const CDC_DIRECTOR_NAVIGATION_ITEMS_FULL = [
     title: 'Drive Approvals',
     path: '/director/pending-approvals',
     icon: <PendingActionsIcon />,
-    section: 'main',
-    badge: true // Will show count from backend
+    section: 'main'
   },
   {
     title: 'Meeting Approvals',
     path: '/director/meeting-approvals',
     icon: <EventIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'Statistics',
@@ -258,8 +245,7 @@ const COUNSELOR_NAVIGATION_ITEMS = [
     title: 'Meeting Info',
     path: '/counselor/meeting-info',
     icon: <EventIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'Training & Learning',
@@ -277,15 +263,13 @@ const COUNSELOR_NAVIGATION_ITEMS = [
     title: 'Student Applications',
     path: '/counselor/applications',
     icon: <AssignmentIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'My Approvals',
     path: '/counselor/approvals',
     icon: <PendingActionsIcon />,
-    section: 'main',
-    badge: true
+    section: 'main'
   },
   {
     title: 'My Profile',
@@ -426,73 +410,6 @@ const Sidebar = ({ drawerWidth, mobileOpen, onDrawerToggle, collapsed, onToggleC
     ['cdc_member', 'cdc_director'].includes(user?.role) &&
     (cdcStatus !== 'active' || !user?.isOnboardingComplete || !user?.isActive);
 
-  const { data: badgeCounts = {} } = useQuery({
-    queryKey: ['sidebar-badges', user?.role],
-    enabled: !!user?.role && !cdcOnboardingIncomplete,
-    refetchInterval: 30000,
-    queryFn: async () => {
-      if (!user?.role) return {};
-
-      if (user.role === 'student') {
-        // Student drives page shows active drives and applied/eligible chips.
-        // Use active drives count to match the Drives page metrics.
-        const [activeDrivesResp, meetingCount] = await Promise.all([
-          driveService.getActiveDrives(),
-          meetingService.getUnreadMeetingCount(),
-        ]);
-        const activeDrives = Array.isArray(activeDrivesResp?.data) ? activeDrivesResp.data : (Array.isArray(activeDrivesResp) ? activeDrivesResp : []);
-        return {
-          '/student/drives': activeDrives.length || 0,
-          '/student/meeting-info': meetingCount?.count || 0,
-        };
-      }
-
-      if (user.role === 'cdc_member') {
-        // Show active drives count for CDC members to match Jobs page metrics
-        try {
-          const dashboard = await cdcService.getCDCDashboard();
-          const active = dashboard?.stats?.activeDrives ?? 0;
-          return { '/cdc/jobs': active };
-        } catch (err) {
-          // Fallback to existing notifications endpoint
-          const response = await fetchClient('/api/cdc/notifications?limit=200');
-          const drives = response?.data?.notifications || [];
-          const pendingCount = drives.filter((drive) => {
-            const status = String(drive?.status || '').trim().toLowerCase();
-            return ['pending approval', 'rejected', 'inactive', 'closed'].includes(status);
-          }).length;
-          return { '/cdc/jobs': pendingCount };
-        }
-      }
-
-      if (user.role === 'cdc_director') {
-        const [pendingDrives, pendingMeetings, unreadNotifications] = await Promise.all([
-          getPendingApprovals(),
-          getPendingMeetings(),
-          notificationService.getUnreadCount(),
-        ]);
-        return {
-          '/director/pending-approvals': (
-            pendingDrives?.data?.pendingApprovals
-            || pendingDrives?.data?.approvals
-            || (Array.isArray(pendingDrives?.data) ? pendingDrives.data : [])
-            || []
-          ).length,
-          '/director/meeting-approvals': unreadNotifications?.count || (pendingMeetings?.data || []).length,
-        };
-      }
-
-      if (user.role === 'counselor') {
-        const dashboard = await getCounselorDashboard();
-        return {
-          '/counselor/approvals': dashboard?.stats?.activeApplications || 0,
-        };
-      }
-
-      return {};
-    },
-  });
-
   const counselorIsActive = String(user?.onboardingStatus || '').toLowerCase() === 'active' || user?.isOnboardingComplete;
   const studentOnboardingStatus = String(user?.onboardingStatus || '').toLowerCase();
   const studentIsFullyVerified = user?.role === 'student' && ['verified', 'active'].includes(studentOnboardingStatus) && user?.isOnboardingComplete;
@@ -615,16 +532,11 @@ const Sidebar = ({ drawerWidth, mobileOpen, onDrawerToggle, collapsed, onToggleC
                   transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
                 }}
               >
-                {item.badge ? (
+                {typeof item.badge === 'string' ? (
                   <Badge
-                    badgeContent={
-                      item.badge === true
-                        ? (badgeCounts[item.path] || 0)
-                        : item.badge
-                    }
+                    badgeContent={item.badge}
                     color="error"
                     max={99}
-                    invisible={item.badge === true ? (isActive || !(badgeCounts[item.path] > 0)) : false}
                   >
                     {item.icon}
                   </Badge>

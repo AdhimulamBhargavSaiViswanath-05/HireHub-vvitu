@@ -410,12 +410,14 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
         || (studentRow.rollno || '').toLowerCase().includes(search);
       if (!matchesSearch) return false;
 
-      if (studentFilter === 'applied') return !!studentRow.hasApplied;
+      if (studentFilter === 'applied') return !!studentRow.hasApplied || !!studentRow.isCurrentUser;
       if (studentFilter === 'not-applied') return !studentRow.hasApplied;
       return true;
     });
 
     const sorted = [...filtered].sort((a, b) => {
+      if (!!a.isCurrentUser !== !!b.isCurrentUser) return a.isCurrentUser ? -1 : 1;
+      if (!!a.hasApplied !== !!b.hasApplied) return a.hasApplied ? -1 : 1;
       if (studentSort === 'rollno') return (a.rollno || '').localeCompare(b.rollno || '');
       if (studentSort === 'branch') return (a.branch || '').localeCompare(b.branch || '');
       if (studentSort === 'status') return Number(!!b.hasApplied) - Number(!!a.hasApplied);
@@ -1447,6 +1449,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                     <Table size="small" stickyHeader sx={{ borderRadius: 1.2, overflow: 'hidden' }}>
                       <TableHead>
                         <TableRow>
+                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper', width: 58 }}>S.No</TableCell>
                           <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Name</TableCell>
                           <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Roll No</TableCell>
                           <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Branch</TableCell>
@@ -1458,18 +1461,28 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                       <TableBody>
                         {isEligibleStudentsLoading ? (
                           <TableRow sx={{ height: 52 }}>
-                            <TableCell colSpan={5}>
+                            <TableCell colSpan={6}>
                               <Typography variant="caption" color="text.secondary">Loading eligible students...</Typography>
                             </TableCell>
                           </TableRow>
                         ) : paginatedStudents.length > 0 ? (
                           <>
-                            {paginatedStudents.map((studentRow) => (
-                              <TableRow key={`${studentRow.rollno}-${studentRow.name}`} hover sx={{ height: 52 }}>
+                            {paginatedStudents.map((studentRow, index) => (
+                              <TableRow
+                                key={`${studentRow.rollno}-${studentRow.name}`}
+                                hover
+                                sx={{ height: 52, bgcolor: studentRow.isCurrentUser ? 'action.selected' : undefined }}
+                              >
+                                <TableCell>{(studentPage - 1) * rowsPerPage + index + 1}</TableCell>
                                 <TableCell sx={{ maxWidth: 180 }}>
-                                  <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>
-                                    {studentRow.name || '-'}
-                                  </Typography>
+                                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
+                                    <Typography variant="body2" sx={{ fontWeight: studentRow.isCurrentUser ? 700 : 600 }} noWrap>
+                                      {studentRow.name || '-'}
+                                    </Typography>
+                                    {studentRow.isCurrentUser && (
+                                      <Chip size="small" label="You" color="primary" sx={{ height: 20, fontWeight: 700 }} />
+                                    )}
+                                  </Box>
                                 </TableCell>
                                 <TableCell>{studentRow.rollno || '-'}</TableCell>
                                 <TableCell>{studentRow.branch || '-'}</TableCell>
@@ -1505,13 +1518,13 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
 
                             {Array.from({ length: emptyStudentRows }).map((_, idx) => (
                               <TableRow key={`empty-row-${idx}`} sx={{ height: 52 }}>
-                                <TableCell colSpan={5} />
+                                <TableCell colSpan={6} />
                               </TableRow>
                             ))}
                           </>
                         ) : (
-                            <TableRow sx={{ height: 52 }}>
-                            <TableCell colSpan={5}>
+                          <TableRow sx={{ height: 52 }}>
+                            <TableCell colSpan={6}>
                               <Typography variant="caption" color="text.secondary">No students found for this filter.</Typography>
                             </TableCell>
                           </TableRow>
