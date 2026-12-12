@@ -32,13 +32,12 @@ import {
   RadioGroup,
   FormControlLabel,
   Radio,
-  Alert,
   Menu,
   ListItemIcon,
   ListItemText,
   InputAdornment
 } from '@mui/material';
-import { ExpandMore, ExpandLess, CheckCircle, RadioButtonUnchecked, OpenInNew, Download, Close, WarningAmber, PictureAsPdf, TableChart, Search as SearchIcon } from '@mui/icons-material';
+import { ExpandMore, ExpandLess, CheckCircle, RadioButtonUnchecked, OpenInNew, Download, Close, PictureAsPdf, TableChart, Search as SearchIcon } from '@mui/icons-material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alpha } from '@mui/material/styles';
 import AdvancedApplicationsSortPopover from './AdvancedApplicationsSortPopover';
@@ -147,12 +146,6 @@ const ApplicationsList = ({
 
   let filtered = applications || [];
 
-  const normalizeAppStatus = (status) =>
-    String(status || '')
-      .trim()
-      .toLowerCase()
-      .replace(/[-\s]+/g, '_');
-
   if (debouncedSearchQuery) {
     const q = debouncedSearchQuery.toLowerCase();
     filtered = filtered.filter((app) =>
@@ -256,14 +249,6 @@ const ApplicationsList = ({
     return <EmptyState title="No Applications Found" />;
   }
 
-  const getCompletedSteps = (status) => {
-    const normalized = normalizeAppStatus(status);
-    if (normalized === 'selected') return 4;
-    if (normalized === 'interview' || normalized === 'interview_scheduled') return 3;
-    if (normalized === 'shortlisted') return 2;
-    return 1;
-  };
-
   const getRoundStatusLabel = (status) => {
     const value = String(status || '').toLowerCase();
     if (value === 'appeared') return 'Participated';
@@ -355,6 +340,21 @@ const ApplicationsList = ({
 
   const getRoundMeta = (app, roundIndex) => {
     return roundsDataByDrive[app.driveId]?.rounds?.[roundIndex] || {};
+  };
+
+  const getLatestPublishedRoundIndex = (app) => {
+    const rounds = roundsDataByDrive[app?.driveId]?.rounds || [];
+    let latestIndex = -1;
+
+    rounds.forEach((round, index) => {
+      const candidateCount = Math.max(
+        Array.isArray(round?.candidates) ? round.candidates.length : 0,
+        Number(round?.totalCandidates || 0)
+      );
+      if (candidateCount > 0) latestIndex = index;
+    });
+
+    return latestIndex;
   };
 
   const getFinalSelectedRows = (app) => {
@@ -778,10 +778,35 @@ const ApplicationsList = ({
       <Stack spacing={density === 'compact' ? 1 : 2}>
         {paginatedData.map((app) => {
           const isExpanded = expandedId === app.id;
-          const selectedRound = selectedRoundByApp[app.id] ?? 0;
+          const roundNames = getRoundsForDrive(app);
+          const latestPublishedRoundIndex = getLatestPublishedRoundIndex(app);
+          const selectedRound = selectedRoundByApp[app.id]
+            ?? (latestPublishedRoundIndex >= 0 ? latestPublishedRoundIndex : 0);
           const progressValue = app.status || 'applied';
           const roundRows = getProcessedRoundRows(app, selectedRound);
-          const completedSteps = getCompletedSteps(progressValue);
+          const roundMeta = getRoundMeta(app, selectedRound);
+          const currentStudentRow = getRoundRows(app, selectedRound).find((row) => row.isCurrentStudent);
+          const currentStudentRoundStatus = String(
+            roundMeta?.currentStudent?.status || currentStudentRow?.status || ''
+          ).trim().toLowerCase();
+          const hasPublishedRoundCandidates = getRoundRows(app, selectedRound).length > 0
+            || Number(roundMeta?.totalCandidates || 0) > 0;
+          const isCurrentStudentListed = Boolean(roundMeta?.currentStudent?.isListed || currentStudentRow);
+          const isCurrentStudentRejected = ['rejected', 'withdrawn', 'not selected', 'failed'].includes(currentStudentRoundStatus);
+          const isFinalRound = roundNames.length > 0 && selectedRound === roundNames.length - 1;
+          const isLoadingRoundData = Boolean(loadingRoundsByDrive[app.driveId]);
+          const currentStudentStatusLabel = isLoadingRoundData
+            ? 'Loading...'
+            : !hasPublishedRoundCandidates
+              ? 'Upcoming / Pending'
+              : isCurrentStudentListed && !isCurrentStudentRejected
+                ? (isFinalRound || currentStudentRoundStatus === 'selected' ? 'Selected' : 'Shortlisted')
+                : 'Not Selected';
+          const currentStudentStatusColor = currentStudentStatusLabel === 'Selected' || currentStudentStatusLabel === 'Shortlisted'
+            ? 'success'
+            : currentStudentStatusLabel === 'Not Selected'
+              ? 'error'
+              : 'default';
 
           const companyName = app.company || app.companyName || 'Unknown Company';
           const roleName = app.position || app.role || 'N/A';
@@ -1120,6 +1145,12 @@ const ApplicationsList = ({
                     color="inherit"
                     onClick={() => {
                       if (!isExpanded) {
+                        setSelectedRoundByApp((prev) => {
+                          if (!(app.id in prev)) return prev;
+                          const next = { ...prev };
+                          delete next[app.id];
+                          return next;
+                        });
                         fetchRoundData(app.driveId, true);
                         fetchDriveUpdates(app.driveId);
                       }
@@ -1144,63 +1175,90 @@ const ApplicationsList = ({
                         <Chip size="small" label={`Applied: ${formatDate(app.appliedAt || app.appliedDate)}`} />
                       </Stack>
                     </Box>
-                    <Typography variant="caption" color="text.secondary" sx={{ py: 1.2, display: 'block' }}>
-                      {isParentMode
-                        ? 'A green tick means the student is listed in that round. A hollow circle means the step has not been reached yet. Ticks are based on the published round list, not eligibility alone.'
-                        : 'A green tick means you are listed in that round. A hollow circle means the step has not been reached yet. Ticks are based on the published round list, not eligibility alone.'}
-                    </Typography>
-                    <Stack spacing={0.6} sx={{ maxHeight: { xs: 140, md: 160 }, overflowY: 'auto', flexShrink: 0 }}>
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 0.75,
+                        overflowX: 'auto',
+                        overflowY: 'hidden',
+                        py: 0.75,
+                        minHeight: 40,
+                        flexShrink: 0,
+                        '&::-webkit-scrollbar': { height: 4 },
+                      }}
+                    >
                       {loadingRoundsByDrive[app.driveId] ? (
-                        <Box sx={{ display: 'flex', justifyContent: 'center', py: 3 }}>
-                          <CircularProgress size={32} />
-                        </Box>
-                      ) : getRoundsForDrive(app).length === 0 ? (
-                        <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: 'center' }}>
-                          Rounds not available
-                        </Typography>
+                        <CircularProgress size={22} />
+                      ) : roundNames.length === 0 ? (
+                        <Typography variant="caption" color="text.secondary">Rounds not available</Typography>
                       ) : (
-                        getRoundsForDrive(app).map((round, index) => {
+                        roundNames.map((round, index) => {
                           const roundMeta = getRoundMeta(app, index);
                           const listed = Boolean(roundMeta?.currentStudent?.isListed);
-                          const reachedByOverallStatus = Boolean(roundMeta?.currentStudent?.reachedByOverallStatus);
-                        return (
-                          <Button
-                            key={`${app.id}-${round}`}
-                            variant={selectedRound === index ? 'contained' : 'outlined'}
-                            color={selectedRound === index ? 'primary' : 'inherit'}
-                            onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: index }))}
-                            sx={{ justifyContent: 'space-between', textTransform: 'none', borderRadius: 1.5 }}
-                          >
-                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{`Step ${index + 1}: ${round.replace(' Results', '')}`}</span>
-                            {listed ? (
-                              <Tooltip title="You are listed in this round">
-                                <CheckCircle color="success" sx={{ fontSize: 18 }} />
-                              </Tooltip>
-                            ) : reachedByOverallStatus ? (
-                              <Tooltip title="Your overall status suggests this step, but this round list does not include you yet.">
-                                <WarningAmber color="warning" sx={{ fontSize: 18 }} />
-                              </Tooltip>
-                            ) : (
-                              <Tooltip title="You have not reached this step yet">
-                                <RadioButtonUnchecked sx={{ fontSize: 18 }} />
-                              </Tooltip>
-                            )}
-                          </Button>
-                        );
-                      })
+                          const isLatestUpdate = index === latestPublishedRoundIndex;
+                          return (
+                            <Chip
+                              key={`${app.id}-${round}`}
+                              clickable
+                              size="small"
+                              color={selectedRound === index ? 'primary' : 'default'}
+                              variant={selectedRound === index ? 'filled' : 'outlined'}
+                              icon={
+                                <Tooltip title={listed ? 'Listed in this round' : 'Not listed in this round'}>
+                                  <span>{listed ? <CheckCircle color="success" sx={{ fontSize: 17 }} /> : <RadioButtonUnchecked sx={{ fontSize: 17 }} />}</span>
+                                </Tooltip>
+                              }
+                              label={
+                                <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6 }}>
+                                  <span>{`Step ${index + 1}: ${round.replace(' Results', '')}`}</span>
+                                  {isLatestUpdate && (
+                                    <Tooltip title="Latest Update">
+                                      <Box
+                                        component="span"
+                                        aria-label="Latest Update"
+                                        sx={{
+                                          width: 7,
+                                          height: 7,
+                                          borderRadius: '50%',
+                                          bgcolor: 'success.main',
+                                          flexShrink: 0,
+                                        }}
+                                      />
+                                    </Tooltip>
+                                  )}
+                                </Box>
+                              }
+                              onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: index }))}
+                              sx={{ height: 32, flexShrink: 0, '& .MuiChip-label': { px: 1 } }}
+                            />
+                          );
+                        })
                       )}
-                    </Stack>
-                    <Divider sx={{ my: 1.2 }} />
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-                      Step {selectedRound + 1} Candidates
+                    </Box>
+                    <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2, pb: 0.5 }}>
+                      Check = listed in round; dot = Latest Update.
                     </Typography>
-                    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' }, gap: 1, mb: 1 }}>
+                    <Divider sx={{ my: 1.2 }} />
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap', mb: 1 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                        {roundNames[selectedRound] || `Step ${selectedRound + 1}`} Candidates
+                      </Typography>
+                      <Chip
+                        size="small"
+                        label={`${isParentMode ? 'Student Status' : currentStudentStatusLabel === 'Upcoming / Pending' ? 'Status' : 'Your Status'}: ${currentStudentStatusLabel}`}
+                        color={currentStudentStatusColor}
+                        variant={currentStudentStatusLabel === 'Upcoming / Pending' || currentStudentStatusLabel === 'Loading...' ? 'outlined' : 'filled'}
+                      />
+                    </Box>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 0.75, mb: 1 }}>
                       <FormControl size="small" fullWidth sx={{ minWidth: 0 }}>
                         <InputLabel>Branch</InputLabel>
                         <Select
                           label="Branch"
                           value={roundBranchFilterByApp[app.id] || 'all'}
                           onChange={(event) => setRoundBranchFilterByApp((prev) => ({ ...prev, [app.id]: event.target.value }))}
+                          sx={{ fontSize: 12 }}
                         >
                           <MenuItem value="all">All</MenuItem>
                           {roundFilterOptions.branches.map((branch) => <MenuItem key={branch} value={branch}>{branch}</MenuItem>)}
@@ -1212,6 +1270,7 @@ const ApplicationsList = ({
                           label="Section"
                           value={roundSectionFilterByApp[app.id] || 'all'}
                           onChange={(event) => setRoundSectionFilterByApp((prev) => ({ ...prev, [app.id]: event.target.value }))}
+                          sx={{ fontSize: 12 }}
                         >
                           <MenuItem value="all">All</MenuItem>
                           {roundFilterOptions.sections.map((section) => <MenuItem key={section} value={section}>{section}</MenuItem>)}
@@ -1223,6 +1282,7 @@ const ApplicationsList = ({
                           label="Sort By"
                           value={roundSortByApp[app.id] || 'regAsc'}
                           onChange={(event) => setRoundSortByApp((prev) => ({ ...prev, [app.id]: event.target.value }))}
+                          sx={{ fontSize: 12 }}
                         >
                           <MenuItem value="nameAsc">Name (A–Z)</MenuItem>
                           <MenuItem value="nameDesc">Name (Z–A)</MenuItem>
@@ -1231,19 +1291,7 @@ const ApplicationsList = ({
                         </Select>
                       </FormControl>
                     </Box>
-                    {(() => {
-                      const selectedMeta = getRoundMeta(app, selectedRound);
-                      const hasMismatch = selectedMeta?.currentStudent?.reachedByOverallStatus && !selectedMeta?.currentStudent?.isListed;
-                      if (!hasMismatch) return null;
-                      return (
-                        <Alert severity="warning" sx={{ mb: 1 }}>
-                          {isParentMode
-                            ? "The student's application status shows this step, but the student's row is not on its published candidate list yet."
-                            : 'Your application status shows this step, but your row is not on its published candidate list yet.'}
-                        </Alert>
-                      );
-                    })()}
-                    <TableContainer sx={{ flex: 1, minHeight: 180, maxHeight: 240, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
+                    <TableContainer sx={{ flex: 1, minHeight: 320, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
                       <Table size="small" stickyHeader sx={{ minWidth: 540 }}>
                         <TableHead>
                           <TableRow>
@@ -1261,10 +1309,24 @@ const ApplicationsList = ({
                           ) : roundRows.length === 0 ? (
                             <TableRow><TableCell colSpan={6} align="center" sx={{ py: 3, color: 'text.secondary' }}>No candidates available for this step</TableCell></TableRow>
                           ) : roundRows.map((row) => (
-                            <TableRow key={`${app.id}-${selectedRound}-${row.sNo}`} hover>
+                            <TableRow
+                              key={`${app.id}-${selectedRound}-${row.sNo}`}
+                              hover
+                              sx={row.isCurrentStudent ? {
+                                bgcolor: alpha(theme.palette.success.main, 0.08),
+                                '&:hover': { bgcolor: alpha(theme.palette.success.main, 0.14) },
+                              } : undefined}
+                            >
                               <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.sNo}</TableCell>
                               <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.regdNo || row.regNo || row.registrationNo || 'N/A'}</TableCell>
-                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.name || row.studentName || 'Unknown Student'}</TableCell>
+                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
+                                  <span>{row.name || row.studentName || 'Unknown Student'}</span>
+                                  {row.isCurrentStudent && (
+                                    <Chip size="small" color="success" variant="outlined" label={isParentMode ? 'Student' : 'You'} sx={{ height: 20, fontSize: 10 }} />
+                                  )}
+                                </Box>
+                              </TableCell>
                               <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.branch || row.department || 'N/A'}</TableCell>
                               <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.section || '-'}</TableCell>
                               <TableCell>
