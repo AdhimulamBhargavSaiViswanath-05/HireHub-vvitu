@@ -22,8 +22,8 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { notificationService } from '../../services/notificationService';
-import { applicationService } from '../../services/applicationService';
 import { formatTimeAgo } from '../../utils/dateFormatter';
+import { getNotificationTarget } from '../../utils/notificationNavigation';
 
 const NotificationDropdown = () => {
   const navigate = useNavigate();
@@ -35,13 +35,6 @@ const NotificationDropdown = () => {
     queryFn: notificationService.getNotifications
   });
   
-  // Fetch user's applications for smart redirect
-  const { data: myApplications = [] } = useQuery({
-    queryKey: ['myApplications'],
-    queryFn: applicationService.getMyApplications,
-    staleTime: 30000
-  });
-
   const markAsReadMutation = useMutation({
     mutationFn: notificationService.markAsRead,
     onSuccess: () => {
@@ -68,37 +61,8 @@ const NotificationDropdown = () => {
       markAsReadMutation.mutate(notification.id);
     }
     setAnchorEl(null);
-    if (notification.actionUrl) {
-      let url = notification.actionUrl;
-      
-      // Fix legacy URLs: add /student prefix if missing
-      if (url && !url.startsWith('/student/')) {
-        if (url.startsWith('/drives/') || url.startsWith('/applications/') || url.startsWith('/calendar/')) {
-          url = '/student' + url;
-        }
-      }
-      
-      // Smart redirect: If URL points to a drive, check if user has applied
-      if (url && url.includes('/student/drives/')) {
-        const driveIdMatch = url.match(/\/student\/drives\/([a-fA-F0-9]+)/);
-        if (driveIdMatch && driveIdMatch[1]) {
-          const driveId = driveIdMatch[1];
-          
-          // Check if user has an application for this drive
-          const userApplication = Array.isArray(myApplications) && myApplications.find(app => 
-            app && (String(app.driveId) === String(driveId) || String(app.driveCode) === String(driveId))
-          );
-          
-          if (userApplication && userApplication.id) {
-            // Redirect to application page
-            url = `/student/applications/${userApplication.id}`;
-          } else {
-            // Redirect to drives list and auto-open this drive in modal
-            url = `/student/drives?openDrive=${driveId}`;
-          }
-        }
-      }
-      
+    const url = getNotificationTarget(notification);
+    if (url) {
       navigate(url);
     }
   };

@@ -24,9 +24,9 @@ import {
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { notificationService } from '../../services/notificationService';
-import { applicationService } from '../../services/applicationService';
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '../../context/AuthContext';
+import { getNotificationTarget } from '../../utils/notificationNavigation';
 
 const NotificationBell = () => {
   const [anchorEl, setAnchorEl] = useState(null);
@@ -52,13 +52,6 @@ const NotificationBell = () => {
     enabled: studentCanUseProtectedApis,
   });
   
-  const { data: myApplications = [] } = useQuery({
-    queryKey: ['myApplications'],
-    queryFn: applicationService.getMyApplications,
-    staleTime: 30000,
-    enabled: role === 'student' && studentCanUseProtectedApis
-  });
-
   const markAsReadMutation = useMutation({
     mutationFn: notificationService.markAsRead,
     onSuccess: () => {
@@ -101,32 +94,8 @@ const NotificationBell = () => {
     if (!notification.isRead) {
       markAsReadMutation.mutate(notification.id);
     }
-    if (notification.actionUrl) {
-      let url = notification.actionUrl;
-      
-      if (url && !url.startsWith('/student/')) {
-        if (url.startsWith('/drives/') || url.startsWith('/applications/') || url.startsWith('/calendar/')) {
-          url = '/student' + url;
-        }
-      }
-      
-      if (role === 'student' && url && url.includes('/student/drives/')) {
-        const driveIdMatch = url.match(/\/student\/drives\/([a-fA-F0-9]+)/);
-        if (driveIdMatch && driveIdMatch[1]) {
-          const driveId = driveIdMatch[1];
-          
-          const userApplication = Array.isArray(myApplications) && myApplications.find(app => 
-            app && (String(app.driveId) === String(driveId) || String(app.driveCode) === String(driveId))
-          );
-          
-          if (userApplication && userApplication.id) {
-            url = `/student/applications/${userApplication.id}`;
-          } else {
-            url = `/student/drives?openDrive=${driveId}`;
-          }
-        }
-      }
-      
+    const url = getNotificationTarget(notification, role);
+    if (url) {
       navigate(url);
     }
     handleClose();

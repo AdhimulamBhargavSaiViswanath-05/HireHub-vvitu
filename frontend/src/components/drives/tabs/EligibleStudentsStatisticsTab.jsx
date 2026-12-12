@@ -7,6 +7,13 @@ import { useQuery } from '@tanstack/react-query';
 import { driveService } from '../../../services/driveService';
 import { softInsetStyle } from '../../../theme/designSystem';
 
+const defaultProcess = [
+  { name: 'Online Test', description: 'Aptitude + Technical + Coding' },
+  { name: 'Technical Interview', description: 'Deep-dive technical discussion' },
+  { name: 'HR Interview', description: 'Behavioral & cultural fit' },
+  { name: 'Offer Discussion', description: 'Final compensation & role' }
+];
+
 const EligibleStudentsStatisticsTab = ({ drive }) => {
   const theme = useTheme();
   const [sortBy, setSortBy] = useState('name');
@@ -66,13 +73,6 @@ const EligibleStudentsStatisticsTab = ({ drive }) => {
   }, [eligibleStudents, searchQuery, sortBy, filterBranch, filterStatus]);
 
   // Process/Selection rounds
-  const defaultProcess = [
-    { name: 'Online Test', description: 'Aptitude + Technical + Coding' },
-    { name: 'Technical Interview', description: 'Deep-dive technical discussion' },
-    { name: 'HR Interview', description: 'Behavioral & cultural fit' },
-    { name: 'Offer Discussion', description: 'Final compensation & role' }
-  ];
-  
   // Normalize selectionProcess to array of objects
   const process = useMemo(() => {
     const sp = drive.selectionProcess;
@@ -190,7 +190,7 @@ const EligibleStudentsStatisticsTab = ({ drive }) => {
               {/* Table Header */}
               <Box sx={{ 
                 display: 'grid', 
-                gridTemplateColumns: '2fr 1.5fr 1fr 1fr', 
+                gridTemplateColumns: '0.4fr 2fr 1.5fr 1fr 1fr',
                 gap: 2, 
                 py: 0.55,
                 px: 0.8,
@@ -198,6 +198,7 @@ const EligibleStudentsStatisticsTab = ({ drive }) => {
                 color: 'primary.dark',
                 fontWeight: 700
               }}>
+                <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 10 }}>S.No</Typography>
                 <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 10 }}>Student Name</Typography>
                 <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 10 }}>Roll Number</Typography>
                 <Typography variant="body2" sx={{ fontWeight: 700, fontSize: 10 }}>Branch</Typography>
@@ -218,7 +219,7 @@ const EligibleStudentsStatisticsTab = ({ drive }) => {
                       key={student._id || index}
                       sx={{
                         display: 'grid',
-                        gridTemplateColumns: '2fr 1.5fr 1fr 1fr',
+                        gridTemplateColumns: '0.4fr 2fr 1.5fr 1fr 1fr',
                         gap: 2,
                         py: 0.45,
                         px: 0.8,
@@ -229,6 +230,9 @@ const EligibleStudentsStatisticsTab = ({ drive }) => {
                         bgcolor: student.isCurrentUser ? alpha(theme.palette.primary.main, 0.08) : 'inherit'
                       }}
                     >
+                      <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.75rem' }}>
+                        {index + 1}
+                      </Typography>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                         <Typography variant="body2" sx={{ fontWeight: student.isCurrentUser ? 600 : 400, fontSize: '0.75rem' }}>
                           {student.name}

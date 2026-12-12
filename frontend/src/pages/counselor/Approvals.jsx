@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Alert,
   Box,
@@ -29,8 +29,8 @@ import {
   FolderOutlined as FolderOutlinedIcon,
 } from '@mui/icons-material';
 import { counselorApprovalsService } from '../../services/counselorApprovalsService';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, TextField, MenuItem } from '@mui/material';
-import { pageBackgroundStyle, pageShellSx, heroSectionStyle, elevatedSurfaceStyle } from '../../theme/designSystem';
+import { Button, TextField, MenuItem } from '@mui/material';
+import { pageBackgroundStyle, pageShellSx, heroSectionStyle } from '../../theme/designSystem';
 
 const humanizeKey = (key = '') => String(key)
   .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
@@ -193,6 +193,8 @@ const escapeHtml = (value) => String(value ?? '')
 const isPlainObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 
 const renderSimpleText = (value) => summarizeStructuredValue(value);
+
+const APPROVAL_STATUSES = ['pending', 'approved', 'rejected'];
 
 const renderChipGroup = (items) => {
   const list = Array.isArray(items) ? items.filter(Boolean) : [];
@@ -714,6 +716,14 @@ const getMissingPersonalDataFields = (student, parent) => {
 
 const ApprovalCard = ({ record, mode, onViewDetails }) => {
   const isLoginMode = mode === 'login';
+  const approvalStatus = record.status || 'pending';
+  const statusColor = approvalStatus === 'approved'
+    ? 'success'
+    : approvalStatus === 'rejected'
+      ? 'error'
+      : isLoginMode || record.missingFields.length > 0
+        ? 'warning'
+        : 'success';
 
   return (
     <Card elevation={0} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, overflow: 'hidden' }}>
@@ -736,8 +746,10 @@ const ApprovalCard = ({ record, mode, onViewDetails }) => {
 
             <Chip
               size="small"
-              color={isLoginMode ? 'warning' : (record.missingFields.length > 0 ? 'warning' : 'success')}
-              label={isLoginMode ? 'Pending login approval' : `${record.missingFields.length} fields pending`}
+              color={statusColor}
+              label={approvalStatus === 'pending'
+                ? (isLoginMode ? 'Pending login approval' : `${record.missingFields.length} fields pending`)
+                : approvalStatus.charAt(0).toUpperCase() + approvalStatus.slice(1)}
             />
           </Stack>
 
@@ -789,9 +801,8 @@ const Approvals = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
+  const [activeStatus, setActiveStatus] = useState('pending');
   const [records, setRecords] = useState([]);
-  const [actionDialogOpen, setActionDialogOpen] = useState(false);
-  const [actionPayload, setActionPayload] = useState(null);
   const [actionLoading, setActionLoading] = useState(false);
   const [summaryDialogOpen, setSummaryDialogOpen] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
@@ -799,96 +810,153 @@ const Approvals = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [branchFilter, setBranchFilter] = useState('all');
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const [loginResponse, personalResponse] = await Promise.all([
-          counselorApprovalsService.listLoginApprovals(),
-          counselorApprovalsService.listPersonalDataApprovals(),
-        ]);
+  const fetchRecords = useCallback(async () => {
+    const responses = await Promise.all([
+      ...APPROVAL_STATUSES.map((status) => counselorApprovalsService.listLoginApprovals(status)),
+      ...APPROVAL_STATUSES.map((status) => counselorApprovalsService.listPersonalDataApprovals(status)),
+    ]);
+    const loginByStatus = Object.fromEntries(APPROVAL_STATUSES.map((status, index) => [
+      status,
+      Array.isArray(responses[index]) ? responses[index] : [],
+    ]));
+    const personalByStatus = Object.fromEntries(APPROVAL_STATUSES.map((status, index) => [
+      status,
+      Array.isArray(responses[index + APPROVAL_STATUSES.length])
+        ? responses[index + APPROVAL_STATUSES.length]
+        : [],
+    ]));
 
-        const loginItems = Array.isArray(loginResponse) ? loginResponse : [];
-        const personalItems = Array.isArray(personalResponse) ? personalResponse : [];
+    const loginRecords = APPROVAL_STATUSES.flatMap((approvalStatus) =>
+      loginByStatus[approvalStatus].map((student) => {
+        const branchLabel = branchDisplay(student, student);
+        return {
+          id: student.id || student.email,
+          mode: 'login',
+          status: student.status || approvalStatus,
+          name: student.name || `${student.firstName || ''} ${student.lastName || ''}`.trim() || student.email || 'Student',
+          email: student.email,
+          firstName: student.firstName,
+          lastName: student.lastName,
+          rollNumber: student.rollNumber || 'N/A',
+          branch: student.programCode || student.branchName || '',
+          branchName: student.branchName,
+          admissionYear: student.admissionYear,
+          passoutYear: student.passoutYear,
+          programCode: student.programCode,
+          collegeName: student.collegeName,
+          phone: student.phone,
+          counselorId: student.counselorId,
+          counselorEmail: student.counselorEmail,
+          profilePicture: student.profilePicture,
+          onboardingStatus: student.onboardingStatus,
+          pendingApplicationCount: 1,
+          latestApplicationStatus: student.onboardingStatus || 'pending_login_approval',
+          applicationChips: [
+            student.rollNumber ? `Roll: ${student.rollNumber}` : null,
+            branchLabel ? `Branch: ${branchLabel}` : null,
+            student.admissionYear ? `Joined: ${student.admissionYear}` : null,
+            student.counselorEmail ? `Counselor: ${student.counselorEmail}` : null,
+          ].filter(Boolean),
+          missingFields: [],
+          decisionAt: student.decisionAt,
+          decisionBy: student.decisionBy,
+          rejectionReason: student.rejectionReason,
+        };
+      })
+    );
 
-        const loginRecords = loginItems.map((student) => {
-          const branchLabel = branchDisplay(student, student);
-          return {
-            id: student.email,
-            mode: 'login',
-            name: student.name || `${student.firstName || ''} ${student.lastName || ''}`.trim() || student.email || 'Student',
-            email: student.email,
-            firstName: student.firstName,
-            lastName: student.lastName,
-            rollNumber: student.rollNumber || 'N/A',
-            branch: student.programCode || student.branchName || '',
-            branchName: student.branchName,
-            admissionYear: student.admissionYear,
-            passoutYear: student.passoutYear,
-            programCode: student.programCode,
-            collegeName: student.collegeName,
-            phone: student.phone,
-            counselorId: student.counselorId,
-            counselorEmail: student.counselorEmail,
-            profilePicture: student.profilePicture,
-            onboardingStatus: student.onboardingStatus,
-            pendingApplicationCount: 1,
-            latestApplicationStatus: student.onboardingStatus || 'pending_login_approval',
-            applicationChips: [
-              student.rollNumber ? `Roll: ${student.rollNumber}` : null,
-              branchLabel ? `Branch: ${branchLabel}` : null,
-              student.admissionYear ? `Joined: ${student.admissionYear}` : null,
-              student.counselorEmail ? `Counselor: ${student.counselorEmail}` : null,
-            ].filter(Boolean),
-            missingFields: [],
-          };
-        });
+    const verificationRecords = APPROVAL_STATUSES.flatMap((approvalStatus) =>
+      personalByStatus[approvalStatus].map((student) => {
+        const profile = normalizeStudentProfile(student.profile || {});
+        const parentDetails = profile.parentDetails || {};
+        const missingFields = getMissingPersonalDataFields(profile, parentDetails);
 
-        const verificationRecords = personalItems.map((student) => {
-          const profile = normalizeStudentProfile(student.profile || {});
-          const parentDetails = profile.parentDetails || {};
-          const missingFields = getMissingPersonalDataFields(profile, parentDetails);
+        return {
+          id: student.id || student.email,
+          mode: 'verification',
+          status: student.status || approvalStatus,
+          name: student.name || profile.firstName || student.email || 'Student',
+          email: student.email,
+          profile,
+          rollNumber: profile.rollNumber || profile.rollno || 'N/A',
+          branch: profile.programCode || profile.branch || '',
+          programCode: profile.programCode,
+          branchName: profile.branchName,
+          pendingApplicationCount: 0,
+          latestApplicationStatus: student.onboardingStatus || 'pending_profile_verification',
+          applicationChips: [],
+          missingFields,
+          decisionAt: student.decisionAt,
+          decisionBy: student.decisionBy,
+          rejectionReason: student.rejectionReason,
+        };
+      })
+    );
 
-          return {
-            id: student.email,
-            mode: 'verification',
-            name: student.name || profile.firstName || student.email || 'Student',
-            email: student.email,
-            profile,
-            rollNumber: profile.rollNumber || profile.rollno || 'N/A',
-            branch: profile.programCode || profile.branch || '',
-            programCode: profile.programCode,
-            branchName: profile.branchName,
-            pendingApplicationCount: 0,
-            latestApplicationStatus: student.onboardingStatus || 'pending_profile_verification',
-            applicationChips: [],
-            missingFields,
-          };
-        });
-
-        setRecords([...loginRecords, ...verificationRecords]);
-      } catch (err) {
-        setError(err?.message || 'Failed to load approvals');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    load();
+    return [...loginRecords, ...verificationRecords];
   }, []);
 
+  const loadRecords = useCallback(async (showLoading = true) => {
+    try {
+      const nextRecords = await fetchRecords();
+      setError(null);
+      setRecords(nextRecords);
+    } catch (err) {
+      setError(err?.message || 'Failed to load approvals');
+    } finally {
+      if (showLoading) setLoading(false);
+    }
+  }, [fetchRecords]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadInitialRecords = async () => {
+      try {
+        const nextRecords = await fetchRecords();
+        if (!cancelled) {
+          setError(null);
+          setRecords(nextRecords);
+        }
+      } catch (err) {
+        if (!cancelled) setError(err?.message || 'Failed to load approvals');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    loadInitialRecords();
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchRecords]);
+
   const totalStudentApprovals = records.length;
-  const pendingApprovals = records.filter((item) => item.mode === 'login').length;
-  const pendingPersonalVerifications = records.filter((item) => item.mode === 'verification').length;
+  const pendingApprovals = records.filter((item) => item.status === 'pending').length;
+  const approvedApprovals = records.filter((item) => item.status === 'approved').length;
+  const rejectedApprovals = records.filter((item) => item.status === 'rejected').length;
 
   const loginApprovalItems = useMemo(
-    () => records.filter((item) => item.mode === 'login'),
-    [records]
+    () => records.filter((item) => item.mode === 'login' && item.status === activeStatus),
+    [records, activeStatus]
   );
 
   const personalVerificationItems = useMemo(
-    () => records.filter((item) => item.mode === 'verification'),
-    [records]
+    () => records.filter((item) => item.mode === 'verification' && item.status === activeStatus),
+    [records, activeStatus]
   );
+
+  const categoryStatusCounts = useMemo(() => {
+    const mode = activeTab === 0 ? 'login' : 'verification';
+    return Object.fromEntries(APPROVAL_STATUSES.map((approvalStatus) => [
+      approvalStatus,
+      records.filter((item) => item.mode === mode && item.status === approvalStatus).length,
+    ]));
+  }, [activeTab, records]);
+  const loginCategoryCount = records.filter(
+    (item) => item.mode === 'login' && item.status === activeStatus
+  ).length;
+  const personalCategoryCount = records.filter(
+    (item) => item.mode === 'verification' && item.status === activeStatus
+  ).length;
 
   const branchOptions = useMemo(() => {
     const set = new Set(
@@ -925,41 +993,10 @@ const Approvals = () => {
     setRejectionReason('');
   };
 
-  const openActionDialog = (mode, email) => {
-    setActionPayload({ mode, email });
-    setActionDialogOpen(true);
-  };
-
-  const closeActionDialog = () => {
-    setActionDialogOpen(false);
-    setActionPayload(null);
-  };
-
   const selectedProfile = selectedRecord?.profile || {};
   const selectedParent = selectedProfile?.parentDetails || {};
   const selectedCounselor = selectedProfile?.counselorDetails || {};
   const selectedMissingFields = selectedRecord?.missingFields || [];
-
-  const performAction = async (action, reason) => {
-    if (!actionPayload) return;
-    setActionLoading(true);
-    try {
-      const payload = { studentEmail: actionPayload.email, action, rejectionReason: reason };
-      if (actionPayload.mode === 'login') {
-        await counselorApprovalsService.handleLoginApproval(payload);
-      } else {
-        await counselorApprovalsService.handlePersonalDataApproval(payload);
-      }
-      // Refresh list by reloading page data
-      window.location.reload();
-    } catch (err) {
-      console.error(err);
-      alert(err.message || 'Action failed');
-    } finally {
-      setActionLoading(false);
-      closeActionDialog();
-    }
-  };
 
   return (
     <Box sx={{ ...pageBackgroundStyle(theme), ...pageShellSx, py: { xs: 2, md: 3 } }}>
@@ -974,9 +1011,10 @@ const Approvals = () => {
                 Review student login approvals and personal data verification from one place.
               </Typography>
               <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap' }}>
-                <Chip label={`Total Student Approvals: ${totalStudentApprovals}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
-                <Chip label={`Pending Approvals: ${pendingApprovals}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
-                <Chip label={`Pending Personal Data Verifications: ${pendingPersonalVerifications}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
+                <Chip label={`Review Records: ${totalStudentApprovals}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
+                <Chip label={`Pending: ${pendingApprovals}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
+                <Chip label={`Approved: ${approvedApprovals}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
+                <Chip label={`Rejected: ${rejectedApprovals}`} sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff' }} size="small" />
               </Stack>
             </Box>
           </Stack>
@@ -993,10 +1031,27 @@ const Approvals = () => {
               '& .MuiTabs-indicator': { height: 3, borderRadius: 999 },
             }}
           >
-            <Tab label={`Student Login Approvals (${loginApprovalItems.length})`} />
-            <Tab label={`Personal Data Verification (${personalVerificationItems.length})`} />
+            <Tab label={`Student Login Approvals (${loginCategoryCount})`} />
+            <Tab label={`Personal Data Verification (${personalCategoryCount})`} />
           </Tabs>
         </Box>
+
+        <Paper sx={{ mb: 2, borderRadius: 2 }}>
+          <Tabs
+            value={APPROVAL_STATUSES.indexOf(activeStatus)}
+            onChange={(_, value) => setActiveStatus(APPROVAL_STATUSES[value])}
+            variant="fullWidth"
+            aria-label="Approval status"
+          >
+            {APPROVAL_STATUSES.map((approvalStatus) => (
+              <Tab
+                key={approvalStatus}
+                label={`${approvalStatus.charAt(0).toUpperCase()}${approvalStatus.slice(1)} (${categoryStatusCounts[approvalStatus] || 0})`}
+                sx={{ textTransform: 'none', fontWeight: 700 }}
+              />
+            ))}
+          </Tabs>
+        </Paper>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mb: 2 }}>
           <TextField
@@ -1037,11 +1092,11 @@ const Approvals = () => {
           <Alert severity="info">
             {activeTab === 0
               ? (searchQuery || branchFilter !== 'all'
-                ? 'No login approvals match your filters.'
-                : 'No student login approvals are pending.')
+                ? `No ${activeStatus} login approvals match your filters.`
+                : `No ${activeStatus} student login approvals.`)
               : (searchQuery || branchFilter !== 'all'
-                ? 'No personal data items match your filters.'
-                : 'No personal data verification items are pending.')}
+                ? `No ${activeStatus} personal data items match your filters.`
+                : `No ${activeStatus} personal data verification items.`)}
           </Alert>
         ) : (
           <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', lg: 'repeat(2, minmax(0, 1fr))' } }}>
@@ -1053,8 +1108,14 @@ const Approvals = () => {
                   onViewDetails={() => openSummaryDialog(record)}
                 />
                 <Box sx={{ display: 'flex', gap: 1, mt: 1, mb: 2 }}>
-                  <Button variant="contained" color="success" onClick={() => openSummaryDialog(record)}>Review & Approve</Button>
-                  <Button variant="outlined" color="error" onClick={() => openSummaryDialog(record)}>Review & Reject</Button>
+                  {activeStatus === 'pending' ? (
+                    <>
+                      <Button variant="contained" color="success" onClick={() => openSummaryDialog(record)}>Review & Approve</Button>
+                      <Button variant="outlined" color="error" onClick={() => openSummaryDialog(record)}>Review & Reject</Button>
+                    </>
+                  ) : (
+                    <Button variant="outlined" onClick={() => openSummaryDialog(record)}>View decision</Button>
+                  )}
                 </Box>
               </div>
             ))}
@@ -1115,8 +1176,10 @@ const Approvals = () => {
               <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" alignItems="center">
                 <Chip
                   size="small"
-                  label={selectedRecord.latestApplicationStatus || 'pending'}
-                  color="warning"
+                  label={selectedRecord.status === 'pending'
+                    ? selectedRecord.latestApplicationStatus || 'pending'
+                    : `${selectedRecord.status} • ${formatDateTime(selectedRecord.decisionAt)}`}
+                  color={selectedRecord.status === 'approved' ? 'success' : selectedRecord.status === 'rejected' ? 'error' : 'warning'}
                   variant="outlined"
                 />
                 {selectedRecord.mode === 'verification' && (
@@ -1139,6 +1202,18 @@ const Approvals = () => {
 
             <Box sx={{ overflowY: 'auto', p: { xs: 1.5, md: 2.5 }, bgcolor: 'action.hover' }}>
               <Box sx={{ maxWidth: 980, mx: 'auto' }}>
+                {selectedRecord.status !== 'pending' && (
+                  <Alert severity={selectedRecord.status === 'approved' ? 'success' : 'error'} sx={{ mb: 2 }}>
+                    <Typography variant="body2">
+                      Decision by {selectedRecord.decisionBy || 'counselor'}
+                    </Typography>
+                    {selectedRecord.rejectionReason && (
+                      <Typography variant="body2" sx={{ mt: 0.5 }}>
+                        Reason: {selectedRecord.rejectionReason}
+                      </Typography>
+                    )}
+                  </Alert>
+                )}
                 <ApprovalReviewPanel
                   record={selectedRecord}
                   profile={selectedProfile}
@@ -1158,104 +1233,94 @@ const Approvals = () => {
                 gap: 1.5,
               }}
             >
-              <TextField
-                label="Rejection reason (required only to reject)"
-                placeholder="Explain clearly so the student can fix and resubmit"
-                fullWidth
-                multiline
-                minRows={2}
-                value={rejectionReason}
-                onChange={(e) => setRejectionReason(e.target.value)}
-              />
+              {selectedRecord.status === 'pending' && (
+                <TextField
+                  label="Rejection reason (required only to reject)"
+                  placeholder="Explain clearly so the student can fix and resubmit"
+                  fullWidth
+                  multiline
+                  minRows={2}
+                  value={rejectionReason}
+                  onChange={(e) => setRejectionReason(e.target.value)}
+                />
+              )}
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} justifyContent="flex-end">
                 <Button onClick={closeSummaryDialog} disabled={actionLoading} variant="outlined">
                   Close
                 </Button>
-                <Button
-                  variant="outlined"
-                  color="error"
-                  disabled={!selectedRecord || actionLoading}
-                  onClick={async () => {
-                    if (!selectedRecord) return;
-                    if (!rejectionReason?.trim()) {
-                      alert('Please enter a rejection reason before rejecting.');
-                      return;
-                    }
-                    setActionLoading(true);
-                    try {
-                      const payload = { studentEmail: selectedRecord.email || selectedRecord.id, action: 'reject', rejectionReason };
-                      if (selectedRecord.mode === 'login') {
-                        await counselorApprovalsService.handleLoginApproval(payload);
-                      } else {
-                        await counselorApprovalsService.handlePersonalDataApproval(payload);
-                      }
-                      window.location.reload();
-                    } catch (err) {
-                      console.error(err);
-                      alert(err.message || 'Action failed');
-                    } finally {
-                      setActionLoading(false);
-                      closeSummaryDialog();
-                    }
-                  }}
-                >
-                  Reject
-                </Button>
-                <Button
-                  variant="contained"
-                  color="success"
-                  disabled={!selectedRecord || actionLoading}
-                  onClick={async () => {
-                    if (!selectedRecord) return;
-                    setActionLoading(true);
-                    try {
-                      const payload = { studentEmail: selectedRecord.email || selectedRecord.id, action: 'approve' };
-                      if (selectedRecord.mode === 'login') {
-                        await counselorApprovalsService.handleLoginApproval(payload);
-                      } else {
-                        await counselorApprovalsService.handlePersonalDataApproval(payload);
-                      }
-                      window.location.reload();
-                    } catch (err) {
-                      console.error(err);
-                      alert(err.message || 'Action failed');
-                    } finally {
-                      setActionLoading(false);
-                      closeSummaryDialog();
-                    }
-                  }}
-                >
-                  Approve
-                </Button>
+                {selectedRecord.status === 'pending' && (
+                  <>
+                    <Button
+                      variant="outlined"
+                      color="error"
+                      disabled={!selectedRecord || actionLoading}
+                      onClick={async () => {
+                        if (!selectedRecord) return;
+                        if (!rejectionReason?.trim()) {
+                          alert('Please enter a rejection reason before rejecting.');
+                          return;
+                        }
+                        setActionLoading(true);
+                        try {
+                          const payload = {
+                            studentEmail: selectedRecord.email || selectedRecord.id,
+                            action: 'reject',
+                            rejectionReason,
+                          };
+                          if (selectedRecord.mode === 'login') {
+                            await counselorApprovalsService.handleLoginApproval(payload);
+                          } else {
+                            await counselorApprovalsService.handlePersonalDataApproval(payload);
+                          }
+                          await loadRecords(false);
+                        } catch (err) {
+                          console.error(err);
+                          alert(err.message || 'Action failed');
+                        } finally {
+                          setActionLoading(false);
+                          closeSummaryDialog();
+                        }
+                      }}
+                    >
+                      Reject
+                    </Button>
+                    <Button
+                      variant="contained"
+                      color="success"
+                      disabled={!selectedRecord || actionLoading}
+                      onClick={async () => {
+                        if (!selectedRecord) return;
+                        setActionLoading(true);
+                        try {
+                          const payload = {
+                            studentEmail: selectedRecord.email || selectedRecord.id,
+                            action: 'approve',
+                          };
+                          if (selectedRecord.mode === 'login') {
+                            await counselorApprovalsService.handleLoginApproval(payload);
+                          } else {
+                            await counselorApprovalsService.handlePersonalDataApproval(payload);
+                          }
+                          await loadRecords(false);
+                        } catch (err) {
+                          console.error(err);
+                          alert(err.message || 'Action failed');
+                        } finally {
+                          setActionLoading(false);
+                          closeSummaryDialog();
+                        }
+                      }}
+                    >
+                      Approve
+                    </Button>
+                  </>
+                )}
               </Stack>
             </Box>
           </Paper>
         </Box>
       )}
 
-      <Dialog open={actionDialogOpen} onClose={closeActionDialog} fullWidth>
-        <DialogTitle>Approval action</DialogTitle>
-        <DialogContent>
-          <DialogContentText>
-            Please confirm your action. If rejecting, provide a mandatory rejection reason.
-          </DialogContentText>
-          <TextField
-            autoFocus
-            margin="dense"
-            id="reason"
-            label="Rejection reason (required for reject)"
-            type="text"
-            fullWidth
-            variant="standard"
-            onChange={(e) => setActionPayload((p) => ({ ...p, reason: e.target.value }))}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={closeActionDialog} disabled={actionLoading}>Cancel</Button>
-          <Button onClick={() => performAction('approve', actionPayload?.reason)} disabled={actionLoading}>Approve</Button>
-          <Button color="error" onClick={() => performAction('reject', actionPayload?.reason)} disabled={actionLoading}>Reject</Button>
-        </DialogActions>
-      </Dialog>
     </Box>
   );
 };

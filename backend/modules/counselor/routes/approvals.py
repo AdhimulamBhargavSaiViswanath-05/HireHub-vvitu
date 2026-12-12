@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from datetime import datetime
 from typing import Optional, List
 from bson import ObjectId
+import re
 
 from shared.core.database import users, profiles, audit_logs, notifications
 from shared.middleware.auth import require_counselor
@@ -15,6 +16,7 @@ router = APIRouter(prefix="/api/counselor/approvals")
 
 
 class StudentApprovalItem(BaseModel):
+    id: Optional[str] = None
     email: str
     name: Optional[str] = None
     firstName: Optional[str] = None
@@ -31,6 +33,10 @@ class StudentApprovalItem(BaseModel):
     profilePicture: Optional[str] = None
     onboardingStatus: Optional[str] = None
     studentEmailMeta: Optional[dict] = None
+    status: str = "pending"
+    decisionAt: Optional[datetime] = None
+    decisionBy: Optional[str] = None
+    rejectionReason: Optional[str] = None
 
 
 class ApprovalActionRequest(BaseModel):
@@ -40,10 +46,15 @@ class ApprovalActionRequest(BaseModel):
 
 
 class PersonalDataApprovalItem(BaseModel):
+    id: Optional[str] = None
     email: str
     name: Optional[str]
     profile: Optional[dict]
     onboardingStatus: Optional[str]
+    status: str = "pending"
+    decisionAt: Optional[datetime] = None
+    decisionBy: Optional[str] = None
+    rejectionReason: Optional[str] = None
 
 
 def _login_identity_snapshot(student: dict, profile: Optional[dict] = None) -> dict:
@@ -173,6 +184,24 @@ def _counselor_owns_student(counselor: dict, student: dict, profile: Optional[di
     return False
 
 
+def _counselor_decision_history(event: str, current_user: dict) -> List[dict]:
+    counselor_email = str(current_user.get("email") or "").strip()
+    if not counselor_email:
+        return []
+
+    events = audit_logs.find({
+        "event": event,
+        "by": {"$regex": f"^{re.escape(counselor_email)}$", "$options": "i"},
+    })
+    return sorted(events, key=lambda item: str(item.get("at") or ""), reverse=True)
+
+
+def _history_student(email: str):
+    student = users.find_one({"email": email, "role": "student"}) or {"email": email}
+    profile = profiles.find_one({"email": email}) or student.get("profile") or {}
+    return student, profile
+
+
 def _assert_counselor_owns_student(current_user: dict, student: dict):
     counselor = _resolve_current_counselor(current_user)
     if not counselor:
@@ -186,15 +215,36 @@ def _assert_counselor_owns_student(current_user: dict, student: dict):
 
 
 @router.get("/personal_data", response_model=List[PersonalDataApprovalItem])
-async def list_pending_personal_data_approvals(current_user: dict = Depends(require_counselor)):
-    """List students awaiting personal data verification.
+async def list_personal_data_approvals(
+    approval_status: str = Query("pending", alias="status"),
+    current_user: dict = Depends(require_counselor),
+):
+    """List pending personal-data reviews or this counselor's past decisions."""
+    approval_status = approval_status.strip().lower()
+    if approval_status not in {"pending", "approved", "rejected"}:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid approval status")
 
-    This route is tolerant of counselor mappings that may live on either the
-    `users` or `profiles` collection. It collects all students with the
-    pending profile verification status and then filters them by the
-    counselor association (id or email) to ensure counselors reliably see
-    submissions assigned to them.
-    """
+    if approval_status in {"approved", "rejected"}:
+        event = f"student_personal_data_{approval_status}"
+        results = []
+        for item in _counselor_decision_history(event, current_user):
+            email = str(item.get("studentEmail") or "").strip().lower()
+            if not email:
+                continue
+            student, profile = _history_student(email)
+            results.append(PersonalDataApprovalItem(
+                id=str(item.get("_id") or f"{email}:{item.get('at')}"),
+                email=email,
+                name=student.get("name"),
+                profile=_sanitize_profile_doc(profile),
+                onboardingStatus=student.get("onboardingStatus"),
+                status=approval_status,
+                decisionAt=item.get("at"),
+                decisionBy=item.get("by"),
+                rejectionReason=item.get("reason"),
+            ))
+        return results
+
     counselor = _resolve_current_counselor(current_user)
 
     base_query = {"role": "student", "onboardingStatus": STUDENT_ONBOARDING_STATUS["PENDING_PROFILE_VERIFICATION"]}
@@ -243,6 +293,7 @@ async def list_pending_personal_data_approvals(current_user: dict = Depends(requ
                 name=s.get("name"),
                 profile=profile,
                 onboardingStatus=s.get("onboardingStatus"),
+                status="pending",
             )
         )
 
@@ -340,8 +391,34 @@ async def handle_personal_data_approval(payload: ApprovalActionRequest, current_
 
 
 @router.get("/login", response_model=List[StudentApprovalItem])
-async def list_pending_login_approvals(current_user: dict = Depends(require_counselor)):
+async def list_login_approvals(
+    approval_status: str = Query("pending", alias="status"),
+    current_user: dict = Depends(require_counselor),
+):
     """List students awaiting counselor login approval."""
+    approval_status = approval_status.strip().lower()
+    if approval_status not in {"pending", "approved", "rejected"}:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid approval status")
+
+    if approval_status in {"approved", "rejected"}:
+        event = f"student_login_{approval_status}"
+        results = []
+        for item in _counselor_decision_history(event, current_user):
+            email = str(item.get("studentEmail") or "").strip().lower()
+            if not email:
+                continue
+            student, profile = _history_student(email)
+            snapshot = _login_identity_snapshot(student, profile)
+            results.append(StudentApprovalItem(
+                **snapshot,
+                id=str(item.get("_id") or f"{email}:{item.get('at')}"),
+                status=approval_status,
+                decisionAt=item.get("at"),
+                decisionBy=item.get("by"),
+                rejectionReason=item.get("reason"),
+            ))
+        return results
+
     counselor = _resolve_current_counselor(current_user)
     query = {"role": "student", "onboardingStatus": STUDENT_ONBOARDING_STATUS["PENDING_LOGIN_APPROVAL"]}
     if counselor:
@@ -353,7 +430,7 @@ async def list_pending_login_approvals(current_user: dict = Depends(require_coun
         email = s.get("email")
         profile = profiles.find_one({"email": email}) or {}
         snap = _login_identity_snapshot(s, profile)
-        results.append(StudentApprovalItem(**snap))
+        results.append(StudentApprovalItem(**snap, status="pending"))
 
     return results
 
