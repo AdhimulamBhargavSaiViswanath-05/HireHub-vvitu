@@ -99,6 +99,8 @@ import EmptyState from '../../components/common/EmptyState';
 import FinalResultsDialog from '../../components/drives/FinalResultsDialog';
 import { fetchClient } from '../../services/apiClient';
 
+const applicantColumnWidth = (percentage) => `calc(${percentage}% - ${percentage * 0.36}px)`;
+
 const ViewJobNotifications = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -1416,23 +1418,24 @@ const ViewJobNotifications = () => {
                 minWidth: 0
               }}
             >
-              <TableContainer sx={{ width: '100%', maxWidth: '100%', mx: 'auto', maxHeight: 118, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
-                <Table size="small" stickyHeader sx={{ width: 'max-content', minWidth: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
+              <TableContainer sx={{ width: '100%', maxWidth: '100%', mx: 'auto', overflow: 'visible', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
+                <Table size="small" sx={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'separate', borderSpacing: 0 }}>
                   <TableHead>
                     <TableRow>
                       <TableCell
                         sx={{
-                          py: 0.55,
-                          px: 0.8,
-                          fontSize: 10,
+                          width: '28%',
+                          py: 0.45,
+                          px: 0.35,
+                          fontSize: '0.68rem',
                           fontWeight: 700,
                           bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
                           color: 'primary.dark',
-                          position: 'sticky',
-                          top: 0,
-                          zIndex: 3,
                           whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
                         }}
+                        align="center"
                       >
                         RoundName
                       </TableCell>
@@ -1440,34 +1443,36 @@ const ViewJobNotifications = () => {
                         <TableCell
                           key={branch}
                           sx={{
-                            py: 0.55,
-                            px: 0.8,
-                            fontSize: 10,
+                            width: `${72 / (metricBranchColumns.length + 1)}%`,
+                            py: 0.45,
+                            px: 0.35,
+                            fontSize: '0.68rem',
                             fontWeight: 700,
                             bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
                             color: 'primary.dark',
-                            position: 'sticky',
-                            top: 0,
-                            zIndex: 3,
                             whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
                           }}
                           align="center"
                         >
-                          {branch}
+                          <Tooltip title={branch}>
+                            <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{branch}</Box>
+                          </Tooltip>
                         </TableCell>
                       ))}
                       <TableCell
                         sx={{
-                          py: 0.55,
-                          px: 0.8,
-                          fontSize: 10,
+                          width: `${72 / (metricBranchColumns.length + 1)}%`,
+                          py: 0.45,
+                          px: 0.35,
+                          fontSize: '0.68rem',
                           fontWeight: 700,
                           bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
                           color: 'primary.dark',
-                          position: 'sticky',
-                          top: 0,
-                          zIndex: 3,
                           whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
                         }}
                         align="center"
                       >
@@ -1478,18 +1483,22 @@ const ViewJobNotifications = () => {
                   <TableBody>
                     {roundMetricsRows.map((row) => (
                       <TableRow key={row.roundName} hover>
-                        <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10, fontWeight: 600 }}>{row.roundName}</TableCell>
+                        <TableCell align="center" sx={{ width: '28%', py: 0.45, px: 0.35, fontSize: '0.68rem', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <Tooltip title={row.roundName}>
+                            <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.roundName}</Box>
+                          </Tooltip>
+                        </TableCell>
                         {metricBranchColumns.map((branch) => (
-                          <TableCell key={`${row.roundName}-${branch}`} sx={{ py: 0.45, px: 0.8, fontSize: 10 }} align="center">
+                          <TableCell key={`${row.roundName}-${branch}`} sx={{ width: `${72 / (metricBranchColumns.length + 1)}%`, py: 0.45, px: 0.35, fontSize: '0.68rem', whiteSpace: 'nowrap' }} align="center">
                             {row.branchCounts[branch] || 0}
                           </TableCell>
                         ))}
-                        <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10, fontWeight: 700 }} align="center">{row.total}</TableCell>
+                        <TableCell sx={{ width: `${72 / (metricBranchColumns.length + 1)}%`, py: 0.45, px: 0.35, fontSize: '0.68rem', fontWeight: 700, whiteSpace: 'nowrap' }} align="center">{row.total}</TableCell>
                       </TableRow>
                     ))}
                     {roundMetricsRows.length === 0 && (
                       <TableRow>
-                        <TableCell colSpan={Math.max(metricBranchColumns.length + 2, 3)} sx={{ py: 1 }}>
+                        <TableCell colSpan={Math.max(metricBranchColumns.length + 2, 3)} align="center" sx={{ py: 0.45, px: 0.35, fontSize: '0.68rem' }}>
                           <Typography variant="caption" color="text.secondary">No round metrics yet.</Typography>
                         </TableCell>
                       </TableRow>
@@ -1630,24 +1639,26 @@ const ViewJobNotifications = () => {
                       </FormControl>
                     </Box>
 
-                    <TableContainer sx={{ flex: 1, minHeight: 280, maxHeight: 340, overflow: 'auto' }}>
+                    <TableContainer sx={{ flex: 1, minHeight: 280, width: '100%', overflow: 'visible' }}>
                       <Table
                         size="small"
-                        stickyHeader
                         sx={{
-                          minWidth: isExternalDrive(notification) ? 760 : 680,
+                          width: '100%',
+                          tableLayout: 'fixed',
                           '& .MuiTableCell-root': {
                             fontSize: '0.75rem',
                             lineHeight: 1.35,
                             py: 0.65,
-                            px: 1,
+                            px: 0.75,
                             whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
                           },
                           '& thead .MuiTableCell-root': {
                             fontSize: '0.75rem',
                             fontWeight: 700,
-                            py: 0.75,
-                            px: 1,
+                            py: 0.65,
+                            px: 0.75,
                             whiteSpace: 'nowrap',
                             bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
                             color: 'primary.dark',
@@ -1663,7 +1674,7 @@ const ViewJobNotifications = () => {
                       >
                         <TableHead>
                           <TableRow>
-                            <TableCell padding="checkbox" sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>
+                            <TableCell padding="checkbox" sx={{ width: 36, p: 0, fontSize: '0.75rem', fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>
                               <Checkbox
                                 size="small"
                                 checked={allVisibleSelected}
@@ -1671,13 +1682,13 @@ const ViewJobNotifications = () => {
                                 onChange={(event) => handleToggleAllVisibleApplicants(event.target.checked)}
                               />
                             </TableCell>
-                            <TableCell sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>RegNo</TableCell>
-                            <TableCell sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Name</TableCell>
-                            <TableCell sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Branch</TableCell>
-                            <TableCell sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Section</TableCell>
-                            <TableCell sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Status</TableCell>
+                            <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 16 : 19), fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>RegNo</TableCell>
+                            <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 28 : 35), fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Name</TableCell>
+                            <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 11 : 12), fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Branch</TableCell>
+                            <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 8 : 10), fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Section</TableCell>
+                            <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 20 : 24), fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Status</TableCell>
                             {isExternalDrive(notification) && (
-                              <TableCell sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Proof</TableCell>
+                              <TableCell sx={{ width: applicantColumnWidth(17), fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>Proof</TableCell>
                             )}
                           </TableRow>
                         </TableHead>
@@ -1686,7 +1697,7 @@ const ViewJobNotifications = () => {
                             if (applicant.__placeholder) {
                               return (
                                 <TableRow key={applicant.__placeholderKey} hover sx={{ height: 40 }}>
-                                  <TableCell padding="checkbox">&nbsp;</TableCell>
+                                  <TableCell padding="checkbox" sx={{ width: 36, p: 0 }}>&nbsp;</TableCell>
                                   <TableCell>&nbsp;</TableCell>
                                   <TableCell>&nbsp;</TableCell>
                                   <TableCell>&nbsp;</TableCell>
@@ -1701,33 +1712,35 @@ const ViewJobNotifications = () => {
                             const checked = selectedApplicantIds.includes(applicantId);
                             return (
                             <TableRow key={applicantId || applicant.rollNo || applicant.email} hover>
-                              <TableCell padding="checkbox">
+                              <TableCell padding="checkbox" sx={{ width: 36, p: 0 }}>
                                 <Checkbox
                                   size="small"
                                   checked={checked}
                                   onChange={() => handleToggleSingleApplicant(applicantId)}
                                 />
                               </TableCell>
-                              <TableCell>
+                              <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 16 : 19) }}>
                                 <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{applicant.rollNo || applicant.rollno || '-'}</Typography>
                               </TableCell>
-                              <TableCell sx={{ minWidth: 260 }}>
-                                <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{applicant.studentName || applicant.name || '-'}</Typography>
+                              <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 28 : 35), overflow: 'hidden' }}>
+                                <Tooltip title={applicant.studentName || applicant.name || '-'}>
+                                  <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{applicant.studentName || applicant.name || '-'}</Typography>
+                                </Tooltip>
                               </TableCell>
-                              <TableCell>
+                              <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 11 : 12) }}>
                                 <Typography variant="body2" noWrap>{applicant.branch || '-'}</Typography>
                               </TableCell>
-                              <TableCell>
+                              <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 8 : 10) }}>
                                 <Typography variant="body2" noWrap>{applicant.section || '-'}</Typography>
                               </TableCell>
-                              <TableCell>
+                              <TableCell sx={{ width: applicantColumnWidth(isExternalDrive(notification) ? 20 : 24) }}>
                                 <Typography variant="caption" sx={{ fontWeight: 700 }}>{normalizeApplicantStatusForDisplay(applicant.status)}</Typography>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
                                   {applicant.currentRound || 'Applied'}
                                 </Typography>
                               </TableCell>
                               {isExternalDrive(notification) && (
-                                <TableCell>
+                                <TableCell sx={{ width: applicantColumnWidth(17) }}>
                                   {applicant.proofImageUrl || applicant.proofImage || applicant.hasProofImage ? (
                                     <Button
                                       size="small"

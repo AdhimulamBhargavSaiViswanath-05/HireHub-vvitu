@@ -353,19 +353,6 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
     };
   }, [allDepartments, deptWiseEligible, deptWiseViewed, deptWiseApplied]);
 
-  const cdcTableHeaderCellSx = {
-    py: 0.55,
-    px: 0.8,
-    fontSize: 10,
-    fontWeight: 700,
-    bgcolor: '#e8f1fb',
-    color: 'primary.dark',
-    borderColor: 'divider',
-    position: 'sticky',
-    top: 0,
-    zIndex: 2,
-  };
-
   const normalizedUpdates = useMemo(() => {
     const source = Array.isArray(driveUpdatesData) ? driveUpdatesData : (Array.isArray(drive?.updates) ? drive.updates : []);
 
@@ -1146,16 +1133,24 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             overflow: 'hidden'
           }}
         >
-          <TableContainer sx={{ width: '100%', maxWidth: '100%', mx: 'auto', maxHeight: 118, overflow: 'auto', border: '1px solid rgba(100, 116, 139, 0.35)', borderRadius: 1 }}>
-            <Table size="small" stickyHeader sx={{ minWidth: 310, width: '100%', tableLayout: 'fixed', borderCollapse: 'separate', borderSpacing: 0 }}>
+          <TableContainer sx={{ width: '100%', maxWidth: '100%', mx: 'auto', overflow: 'visible', border: '1px solid rgba(100, 116, 139, 0.35)', borderRadius: 1 }}>
+            <Table size="small" sx={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'separate', borderSpacing: 0 }}>
               <TableHead>
                 <TableRow>
                   <TableCell
                     sx={(theme) => ({
-                      ...cdcTableHeaderCellSx,
-                      width: 66,
+                      width: '28%',
                       textTransform: 'uppercase',
                       bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
+                      color: 'primary.dark',
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      py: 0.45,
+                      px: 0.35,
+                      textAlign: 'center',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
                     })}
                   >
                     Metrics
@@ -1165,23 +1160,37 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                       key={dept}
                       align="center"
                       sx={(theme) => ({
-                        ...cdcTableHeaderCellSx,
-                        minWidth: 34,
-                        whiteSpace: 'nowrap',
+                        width: `${72 / (allDepartments.length + 1)}%`,
                         bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
+                        color: 'primary.dark',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        py: 0.45,
+                        px: 0.35,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       })}
                     >
-                      {dept}
+                      <Tooltip title={dept}>
+                        <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{dept}</Box>
+                      </Tooltip>
                     </TableCell>
                   ))}
                   <TableCell
                     sx={(theme) => ({
-                      ...cdcTableHeaderCellSx,
-                      width: 44,
+                      width: `${72 / (allDepartments.length + 1)}%`,
                       textTransform: 'uppercase',
                       whiteSpace: 'nowrap',
                       bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
+                      color: 'primary.dark',
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      py: 0.45,
+                      px: 0.35,
+                      textAlign: 'center',
                     })}
+                    align="center"
                   >
                     Total
                   </TableCell>
@@ -1197,26 +1206,35 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                     <TableRow key={metricKey} hover>
                       <TableCell
                         sx={{
-                          px: 0.8,
+                          width: '28%',
+                          px: 0.35,
                           py: 0.45,
                           fontWeight: 600,
-                          fontSize: 10,
+                          fontSize: '0.68rem',
+                          textAlign: 'center',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
                           color,
                           borderColor: 'divider',
                           textTransform: 'capitalize'
                         }}
+                        align="center"
                       >
-                        {metric.label}
+                        <Tooltip title={metric.label}>
+                          <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{metric.label}</Box>
+                        </Tooltip>
                       </TableCell>
                       {allDepartments.map((dept) => (
                         <TableCell
                           key={`${metricKey}-${dept}`}
                           align="center"
                           sx={{
-                            px: 0.8,
+                            width: `${72 / (allDepartments.length + 1)}%`,
+                            px: 0.35,
                             py: 0.45,
                             fontWeight: 600,
-                            fontSize: 10,
+                            fontSize: '0.68rem',
                             color,
                             borderColor: 'divider'
                           }}
@@ -1227,10 +1245,11 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                       <TableCell
                         align="center"
                         sx={{
-                          px: 0.8,
+                          width: `${72 / (allDepartments.length + 1)}%`,
+                          px: 0.35,
                           py: 0.45,
                           fontWeight: 700,
-                          fontSize: 10,
+                          fontSize: '0.68rem',
                           color,
                           borderColor: 'divider'
                         }}
@@ -1424,8 +1443,8 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                     sx={{
                       flex: 1,
                       minHeight: 280,
-                      maxHeight: 340,
-                      overflow: 'auto',
+                      width: '100%',
+                      overflow: 'visible',
                       '& .MuiTable-root': {
                         borderCollapse: 'separate',
                         borderSpacing: 0
@@ -1437,23 +1456,23 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                   >
                     <Table
                       size="small"
-                      stickyHeader
                       sx={(theme) => ({
-                        minWidth: 560,
+                        width: '100%',
+                        tableLayout: 'fixed',
                         borderRadius: 1.2,
                         overflow: 'hidden',
                         '& .MuiTableCell-root': {
                           fontSize: '0.75rem',
                           lineHeight: 1.35,
                           py: 0.65,
-                          px: 1,
+                          px: 0.75,
                           whiteSpace: 'nowrap',
                         },
                         '& thead .MuiTableCell-root': {
                           fontSize: '0.75rem',
                           fontWeight: 700,
-                          py: 0.75,
-                          px: 1,
+                          py: 0.65,
+                          px: 0.75,
                           whiteSpace: 'nowrap',
                           bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
                           color: 'primary.dark',
@@ -1469,12 +1488,12 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                     >
                       <TableHead>
                         <TableRow>
-                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper', width: 58 }}>S.No</TableCell>
-                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Name</TableCell>
-                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Roll No</TableCell>
-                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Branch</TableCell>
-                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Status</TableCell>
-                          <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper' }}>Resume</TableCell>
+                          <TableCell sx={{ width: '8%', fontWeight: 700 }}>S.No</TableCell>
+                          <TableCell sx={{ width: '32%', fontWeight: 700 }}>Name</TableCell>
+                          <TableCell sx={{ width: '20%', fontWeight: 700 }}>Roll No</TableCell>
+                          <TableCell sx={{ width: '15%', fontWeight: 700 }}>Branch</TableCell>
+                          <TableCell sx={{ width: '15%', fontWeight: 700 }}>Status</TableCell>
+                          <TableCell sx={{ width: '10%', fontWeight: 700 }}>Resume</TableCell>
                         </TableRow>
                       </TableHead>
 
@@ -1494,11 +1513,13 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                                 sx={{ bgcolor: studentRow.isCurrentUser ? 'action.selected' : undefined }}
                               >
                                 <TableCell>{(studentPage - 1) * rowsPerPage + index + 1}</TableCell>
-                                <TableCell sx={{ minWidth: 260 }}>
+                                <TableCell sx={{ width: '32%', overflow: 'hidden' }}>
                                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
-                                    <Typography variant="body2" sx={{ fontWeight: studentRow.isCurrentUser ? 700 : 600 }} noWrap>
-                                      {studentRow.name || '-'}
-                                    </Typography>
+                                    <Tooltip title={studentRow.name || '-'}>
+                                      <Typography variant="body2" sx={{ minWidth: 0, fontWeight: studentRow.isCurrentUser ? 700 : 600 }} noWrap>
+                                        {studentRow.name || '-'}
+                                      </Typography>
+                                    </Tooltip>
                                     {studentRow.isCurrentUser && (
                                       <Chip size="small" label="You" color="primary" sx={{ height: 20, fontWeight: 700 }} />
                                     )}

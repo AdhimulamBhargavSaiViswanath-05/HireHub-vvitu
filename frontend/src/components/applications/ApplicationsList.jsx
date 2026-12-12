@@ -83,6 +83,7 @@ const ApplicationsList = ({
   const [roundBranchFilterByApp, setRoundBranchFilterByApp] = useState({});
   const [roundSectionFilterByApp, setRoundSectionFilterByApp] = useState({});
   const [roundSortByApp, setRoundSortByApp] = useState({});
+  const [roundCandidatePageByApp, setRoundCandidatePageByApp] = useState({});
   const [driveUpdatesByDrive, setDriveUpdatesByDrive] = useState({});
   const [loadingDriveUpdatesByDrive, setLoadingDriveUpdatesByDrive] = useState({});
   const [updateSearchByApp, setUpdateSearchByApp] = useState({});
@@ -571,16 +572,16 @@ const ApplicationsList = ({
   };
 
   const cdcTableHeaderCellSx = {
-    py: 0.55,
-    px: 0.8,
-    fontSize: 10,
+    py: 0.65,
+    px: 0.75,
+    fontSize: '0.75rem',
     fontWeight: 700,
     bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
     color: 'primary.dark',
     borderColor: 'divider',
-    position: 'sticky',
-    top: 0,
-    zIndex: 2
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis'
   };
 
   const handleExportForApp = async (app) => {
@@ -802,6 +803,11 @@ const ApplicationsList = ({
           const isFinalSelection = selectedRound === FINAL_SELECTION_KEY;
           const progressValue = app.status || 'applied';
           const roundRows = getProcessedRoundRows(app, selectedRound);
+          const roundCandidatePage = Math.min(
+            roundCandidatePageByApp[app.id] || 1,
+            Math.max(1, Math.ceil(roundRows.length / 5))
+          );
+          const paginatedRoundRows = roundRows.slice((roundCandidatePage - 1) * 5, roundCandidatePage * 5);
           const activeRoundIndex = isFinalSelection ? roundNames.length - 1 : selectedRound;
           const roundMeta = getRoundMeta(app, activeRoundIndex);
           const finalRoundMeta = getRoundMeta(app, roundNames.length - 1);
@@ -851,6 +857,8 @@ const ApplicationsList = ({
           const updatedDateDisplay = formatDate(app.driveUpdatedAt || app.updatedAt || app.appliedAt || app.appliedDate);
           const announcedDateDisplay = formatDate(app.drivePostedAt || app.createdAt || app.appliedAt || app.appliedDate);
           const metrics = getRoundBranchMetrics(app);
+          const metricBranches = metrics.topBranches.length > 0 ? metrics.topBranches : ['Branch 1', 'Branch 2', 'Branch 3'];
+          const metricGridColumns = `28% repeat(${metricBranches.length + 1}, minmax(0, 1fr))`;
           const updateSearch = updateSearchByApp[app.id] || '';
           const updateSort = updateSortByApp[app.id] || 'newest';
           const driveUpdates = driveUpdatesByDrive[app.driveId] || [];
@@ -1033,46 +1041,46 @@ const ApplicationsList = ({
                     minWidth: 0
                   }}
                 >
-                  <Box sx={{ width: '100%', maxWidth: '100%', mx: 'auto', maxHeight: 118, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
-                    <Box sx={{ minWidth: 420, width: '100%' }}>
+                  <Box sx={{ width: '100%', maxWidth: '100%', mx: 'auto', overflow: 'visible', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
                       <Box
                         sx={{
-                          display: 'flex',
-                          alignItems: 'stretch',
+                          display: 'grid',
+                          gridTemplateColumns: metricGridColumns,
                           minHeight: 28,
                           borderBottom: `1px solid ${alpha(theme.palette.divider, 0.5)}`
                         }}
                       >
-                        <Box sx={{ ...cdcTableHeaderCellSx, width: 120, minWidth: 120, display: 'flex', alignItems: 'center', textTransform: 'uppercase' }}>
+                        <Box sx={{ ...cdcTableHeaderCellSx, minWidth: 0, py: 0.45, px: 0.35, fontSize: '0.68rem', textAlign: 'center', textTransform: 'uppercase' }}>
                           Metrics
                         </Box>
-                        {(metrics.topBranches.length > 0 ? metrics.topBranches : ['Branch 1', 'Branch 2', 'Branch 3']).map((branch) => (
+                        {metricBranches.map((branch) => (
                           <Box
                             key={branch}
-                            title={branch}
                             sx={{
                               ...cdcTableHeaderCellSx,
-                              flex: '1 1 0',
-                              minWidth: 72,
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
+                              minWidth: 0,
+                              py: 0.45,
+                              px: 0.35,
+                              fontSize: '0.68rem',
+                              textAlign: 'center',
                               textTransform: 'uppercase',
                               whiteSpace: 'nowrap',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis'
                             }}
                           >
-                            {branch}
+                            <Tooltip title={branch}>
+                              <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{branch}</Box>
+                            </Tooltip>
                           </Box>
                         ))}
-                        <Box sx={{ ...cdcTableHeaderCellSx, width: 72, minWidth: 72, display: 'flex', alignItems: 'center', justifyContent: 'center', textTransform: 'uppercase' }}>
+                        <Box sx={{ ...cdcTableHeaderCellSx, minWidth: 0, py: 0.45, px: 0.35, fontSize: '0.68rem', textAlign: 'center', textTransform: 'uppercase' }}>
                           Total
                         </Box>
                       </Box>
 
                       {metrics.rows.length === 0 ? (
-                        <Box sx={{ py: 1.1, px: 0.8, width: '100%', fontSize: '0.72rem', color: 'text.secondary', textAlign: 'center' }}>
+                        <Box sx={{ gridColumn: '1 / -1', py: 0.45, px: 0.35, width: '100%', fontSize: '0.68rem', color: 'text.secondary', textAlign: 'center' }}>
                           {loadingRoundsByDrive[app.driveId] ? 'Loading round metrics...' : 'Round metrics are not available for this drive yet.'}
                         </Box>
                       ) : (
@@ -1080,54 +1088,38 @@ const ApplicationsList = ({
                           <Box
                             key={`${app.id}-metric-${rowIndex}-${row.label}-${row.total}`}
                             sx={{
-                              display: 'flex',
-                              alignItems: 'stretch',
+                              display: 'grid',
+                              gridTemplateColumns: metricGridColumns,
                               minHeight: 28,
                               borderBottom: rowIndex === metrics.rows.length - 1 ? 'none' : `1px solid ${alpha(theme.palette.divider, 0.35)}`
                             }}
                           >
-                            <Box
-                              title={row.label}
-                              sx={{
-                                width: 120,
-                                minWidth: 120,
-                                px: 0.8,
-                                py: 0.6,
-                                fontSize: 10,
-                                fontWeight: 600,
-                                display: 'flex',
-                                alignItems: 'center',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis'
-                              }}
-                            >
-                              {row.label}
+                            <Box sx={{ minWidth: 0, px: 0.35, py: 0.45, fontSize: '0.68rem', fontWeight: 600, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              <Tooltip title={row.label}>
+                                <Box component="span" sx={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.label}</Box>
+                              </Tooltip>
                             </Box>
-                            {(metrics.topBranches.length > 0 ? metrics.topBranches : ['Branch 1', 'Branch 2', 'Branch 3']).map((branch, branchIndex) => (
+                            {metricBranches.map((branch, branchIndex) => (
                               <Box
                                 key={`${app.id}-metric-${rowIndex}-branch-${branchIndex}-${branch}`}
                                 sx={{
-                                  flex: '1 1 0',
-                                  minWidth: 72,
-                                  px: 0.8,
-                                  py: 0.6,
-                                  fontSize: 10,
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center'
+                                  minWidth: 0,
+                                  px: 0.35,
+                                  py: 0.45,
+                                  fontSize: '0.68rem',
+                                  textAlign: 'center',
+                                  whiteSpace: 'nowrap'
                                 }}
                               >
                                 {row.data[branch] || 0}
                               </Box>
                             ))}
-                            <Box sx={{ width: 72, minWidth: 72, px: 0.8, py: 0.6, fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Box sx={{ minWidth: 0, px: 0.35, py: 0.45, fontSize: '0.68rem', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap' }}>
                               {row.total}
                             </Box>
                           </Box>
                         ))
                       )}
-                    </Box>
                   </Box>
                 </Box>
 
@@ -1181,6 +1173,7 @@ const ApplicationsList = ({
                     color="inherit"
                     onClick={() => {
                       if (!isExpanded) {
+                        setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: 1 }));
                         setSelectedRoundByApp((prev) => {
                           if (!(app.id in prev)) return prev;
                           const next = { ...prev };
@@ -1266,7 +1259,10 @@ const ApplicationsList = ({
                                     )}
                                   </Box>
                                 }
-                                onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: index }))}
+                                onClick={() => {
+                                  setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: index }));
+                                  setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: 1 }));
+                                }}
                                 sx={{ height: 32, flexShrink: 0, '& .MuiChip-label': { px: 1 } }}
                               />
                             );
@@ -1279,7 +1275,10 @@ const ApplicationsList = ({
                               variant={isFinalSelection ? 'filled' : 'outlined'}
                               icon={<EmojiEventsIcon sx={{ fontSize: 17, color: finalSelectionPublished ? 'success.main' : undefined }} />}
                               label="Final Selection"
-                              onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: FINAL_SELECTION_KEY }))}
+                              onClick={() => {
+                                setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: FINAL_SELECTION_KEY }));
+                                setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: 1 }));
+                              }}
                               sx={(currentTheme) => ({
                                 height: 32,
                                 flexShrink: 0,
@@ -1317,7 +1316,10 @@ const ApplicationsList = ({
                         <Select
                           label="Branch"
                           value={roundBranchFilterByApp[app.id] || 'all'}
-                          onChange={(event) => setRoundBranchFilterByApp((prev) => ({ ...prev, [app.id]: event.target.value }))}
+                          onChange={(event) => {
+                            setRoundBranchFilterByApp((prev) => ({ ...prev, [app.id]: event.target.value }));
+                            setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: 1 }));
+                          }}
                           sx={{ fontSize: 12 }}
                         >
                           <MenuItem value="all">All</MenuItem>
@@ -1329,7 +1331,10 @@ const ApplicationsList = ({
                         <Select
                           label="Section"
                           value={roundSectionFilterByApp[app.id] || 'all'}
-                          onChange={(event) => setRoundSectionFilterByApp((prev) => ({ ...prev, [app.id]: event.target.value }))}
+                          onChange={(event) => {
+                            setRoundSectionFilterByApp((prev) => ({ ...prev, [app.id]: event.target.value }));
+                            setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: 1 }));
+                          }}
                           sx={{ fontSize: 12 }}
                         >
                           <MenuItem value="all">All</MenuItem>
@@ -1341,7 +1346,10 @@ const ApplicationsList = ({
                         <Select
                           label="Sort By"
                           value={roundSortByApp[app.id] || 'regAsc'}
-                          onChange={(event) => setRoundSortByApp((prev) => ({ ...prev, [app.id]: event.target.value }))}
+                          onChange={(event) => {
+                            setRoundSortByApp((prev) => ({ ...prev, [app.id]: event.target.value }));
+                            setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: 1 }));
+                          }}
                           sx={{ fontSize: 12 }}
                         >
                           <MenuItem value="nameAsc">Name (A–Z)</MenuItem>
@@ -1351,24 +1359,24 @@ const ApplicationsList = ({
                         </Select>
                       </FormControl>
                     </Box>
-                    <TableContainer sx={{ flex: 1, minHeight: 320, overflow: 'auto', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
-                      <Table size="small" stickyHeader sx={{ minWidth: 540 }}>
+                    <TableContainer sx={{ flex: 1, minHeight: 320, width: '100%', overflow: 'visible', border: `1px solid ${alpha(theme.palette.divider, 0.6)}`, borderRadius: 1 }}>
+                      <Table size="small" sx={{ width: '100%', tableLayout: 'fixed' }}>
                         <TableHead>
                           <TableRow>
-                            <TableCell sx={cdcTableHeaderCellSx}>No.</TableCell>
-                            <TableCell sx={cdcTableHeaderCellSx}>Registration No</TableCell>
-                            <TableCell sx={cdcTableHeaderCellSx}>Name</TableCell>
-                            <TableCell sx={cdcTableHeaderCellSx}>Branch</TableCell>
-                            <TableCell sx={cdcTableHeaderCellSx}>Section</TableCell>
-                            <TableCell sx={cdcTableHeaderCellSx}>Round Result</TableCell>
+                            <TableCell sx={{ ...cdcTableHeaderCellSx, width: '6%' }}>No.</TableCell>
+                            <TableCell sx={{ ...cdcTableHeaderCellSx, width: '19%' }}><Tooltip title="Registration No"><Box component="span">Registration No</Box></Tooltip></TableCell>
+                            <TableCell sx={{ ...cdcTableHeaderCellSx, width: '35%' }}>Name</TableCell>
+                            <TableCell sx={{ ...cdcTableHeaderCellSx, width: '12%' }}>Branch</TableCell>
+                            <TableCell sx={{ ...cdcTableHeaderCellSx, width: '10%' }}>Section</TableCell>
+                            <TableCell sx={{ ...cdcTableHeaderCellSx, width: '18%' }}><Tooltip title="Round Result"><Box component="span">Round Result</Box></Tooltip></TableCell>
                           </TableRow>
                         </TableHead>
                         <TableBody>
                           {loadingRoundsByDrive[app.driveId] ? (
-                            <TableRow><TableCell colSpan={6} align="center" sx={{ py: 3 }}><CircularProgress size={28} /></TableCell></TableRow>
+                            <TableRow><TableCell colSpan={6} align="center" sx={{ py: 0.65, px: 0.75, fontSize: '0.75rem' }}><CircularProgress size={28} /></TableCell></TableRow>
                           ) : roundRows.length === 0 ? (
                             <TableRow>
-                              <TableCell colSpan={6} align="center" sx={{ py: 3, color: 'text.secondary' }}>
+                              <TableCell colSpan={6} align="center" sx={{ py: 0.65, px: 0.75, fontSize: '0.75rem', color: 'text.secondary' }}>
                                 {isFinalSelection && !finalSelectionPublished
                                   ? 'Final selection list will be published after the final round is completed.'
                                   : isFinalSelection
@@ -1376,7 +1384,7 @@ const ApplicationsList = ({
                                     : 'No candidates available for this step'}
                               </TableCell>
                             </TableRow>
-                          ) : roundRows.map((row) => (
+                          ) : paginatedRoundRows.map((row) => (
                             <TableRow
                               key={`${app.id}-${selectedRound}-${row.sNo}`}
                               hover
@@ -1385,24 +1393,29 @@ const ApplicationsList = ({
                                 '&:hover': { bgcolor: alpha(theme.palette.success.main, 0.14) },
                               } : undefined}
                             >
-                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.sNo}</TableCell>
-                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.regdNo || row.regNo || row.registrationNo || 'N/A'}</TableCell>
-                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>
+                              <TableCell sx={{ width: '6%', py: 0.65, px: 0.75, fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.sNo}</TableCell>
+                              <TableCell sx={{ width: '19%', py: 0.65, px: 0.75, fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.regdNo || row.regNo || row.registrationNo || 'N/A'}</TableCell>
+                              <TableCell sx={{ width: '35%', py: 0.65, px: 0.75, fontSize: '0.75rem', overflow: 'hidden' }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
-                                  <span>{row.name || row.studentName || 'Unknown Student'}</span>
+                                  <Tooltip title={row.name || row.studentName || 'Unknown Student'}>
+                                    <Box component="span" sx={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                      {row.name || row.studentName || 'Unknown Student'}
+                                    </Box>
+                                  </Tooltip>
                                   {row.isCurrentStudent && (
                                     <Chip size="small" color="success" variant="outlined" label={isParentMode ? 'Student' : 'You'} sx={{ height: 20, fontSize: 10 }} />
                                   )}
                                 </Box>
                               </TableCell>
-                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.branch || row.department || 'N/A'}</TableCell>
-                              <TableCell sx={{ py: 0.45, px: 0.8, fontSize: 10 }}>{row.section || '-'}</TableCell>
-                              <TableCell>
+                              <TableCell sx={{ width: '12%', py: 0.65, px: 0.75, fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.branch || row.department || 'N/A'}</TableCell>
+                              <TableCell sx={{ width: '10%', py: 0.65, px: 0.75, fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.section || '-'}</TableCell>
+                              <TableCell sx={{ width: '18%', py: 0.65, px: 0.75, fontSize: '0.75rem', whiteSpace: 'nowrap', overflow: 'hidden' }}>
                                 <Chip
                                   size="small"
                                   label={getRoundStatusLabel(row.status)}
                                   color={row.status === 'Selected' ? 'success' : row.status === 'Rejected' ? 'error' : row.status === 'Appeared' ? 'primary' : 'default'}
                                   variant={row.status === 'Not Applied' || row.status === 'Withdrawn' ? 'outlined' : 'filled'}
+                                  sx={{ maxWidth: '100%', '& .MuiChip-label': { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }}
                                 />
                               </TableCell>
                             </TableRow>
@@ -1410,6 +1423,15 @@ const ApplicationsList = ({
                         </TableBody>
                       </Table>
                     </TableContainer>
+                    {roundRows.length > 0 && (
+                      <Pagination
+                        count={Math.max(1, Math.ceil(roundRows.length / 5))}
+                        page={Math.min(roundCandidatePage, Math.max(1, Math.ceil(roundRows.length / 5)))}
+                        onChange={(_, nextPage) => setRoundCandidatePageByApp((prev) => ({ ...prev, [app.id]: nextPage }))}
+                        size="small"
+                        sx={{ alignSelf: 'center', mt: 1 }}
+                      />
+                    )}
                     <Typography variant="caption" color="text.secondary" sx={{ pt: 0.75 }}>
                       {displayedCandidateTotal} candidate{displayedCandidateTotal !== 1 ? 's' : ''}
                     </Typography>
