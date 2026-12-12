@@ -1334,9 +1334,11 @@ const ViewJobNotifications = () => {
                 alignItems: 'center'
               }}
             >
-              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, mb: 0.5 }}>Created: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.createdAt)}</Box></Typography>
-              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, mb: 0.5 }}>Updated: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.updatedAt || notification.createdAt)}</Box></Typography>
-              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'error.main' }}>Deadline: <Box component="span" sx={{ fontWeight: 600, color: 'error.main' }}>{formatDate(notification.applicationDeadline)}</Box></Typography>
+              <Box sx={{ width: 'fit-content', maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', gap: 0.55 }}>
+                <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700 }}>Created: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.createdAt)}</Box></Typography>
+                <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700 }}>Updated: <Box component="span" sx={{ fontWeight: 500 }}>{formatDate(notification.updatedAt || notification.createdAt)}</Box></Typography>
+                <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'error.main' }}>Deadline: <Box component="span" sx={{ fontWeight: 600, color: 'error.main' }}>{formatDate(notification.applicationDeadline)}</Box></Typography>
+              </Box>
             </Box>
 
             <Box
@@ -1349,33 +1351,34 @@ const ViewJobNotifications = () => {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'center',
+                textAlign: 'left',
                 gap: 0.5
               }}
             >
-              <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700 }}>
-                JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{String(notification.company || 'N/A').replace(/\s*\(External\)\s*$/i, '').trim() || 'N/A'}</Box>
-              </Typography>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 0.6, width: '100%' }}>
-                <Typography variant="body2" sx={{ textAlign: 'center', fontWeight: 700 }}>
-                  Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{notification.jobRole || 'N/A'}</Box>
+              <Box sx={{ width: 'fit-content', maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', gap: 0.55 }}>
+                <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700 }}>
+                  JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{String(notification.company || 'N/A').replace(/\s*\(External\)\s*$/i, '').trim() || 'N/A'}</Box>
                 </Typography>
-                {String(notification.applyType || '').toUpperCase() === 'EXTERNAL' && (
-                  <Chip
-                    size="small"
-                    label="External"
-                    sx={{
-                      height: 20,
-                      bgcolor: '#F5C542',
-                      color: '#111111',
-                      fontWeight: 700,
-                      border: 'none',
-                      '& .MuiChip-label': { px: 0.85, color: '#111111', fontWeight: 700 }
-                    }}
-                  />
-                )}
-              </Box>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 0.75, width: '100%' }}>
-                <Typography variant="body2" sx={{ fontWeight: 700, textAlign: 'center' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexWrap: 'wrap', gap: 0.6, width: 'fit-content', maxWidth: '100%' }}>
+                  <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700 }}>
+                    Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{notification.jobRole || 'N/A'}</Box>
+                  </Typography>
+                  {String(notification.applyType || '').toUpperCase() === 'EXTERNAL' && (
+                    <Chip
+                      size="small"
+                      label="External"
+                      sx={{
+                        height: 20,
+                        bgcolor: '#F5C542',
+                        color: '#111111',
+                        fontWeight: 700,
+                        border: 'none',
+                        '& .MuiChip-label': { px: 0.85, color: '#111111', fontWeight: 700 }
+                      }}
+                    />
+                  )}
+                </Box>
+                <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700 }}>
                   Criteria: <Box component="span" sx={{ fontWeight: 500 }}>CGPA {minCgpa} | {displayBranches}</Box>
                 </Typography>
               </Box>

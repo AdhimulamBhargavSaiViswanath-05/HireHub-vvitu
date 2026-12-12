@@ -798,22 +798,18 @@ const ApplicationsList = ({
                     flexDirection: 'column',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    textAlign: 'center',
+                    textAlign: 'left',
                     gap: 0.55
                   }}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-                    <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                  <Box sx={{ width: 'fit-content', maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', gap: 0.55 }}>
+                    <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
                       Applied On: <Box component="span" sx={{ fontWeight: 500 }}>{appliedDateDisplay}</Box>
                     </Typography>
-                  </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-                    <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                    <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
                       Announced: <Box component="span" sx={{ fontWeight: 500 }}>{announcedDateDisplay}</Box>
                     </Typography>
-                  </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-                    <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                    <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
                       Updated: <Box component="span" sx={{ fontWeight: 500 }}>{updatedDateDisplay}</Box>
                     </Typography>
                   </Box>
@@ -829,69 +825,67 @@ const ApplicationsList = ({
                     flexDirection: 'column',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    textAlign: 'center',
+                    textAlign: 'left',
                     gap: 0.55
                   }}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 0.6, width: '100%' }}>
-                    <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
-                      JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{companyName}</Box>
-                    </Typography>
-                    {String(app.applyMode || '').toLowerCase() === 'external' && (
-                      <Chip
-                        size="small"
-                        label="External"
-                        sx={{
-                          height: 20,
-                          bgcolor: '#F5C542',
-                          color: '#111111',
-                          fontWeight: 700,
-                          border: 'none',
-                          '& .MuiChip-label': { px: 0.85, color: '#111111', fontWeight: 700 }
-                        }}
-                      />
-                    )}
-                    {app.externalTrackStatus && (
-                      <Chip
-                        size="small"
-                        variant="outlined"
-                        sx={{ height: 20 }}
-                        color={app.externalTrackStatus === 'COMPANY_CONFIRMED' ? 'success' : 'default'}
-                        label={
-                          app.externalTrackStatus === 'LINK_CLICKED_PENDING'
-                            ? 'Clicked — confirm'
-                            : app.externalTrackStatus === 'SELF_REPORTED_APPLIED'
-                              ? 'Self-reported'
-                              : app.externalTrackStatus === 'PROOF_SUBMITTED'
-                                ? 'Proof submitted'
-                                : app.externalTrackStatus === 'COMPANY_CONFIRMED'
-                                  ? 'Company confirmed'
-                                  : app.externalTrackStatus === 'DISMISSED'
-                                    ? 'Will not apply'
-                                    : app.externalTrackStatus
-                        }
-                      />
-                    )}
-                    {app.externalTrackStatus === 'LINK_CLICKED_PENDING' && app.externalApplyUrl && (
-                      <Button
-                        size="small"
-                        variant="text"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          window.open(app.externalApplyUrl, '_blank', 'noopener,noreferrer');
-                        }}
-                      >
-                        Open company link
-                      </Button>
-                    )}
-                  </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-                    <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                  <Box sx={{ width: 'fit-content', maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', gap: 0.55 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexWrap: 'wrap', gap: 0.6, width: 'fit-content', maxWidth: '100%' }}>
+                      <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
+                        JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{companyName}</Box>
+                      </Typography>
+                      {String(app.applyMode || '').toLowerCase() === 'external' && (
+                        <Chip
+                          size="small"
+                          label="External"
+                          sx={{
+                            height: 20,
+                            bgcolor: '#F5C542',
+                            color: '#111111',
+                            fontWeight: 700,
+                            border: 'none',
+                            '& .MuiChip-label': { px: 0.85, color: '#111111', fontWeight: 700 }
+                          }}
+                        />
+                      )}
+                      {app.externalTrackStatus && (
+                        <Chip
+                          size="small"
+                          variant="outlined"
+                          sx={{ height: 20 }}
+                          color={app.externalTrackStatus === 'COMPANY_CONFIRMED' ? 'success' : 'default'}
+                          label={
+                            app.externalTrackStatus === 'LINK_CLICKED_PENDING'
+                              ? 'Clicked — confirm'
+                              : app.externalTrackStatus === 'SELF_REPORTED_APPLIED'
+                                ? 'Self-reported'
+                                : app.externalTrackStatus === 'PROOF_SUBMITTED'
+                                  ? 'Proof submitted'
+                                  : app.externalTrackStatus === 'COMPANY_CONFIRMED'
+                                    ? 'Company confirmed'
+                                    : app.externalTrackStatus === 'DISMISSED'
+                                      ? 'Will not apply'
+                                      : app.externalTrackStatus
+                          }
+                        />
+                      )}
+                      {app.externalTrackStatus === 'LINK_CLICKED_PENDING' && app.externalApplyUrl && (
+                        <Button
+                          size="small"
+                          variant="text"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            window.open(app.externalApplyUrl, '_blank', 'noopener,noreferrer');
+                          }}
+                        >
+                          Open company link
+                        </Button>
+                      )}
+                    </Box>
+                    <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
                       Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{roleName}</Box>
                     </Typography>
-                  </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-                    <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+                    <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
                       Criteria: <Box component="span" sx={{ fontWeight: 500 }}>{criteriaSummary.line}</Box>
                     </Typography>
                   </Box>

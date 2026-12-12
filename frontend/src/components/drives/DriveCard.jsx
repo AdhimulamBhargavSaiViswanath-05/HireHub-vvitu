@@ -1046,24 +1046,17 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            textAlign: 'center',
-            gap: 0.55
+            textAlign: 'left',
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-            <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+          <Box sx={{ width: 'fit-content', maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', gap: 0.55 }}>
+            <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
               Created: <Box component="span" sx={{ fontWeight: 500 }}>{createdDateDisplay}</Box>
             </Typography>
-          </Box>
-
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-            <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+            <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
               Updated: <Box component="span" sx={{ fontWeight: 500 }}>{updatedDateDisplay}</Box>
             </Typography>
-          </Box>
-
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-            <Typography variant="body2" sx={{ width: '100%', textAlign: 'center', fontWeight: 700, color: 'error.main' }}>
+            <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'error.main' }}>
               Deadline: <Box component="span" sx={{ fontWeight: 700, color: 'error.main' }}>{deadlineDisplay}</Box>
             </Typography>
           </Box>
@@ -1080,27 +1073,24 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
             flexDirection: 'column',
             justifyContent: 'center',
             alignItems: 'center',
-            textAlign: 'center',
-            gap: 0.55
+            textAlign: 'left',
           }}
         >
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 0.6, width: '100%' }}>
-            <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+          <Box sx={{ width: 'fit-content', maxWidth: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', gap: 0.55 }}>
+            <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
               JobProvider: <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>{displayCompanyName || drive.company}</Box>
             </Typography>
-          </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 0.6, width: '100%' }}>
-            <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
-              Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{drive.role || 'N/A'}</Box>
-            </Typography>
-            {isExternalDrive && (
-              <Chip size="small" label="External" sx={externalChipSx} />
-            )}
-          </Box>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexWrap: 'wrap', gap: 0.6, width: 'fit-content', maxWidth: '100%' }}>
+              <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
+                Role: <Box component="span" sx={{ color: 'text.secondary', fontWeight: 600 }}>{drive.role || 'N/A'}</Box>
+              </Typography>
+              {isExternalDrive && (
+                <Chip size="small" label="External" sx={externalChipSx} />
+              )}
+            </Box>
 
-          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', width: '100%' }}>
-            <Typography variant="body2" sx={{ width: '100%', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'center', fontWeight: 700, color: 'text.primary' }}>
+            <Typography variant="body2" sx={{ width: 'fit-content', maxWidth: '100%', overflowWrap: 'anywhere', textAlign: 'left', fontWeight: 700, color: 'text.primary' }}>
               Criteria: <Box component="span" sx={{ fontWeight: 500 }}>CGPA ≥ {hasMinCgpa ? minCgpa : 'N/A'} | {eligibleBranches}</Box>
             </Typography>
           </Box>
