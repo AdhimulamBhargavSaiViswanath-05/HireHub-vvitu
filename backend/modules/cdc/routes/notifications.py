@@ -2399,7 +2399,8 @@ def bulk_update_notification_applicants(
     if not applicants_list:
         raise HTTPException(status_code=404, detail="No matching applicants found for this drive")
 
-    normalized_status = str(payload.status or "shortlisted").strip().lower()
+    is_final_round = bool(selection_rounds) and round_index == len(selection_rounds) - 1
+    normalized_status = "selected" if is_final_round else str(payload.status or "shortlisted").strip().lower()
     updated_count = 0
     for applicant in applicants_list:
         apply_applicant_pipeline_update(
@@ -2414,6 +2415,24 @@ def bulk_update_notification_applicants(
         updated_count += 1
 
     rejected_others_count = 0
+    if is_final_round:
+        previously_selected = applications.find({
+            "driveId": str(notification_obj_id),
+            "_id": {"$nin": applicant_obj_ids},
+            "status": {"$regex": "^selected$", "$options": "i"},
+        })
+        for applicant in previously_selected:
+            apply_applicant_pipeline_update(
+                applicant=applicant,
+                drive=drive,
+                status="rejected",
+                current_round=target_round,
+                remarks=payload.remarks or "Not selected in final selection",
+                updated_by=current_user.get("email"),
+                notify=True,
+            )
+            rejected_others_count += 1
+
     if payload.rejectOthersInRound:
         others_cursor = applications.find({
             "driveId": str(notification_obj_id),

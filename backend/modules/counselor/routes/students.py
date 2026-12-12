@@ -667,15 +667,33 @@ async def get_student_round_results_for_counselor(
                 None,
             )
 
-            if progress_for_round:
+            is_finally_selected = (
+                round_idx == total_rounds - 1
+                and normalize_status(app_status) == "selected"
+            )
+            if progress_for_round or is_finally_selected:
                 is_current_student = app_email == student_email
-                mapped_status = map_round_result(progress_for_round.get("result"), app_status)
+                mapped_status = map_round_result(
+                    progress_for_round.get("result") if progress_for_round else None,
+                    app_status,
+                )
+                if round_idx == total_rounds - 1:
+                    normalized_app_status = normalize_status(app_status)
+                    if normalized_app_status == "selected":
+                        mapped_status = "Selected"
+                    elif normalized_app_status == "rejected":
+                        mapped_status = "Rejected"
+                    elif normalized_app_status == "withdrawn":
+                        mapped_status = "Withdrawn"
+                    elif mapped_status == "Selected":
+                        mapped_status = "Appeared"
                 row = {
                     "sNo": len(round_candidates) + 1,
                     "regdNo": app.get("rollno") or app.get("rollNo", "N/A"),
                     "name": app.get("studentName", "Unknown"),
                     "branch": app.get("branch", "N/A"),
                     "status": mapped_status,
+                    "applicationStatus": normalize_status(app_status),
                     "email": app.get("email") or app.get("studentEmail"),
                     "isCurrentStudent": is_current_student,
                 }

@@ -877,16 +877,13 @@ const ViewJobNotifications = () => {
     setFinalResultsLoading(true);
     setFinalResultsRows([]);
     try {
-      let applicants = expandedDetails[notification.id]?.applicants;
-      if (!Array.isArray(applicants) || applicants.length === 0) {
-        const applicantsRes = await getNotificationApplicants(notification.id);
-        const payload = applicantsRes?.data || applicantsRes || {};
-        applicants = Array.isArray(payload?.applicants)
-          ? payload.applicants
-          : Array.isArray(payload)
-            ? payload
-            : [];
-      }
+      const applicantsRes = await getNotificationApplicants(notification.id);
+      const payload = applicantsRes?.data || applicantsRes || {};
+      const applicants = Array.isArray(payload?.applicants)
+        ? payload.applicants
+        : Array.isArray(payload)
+          ? payload
+          : [];
       const selected = (applicants || [])
         .filter((row) => String(row.status || '').toLowerCase() === 'selected')
         .map((row) => ({
@@ -1247,6 +1244,29 @@ const ViewJobNotifications = () => {
             }
           };
         });
+
+        try {
+          const applicantsResponse = await getNotificationApplicants(notification.id);
+          const applicantsPayload = applicantsResponse?.data || applicantsResponse || {};
+          const refreshedApplicants = Array.isArray(applicantsPayload?.applicants)
+            ? applicantsPayload.applicants
+            : Array.isArray(applicantsPayload)
+              ? applicantsPayload
+              : [];
+          setExpandedDetails((prev) => {
+            const existing = prev[notification.id] || { applicants: [], stats: {}, updates: [] };
+            return {
+              ...prev,
+              [notification.id]: {
+                ...existing,
+                applicants: refreshedApplicants,
+              },
+            };
+          });
+        } catch (refreshError) {
+          console.error('Round progress saved, but applicant refresh failed:', refreshError);
+          toast.error('Progress was saved, but the applicant list could not be refreshed.');
+        }
 
         try {
           const statsResponse = await getNotificationStats(notification.id);
@@ -1610,8 +1630,37 @@ const ViewJobNotifications = () => {
                       </FormControl>
                     </Box>
 
-                    <TableContainer sx={{ flex: 1, minHeight: 300, maxHeight: 360, overflowY: 'auto' }}>
-                      <Table size="small" stickyHeader>
+                    <TableContainer sx={{ flex: 1, minHeight: 280, maxHeight: 340, overflow: 'auto' }}>
+                      <Table
+                        size="small"
+                        stickyHeader
+                        sx={{
+                          minWidth: isExternalDrive(notification) ? 760 : 680,
+                          '& .MuiTableCell-root': {
+                            fontSize: '0.75rem',
+                            lineHeight: 1.35,
+                            py: 0.65,
+                            px: 1,
+                            whiteSpace: 'nowrap',
+                          },
+                          '& thead .MuiTableCell-root': {
+                            fontSize: '0.75rem',
+                            fontWeight: 700,
+                            py: 0.75,
+                            px: 1,
+                            whiteSpace: 'nowrap',
+                            bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
+                            color: 'primary.dark',
+                          },
+                          '& tbody .MuiTypography-root': {
+                            fontSize: '0.75rem',
+                            lineHeight: 1.35,
+                          },
+                          '& tbody .MuiChip-label': {
+                            fontSize: '0.75rem',
+                          },
+                        }}
+                      >
                         <TableHead>
                           <TableRow>
                             <TableCell padding="checkbox" sx={{ fontWeight: 700, bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb', color: 'primary.dark' }}>
@@ -1636,7 +1685,7 @@ const ViewJobNotifications = () => {
                           {paddedPaginatedApplicants.map((applicant) => {
                             if (applicant.__placeholder) {
                               return (
-                                <TableRow key={applicant.__placeholderKey} hover sx={{ height: 55 }}>
+                                <TableRow key={applicant.__placeholderKey} hover sx={{ height: 40 }}>
                                   <TableCell padding="checkbox">&nbsp;</TableCell>
                                   <TableCell>&nbsp;</TableCell>
                                   <TableCell>&nbsp;</TableCell>
@@ -1660,16 +1709,16 @@ const ViewJobNotifications = () => {
                                 />
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2" sx={{ fontWeight: 600 }}>{applicant.rollNo || applicant.rollno || '-'}</Typography>
+                                <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{applicant.rollNo || applicant.rollno || '-'}</Typography>
+                              </TableCell>
+                              <TableCell sx={{ minWidth: 260 }}>
+                                <Typography variant="body2" sx={{ fontWeight: 600 }} noWrap>{applicant.studentName || applicant.name || '-'}</Typography>
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2" sx={{ fontWeight: 600 }}>{applicant.studentName || applicant.name || '-'}</Typography>
+                                <Typography variant="body2" noWrap>{applicant.branch || '-'}</Typography>
                               </TableCell>
                               <TableCell>
-                                <Typography variant="body2">{applicant.branch || '-'}</Typography>
-                              </TableCell>
-                              <TableCell>
-                                <Typography variant="body2">{applicant.section || '-'}</Typography>
+                                <Typography variant="body2" noWrap>{applicant.section || '-'}</Typography>
                               </TableCell>
                               <TableCell>
                                 <Typography variant="caption" sx={{ fontWeight: 700 }}>{normalizeApplicantStatusForDisplay(applicant.status)}</Typography>
@@ -1730,7 +1779,7 @@ const ViewJobNotifications = () => {
                             </TableRow>
                           )})}
                           {filteredApplicants.length === 0 && (
-                            <TableRow>
+                            <TableRow sx={{ height: 40 }}>
                               <TableCell colSpan={isExternalDrive(notification) ? 7 : 6}>
                                 <Typography variant="caption" color="text.secondary">No matching students found.</Typography>
                               </TableCell>

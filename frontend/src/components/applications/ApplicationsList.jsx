@@ -37,7 +37,7 @@ import {
   ListItemText,
   InputAdornment
 } from '@mui/material';
-import { ExpandMore, ExpandLess, CheckCircle, RadioButtonUnchecked, OpenInNew, Download, Close, PictureAsPdf, TableChart, Search as SearchIcon } from '@mui/icons-material';
+import { ExpandMore, ExpandLess, CheckCircle, RadioButtonUnchecked, EmojiEvents as EmojiEventsIcon, OpenInNew, Download, Close, PictureAsPdf, TableChart, Search as SearchIcon } from '@mui/icons-material';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { alpha } from '@mui/material/styles';
 import AdvancedApplicationsSortPopover from './AdvancedApplicationsSortPopover';
@@ -58,6 +58,8 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import ExcelJS from 'exceljs';
 import toast from 'react-hot-toast';
+
+const FINAL_SELECTION_KEY = 'final-selection';
 
 const ApplicationsList = ({
   applications = [],
@@ -296,8 +298,17 @@ const ApplicationsList = ({
     return [];
   };
 
+  const getFinalSelectedRows = (app) => {
+    const rounds = roundsDataByDrive[app.driveId]?.rounds || [];
+    if (rounds.length === 0) return [];
+    return (rounds[rounds.length - 1]?.candidates || []).filter(
+      (row) => String(row.applicationStatus || row.status || '').trim().toLowerCase() === 'selected'
+    );
+  };
+
   // Get real round-wise candidates from backend data or return empty
   const getRoundRows = (app, roundIndex) => {
+    if (roundIndex === FINAL_SELECTION_KEY) return getFinalSelectedRows(app);
     const roundData = roundsDataByDrive[app.driveId];
     if (roundData?.rounds?.[roundIndex]?.candidates) {
       return roundData.rounds[roundIndex].candidates;
@@ -346,7 +357,7 @@ const ApplicationsList = ({
     const rounds = roundsDataByDrive[app?.driveId]?.rounds || [];
     let latestIndex = -1;
 
-    rounds.forEach((round, index) => {
+    rounds.slice(0, -1).forEach((round, index) => {
       const candidateCount = Math.max(
         Array.isArray(round?.candidates) ? round.candidates.length : 0,
         Number(round?.totalCandidates || 0)
@@ -357,14 +368,16 @@ const ApplicationsList = ({
     return latestIndex;
   };
 
-  const getFinalSelectedRows = (app) => {
+  const isFinalSelectionPublished = (app) => {
     const rounds = roundsDataByDrive[app.driveId]?.rounds || [];
-    if (rounds.length === 0) return [];
+    if (rounds.length === 0) return false;
     const finalRound = rounds[rounds.length - 1];
-    const selected = (finalRound?.candidates || []).filter(
-      (row) => String(row.status || '').toLowerCase() === 'selected'
+    if (getFinalSelectedRows(app).length > 0) return true;
+    return (finalRound?.candidates || []).some((row) =>
+      ['rejected', 'failed', 'withdrawn', 'not selected'].includes(
+        String(row.status || '').trim().toLowerCase()
+      )
     );
-    return selected;
   };
 
   const getProcessedFinalRows = (app) => {
@@ -780,33 +793,56 @@ const ApplicationsList = ({
           const isExpanded = expandedId === app.id;
           const roundNames = getRoundsForDrive(app);
           const latestPublishedRoundIndex = getLatestPublishedRoundIndex(app);
-          const selectedRound = selectedRoundByApp[app.id]
-            ?? (latestPublishedRoundIndex >= 0 ? latestPublishedRoundIndex : 0);
+          const finalSelectedRows = getFinalSelectedRows(app);
+          const finalSelectionPublished = isFinalSelectionPublished(app);
+          const defaultRound = finalSelectedRows.length > 0
+            ? FINAL_SELECTION_KEY
+            : latestPublishedRoundIndex >= 0 ? latestPublishedRoundIndex : 0;
+          const selectedRound = selectedRoundByApp[app.id] ?? defaultRound;
+          const isFinalSelection = selectedRound === FINAL_SELECTION_KEY;
           const progressValue = app.status || 'applied';
           const roundRows = getProcessedRoundRows(app, selectedRound);
-          const roundMeta = getRoundMeta(app, selectedRound);
+          const activeRoundIndex = isFinalSelection ? roundNames.length - 1 : selectedRound;
+          const roundMeta = getRoundMeta(app, activeRoundIndex);
+          const finalRoundMeta = getRoundMeta(app, roundNames.length - 1);
           const currentStudentRow = getRoundRows(app, selectedRound).find((row) => row.isCurrentStudent);
           const currentStudentRoundStatus = String(
-            roundMeta?.currentStudent?.status || currentStudentRow?.status || ''
+            roundMeta?.currentStudent?.status
+              || (isFinalSelection ? finalRoundMeta?.currentStudent?.status : '')
+              || currentStudentRow?.status
+              || ''
           ).trim().toLowerCase();
-          const hasPublishedRoundCandidates = getRoundRows(app, selectedRound).length > 0
-            || Number(roundMeta?.totalCandidates || 0) > 0;
-          const isCurrentStudentListed = Boolean(roundMeta?.currentStudent?.isListed || currentStudentRow);
+          const hasPublishedRoundCandidates = isFinalSelection
+            ? finalSelectionPublished
+            : getRoundRows(app, selectedRound).length > 0 || Number(roundMeta?.totalCandidates || 0) > 0;
+          const isCurrentStudentListed = Boolean(
+            (isFinalSelection ? finalRoundMeta?.currentStudent?.isListed : roundMeta?.currentStudent?.isListed)
+              || currentStudentRow
+          );
+          const isCurrentStudentFinalSelected = finalSelectedRows.some((row) => row.isCurrentStudent)
+            || String(finalRoundMeta?.currentStudent?.status || '').toLowerCase() === 'selected';
           const isCurrentStudentRejected = ['rejected', 'withdrawn', 'not selected', 'failed'].includes(currentStudentRoundStatus);
-          const isFinalRound = roundNames.length > 0 && selectedRound === roundNames.length - 1;
           const isLoadingRoundData = Boolean(loadingRoundsByDrive[app.driveId]);
           const currentStudentStatusLabel = isLoadingRoundData
             ? 'Loading...'
             : !hasPublishedRoundCandidates
               ? 'Upcoming / Pending'
-              : isCurrentStudentListed && !isCurrentStudentRejected
-                ? (isFinalRound || currentStudentRoundStatus === 'selected' ? 'Selected' : 'Shortlisted')
-                : 'Not Selected';
+              : isFinalSelection
+                ? (isCurrentStudentFinalSelected ? 'Selected' : 'Not Selected')
+                : isCurrentStudentListed && !isCurrentStudentRejected
+                  ? 'Shortlisted'
+                  : 'Not Selected';
           const currentStudentStatusColor = currentStudentStatusLabel === 'Selected' || currentStudentStatusLabel === 'Shortlisted'
             ? 'success'
             : currentStudentStatusLabel === 'Not Selected'
               ? 'error'
               : 'default';
+          const currentStudentStatusPrefix = isFinalSelection
+            ? 'Final Outcome'
+            : isParentMode ? 'Student Status' : 'Your Status';
+          const displayedCandidateTotal = isFinalSelection
+            ? finalSelectedRows.length
+            : roundsDataByDrive[app.driveId]?.rounds?.[selectedRound]?.totalCandidates ?? roundRows.length;
 
           const companyName = app.company || app.companyName || 'Unknown Company';
           const roleName = app.position || app.role || 'N/A';
@@ -1193,47 +1229,71 @@ const ApplicationsList = ({
                       ) : roundNames.length === 0 ? (
                         <Typography variant="caption" color="text.secondary">Rounds not available</Typography>
                       ) : (
-                        roundNames.map((round, index) => {
-                          const roundMeta = getRoundMeta(app, index);
-                          const listed = Boolean(roundMeta?.currentStudent?.isListed);
-                          const isLatestUpdate = index === latestPublishedRoundIndex;
-                          return (
+                        <>
+                          {roundNames.map((round, index) => {
+                            const roundMeta = getRoundMeta(app, index);
+                            const listed = Boolean(roundMeta?.currentStudent?.isListed);
+                            const isLatestUpdate = index === latestPublishedRoundIndex;
+                            return (
+                              <Chip
+                                key={`${app.id}-${round}`}
+                                clickable
+                                size="small"
+                                color={selectedRound === index ? 'primary' : 'default'}
+                                variant={selectedRound === index ? 'filled' : 'outlined'}
+                                icon={
+                                  <Tooltip title={listed ? 'Listed in this round' : 'Not listed in this round'}>
+                                    <span>{listed ? <CheckCircle color="success" sx={{ fontSize: 17 }} /> : <RadioButtonUnchecked sx={{ fontSize: 17 }} />}</span>
+                                  </Tooltip>
+                                }
+                                label={
+                                  <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6 }}>
+                                    <span>{`Step ${index + 1}: ${round.replace(' Results', '')}`}</span>
+                                    {isLatestUpdate && (
+                                      <Tooltip title="Latest Update">
+                                        <Box
+                                          component="span"
+                                          aria-label="Latest Update"
+                                          sx={{
+                                            width: 7,
+                                            height: 7,
+                                            borderRadius: '50%',
+                                            bgcolor: 'success.main',
+                                            flexShrink: 0,
+                                          }}
+                                        />
+                                      </Tooltip>
+                                    )}
+                                  </Box>
+                                }
+                                onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: index }))}
+                                sx={{ height: 32, flexShrink: 0, '& .MuiChip-label': { px: 1 } }}
+                              />
+                            );
+                          })}
+                          <Tooltip title={finalSelectionPublished ? 'Published final selection list' : 'Final selection list not published yet'}>
                             <Chip
-                              key={`${app.id}-${round}`}
                               clickable
                               size="small"
-                              color={selectedRound === index ? 'primary' : 'default'}
-                              variant={selectedRound === index ? 'filled' : 'outlined'}
-                              icon={
-                                <Tooltip title={listed ? 'Listed in this round' : 'Not listed in this round'}>
-                                  <span>{listed ? <CheckCircle color="success" sx={{ fontSize: 17 }} /> : <RadioButtonUnchecked sx={{ fontSize: 17 }} />}</span>
-                                </Tooltip>
-                              }
-                              label={
-                                <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6 }}>
-                                  <span>{`Step ${index + 1}: ${round.replace(' Results', '')}`}</span>
-                                  {isLatestUpdate && (
-                                    <Tooltip title="Latest Update">
-                                      <Box
-                                        component="span"
-                                        aria-label="Latest Update"
-                                        sx={{
-                                          width: 7,
-                                          height: 7,
-                                          borderRadius: '50%',
-                                          bgcolor: 'success.main',
-                                          flexShrink: 0,
-                                        }}
-                                      />
-                                    </Tooltip>
-                                  )}
-                                </Box>
-                              }
-                              onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: index }))}
-                              sx={{ height: 32, flexShrink: 0, '& .MuiChip-label': { px: 1 } }}
+                              color={finalSelectionPublished ? 'success' : isFinalSelection ? 'primary' : 'default'}
+                              variant={isFinalSelection ? 'filled' : 'outlined'}
+                              icon={<EmojiEventsIcon sx={{ fontSize: 17, color: finalSelectionPublished ? 'success.main' : undefined }} />}
+                              label="Final Selection"
+                              onClick={() => setSelectedRoundByApp((prev) => ({ ...prev, [app.id]: FINAL_SELECTION_KEY }))}
+                              sx={(currentTheme) => ({
+                                height: 32,
+                                flexShrink: 0,
+                                '& .MuiChip-label': { px: 1 },
+                                ...(finalSelectionPublished && {
+                                  borderColor: 'success.main',
+                                  bgcolor: isFinalSelection
+                                    ? alpha(currentTheme.palette.success.main, 0.14)
+                                    : alpha(currentTheme.palette.success.main, 0.06),
+                                }),
+                              })}
                             />
-                          );
-                        })
+                          </Tooltip>
+                        </>
                       )}
                     </Box>
                     <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2, pb: 0.5 }}>
@@ -1242,11 +1302,11 @@ const ApplicationsList = ({
                     <Divider sx={{ my: 1.2 }} />
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap', mb: 1 }}>
                       <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                        {roundNames[selectedRound] || `Step ${selectedRound + 1}`} Candidates
+                        {isFinalSelection ? 'Final Selection' : `${roundNames[selectedRound] || `Step ${selectedRound + 1}`} Candidates`}
                       </Typography>
                       <Chip
                         size="small"
-                        label={`${isParentMode ? 'Student Status' : currentStudentStatusLabel === 'Upcoming / Pending' ? 'Status' : 'Your Status'}: ${currentStudentStatusLabel}`}
+                        label={`${currentStudentStatusPrefix}: ${currentStudentStatusLabel}`}
                         color={currentStudentStatusColor}
                         variant={currentStudentStatusLabel === 'Upcoming / Pending' || currentStudentStatusLabel === 'Loading...' ? 'outlined' : 'filled'}
                       />
@@ -1307,7 +1367,15 @@ const ApplicationsList = ({
                           {loadingRoundsByDrive[app.driveId] ? (
                             <TableRow><TableCell colSpan={6} align="center" sx={{ py: 3 }}><CircularProgress size={28} /></TableCell></TableRow>
                           ) : roundRows.length === 0 ? (
-                            <TableRow><TableCell colSpan={6} align="center" sx={{ py: 3, color: 'text.secondary' }}>No candidates available for this step</TableCell></TableRow>
+                            <TableRow>
+                              <TableCell colSpan={6} align="center" sx={{ py: 3, color: 'text.secondary' }}>
+                                {isFinalSelection && !finalSelectionPublished
+                                  ? 'Final selection list will be published after the final round is completed.'
+                                  : isFinalSelection
+                                    ? 'No students were selected in the final selection list.'
+                                    : 'No candidates available for this step'}
+                              </TableCell>
+                            </TableRow>
                           ) : roundRows.map((row) => (
                             <TableRow
                               key={`${app.id}-${selectedRound}-${row.sNo}`}
@@ -1343,7 +1411,7 @@ const ApplicationsList = ({
                       </Table>
                     </TableContainer>
                     <Typography variant="caption" color="text.secondary" sx={{ pt: 0.75 }}>
-                      {roundsDataByDrive[app.driveId]?.rounds?.[selectedRound]?.totalCandidates ?? roundRows.length} candidate{(roundsDataByDrive[app.driveId]?.rounds?.[selectedRound]?.totalCandidates ?? roundRows.length) !== 1 ? 's' : ''}
+                      {displayedCandidateTotal} candidate{displayedCandidateTotal !== 1 ? 's' : ''}
                     </Typography>
                   </Paper>
 

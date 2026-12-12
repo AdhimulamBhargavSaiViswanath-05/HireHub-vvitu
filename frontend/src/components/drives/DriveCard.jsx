@@ -1421,10 +1421,11 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                   </Box>
 
                   <TableContainer
-                    sx={(theme) => ({
+                    sx={{
                       flex: 1,
+                      minHeight: 280,
+                      maxHeight: 340,
                       overflow: 'auto',
-                      py: 1.2,
                       '& .MuiTable-root': {
                         borderCollapse: 'separate',
                         borderSpacing: 0
@@ -1432,9 +1433,40 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                       '& .MuiTableCell-root': {
                         borderColor: 'divider'
                       }
-                    })}
+                    }}
                   >
-                    <Table size="small" stickyHeader sx={{ borderRadius: 1.2, overflow: 'hidden' }}>
+                    <Table
+                      size="small"
+                      stickyHeader
+                      sx={(theme) => ({
+                        minWidth: 560,
+                        borderRadius: 1.2,
+                        overflow: 'hidden',
+                        '& .MuiTableCell-root': {
+                          fontSize: '0.75rem',
+                          lineHeight: 1.35,
+                          py: 0.65,
+                          px: 1,
+                          whiteSpace: 'nowrap',
+                        },
+                        '& thead .MuiTableCell-root': {
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          py: 0.75,
+                          px: 1,
+                          whiteSpace: 'nowrap',
+                          bgcolor: theme.palette.mode === 'dark' ? '#1e293b' : '#e8f1fb',
+                          color: 'primary.dark',
+                        },
+                        '& tbody .MuiTypography-root': {
+                          fontSize: '0.75rem',
+                          lineHeight: 1.35,
+                        },
+                        '& tbody .MuiChip-label': {
+                          fontSize: '0.75rem',
+                        },
+                      })}
+                    >
                       <TableHead>
                         <TableRow>
                           <TableCell sx={{ fontWeight: 700, bgcolor: 'background.paper', width: 58 }}>S.No</TableCell>
@@ -1448,7 +1480,7 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
 
                       <TableBody>
                         {isEligibleStudentsLoading ? (
-                          <TableRow sx={{ height: 52 }}>
+                          <TableRow sx={{ height: 40 }}>
                             <TableCell colSpan={6}>
                               <Typography variant="caption" color="text.secondary">Loading eligible students...</Typography>
                             </TableCell>
@@ -1459,10 +1491,10 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                               <TableRow
                                 key={`${studentRow.rollno}-${studentRow.name}`}
                                 hover
-                                sx={{ height: 52, bgcolor: studentRow.isCurrentUser ? 'action.selected' : undefined }}
+                                sx={{ bgcolor: studentRow.isCurrentUser ? 'action.selected' : undefined }}
                               >
                                 <TableCell>{(studentPage - 1) * rowsPerPage + index + 1}</TableCell>
-                                <TableCell sx={{ maxWidth: 180 }}>
+                                <TableCell sx={{ minWidth: 260 }}>
                                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
                                     <Typography variant="body2" sx={{ fontWeight: studentRow.isCurrentUser ? 700 : 600 }} noWrap>
                                       {studentRow.name || '-'}
@@ -1505,13 +1537,13 @@ const DriveCard = ({ drive, appliedDrives = [], applications = [], viewMode = 'g
                             ))}
 
                             {Array.from({ length: emptyStudentRows }).map((_, idx) => (
-                              <TableRow key={`empty-row-${idx}`} sx={{ height: 52 }}>
+                              <TableRow key={`empty-row-${idx}`} sx={{ height: 40 }}>
                                 <TableCell colSpan={6} />
                               </TableRow>
                             ))}
                           </>
                         ) : (
-                          <TableRow sx={{ height: 52 }}>
+                          <TableRow sx={{ height: 40 }}>
                             <TableCell colSpan={6}>
                               <Typography variant="caption" color="text.secondary">No students found for this filter.</Typography>
                             </TableCell>

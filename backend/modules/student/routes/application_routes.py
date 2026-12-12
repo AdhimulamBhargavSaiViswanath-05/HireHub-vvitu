@@ -759,9 +759,26 @@ def get_round_wise_results(drive_id: str, payload=Depends(student_auth)):
                 None,
             )
 
-            if progress_for_round:
+            is_finally_selected = (
+                round_idx == total_rounds - 1
+                and normalize_status(app_status) == "selected"
+            )
+            if progress_for_round or is_finally_selected:
                 is_current_student = str(app_email or "").lower() == current_student_email
-                mapped_status = map_round_result(progress_for_round.get("result"), app_status)
+                mapped_status = map_round_result(
+                    progress_for_round.get("result") if progress_for_round else None,
+                    app_status,
+                )
+                if round_idx == total_rounds - 1:
+                    normalized_app_status = normalize_status(app_status)
+                    if normalized_app_status == "selected":
+                        mapped_status = "Selected"
+                    elif normalized_app_status == "rejected":
+                        mapped_status = "Rejected"
+                    elif normalized_app_status == "withdrawn":
+                        mapped_status = "Withdrawn"
+                    elif mapped_status == "Selected":
+                        mapped_status = "Appeared"
                 student = {
                     "sNo": len(round_candidates) + 1,
                     "regdNo": regd_no,  # ✅ FIXED: Now uses app.get("rollNo")
@@ -769,6 +786,7 @@ def get_round_wise_results(drive_id: str, payload=Depends(student_auth)):
                     "branch": branch,
                     "section": section,
                     "status": mapped_status,
+                    "applicationStatus": normalize_status(app_status),
                     "email": app_email,
                     "isCurrentStudent": is_current_student,
                 }
