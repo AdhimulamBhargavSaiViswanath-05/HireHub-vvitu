@@ -140,7 +140,7 @@ const ActiveDrives = () => {
 
       // CTC filter
       const ctc = drive.ctc || 0;
-      if (ctc < filters.minCtc || ctc > filters.maxCtc) {
+      if (ctc < filters.minCtc || (filters.maxCtc < 50 && ctc > filters.maxCtc)) {
         return false;
       }
 
